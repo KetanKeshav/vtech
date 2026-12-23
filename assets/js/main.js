@@ -336,9 +336,40 @@
     // Pre-select from ?package= or ?service= links
     const params = new URLSearchParams(location.search);
     const pkg = params.get('package');
-    if (pkg) { const sel = $('#f-type'); [...sel.options].forEach((o) => { if (o.value === pkg) sel.value = pkg; }); }
+    if (pkg) { const r = $(`input[name="event_type"][value="${CSS.escape(pkg)}"]`, form); if (r) r.checked = true; }
     const svc = params.get('service');
     if (svc) { const box = $(`input[name="services"][value="${CSS.escape(svc)}"]`, form); if (box) box.checked = true; }
+
+    // Completion ring for the three required fields
+    const ring = $('[data-ring]');
+    const req = $$('[required]', form);
+    const drawRing = () => {
+      if (!ring) return;
+      const done = req.filter((i) => i.value.trim() !== '' && i.checkValidity()).length;
+      ring.style.setProperty('--p', (done / req.length).toFixed(3));
+      $('[data-ring-n]', ring).textContent = done + '/' + req.length;
+      ring.classList.toggle('is-done', done === req.length);
+    };
+    form.addEventListener('input', drawRing);
+    form.addEventListener('reset', () => setTimeout(drawRing, 0));
+    drawRing();
+
+    // Send the same details on WhatsApp
+    const waBtn = $('[data-wa-send]', form);
+    if (waBtn) waBtn.addEventListener('click', () => {
+      const d = new FormData(form);
+      const lines = [
+        'Hello Vivran Technologies, I would like to discuss an event.',
+        d.get('name') ? `Name: ${d.get('name')}` : '',
+        d.get('organisation') ? `Institution: ${d.get('organisation')}` : '',
+        `Event type: ${d.get('event_type') || '-'}`,
+        d.get('dates') ? `Dates: ${d.get('dates')}` : '',
+        d.get('delegates') ? `Delegates: ${d.get('delegates')}` : '',
+        d.getAll('services').length ? `Services: ${d.getAll('services').join(', ')}` : '',
+        d.get('message') ? `\n${d.get('message')}` : '',
+      ].filter(Boolean);
+      window.open('https://wa.me/918904732462?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    });
 
     const setStatus = (msg, kind = '') => { status.textContent = msg; status.className = 'form-status' + (kind ? ' ' + kind : ''); };
 
@@ -364,7 +395,7 @@
         `Email: ${data.get('email')}`,
         `Phone: ${data.get('phone') || '-'}`,
         `Institution: ${data.get('organisation') || '-'}`,
-        `Event type: ${data.get('event_type')}`,
+        `Event type: ${data.get('event_type') || '-'}`,
         `Tentative dates: ${data.get('dates') || '-'}`,
         `Expected delegates: ${data.get('delegates') || '-'}`,
         `Services: ${data.getAll('services').join(', ') || '-'}`,

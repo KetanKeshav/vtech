@@ -22,8 +22,10 @@
 <section class="section" style="padding-top:0">
   <div class="container contact-layout">
     <div class="form-card" data-reveal>
-      <h2>Start a project</h2>
-      <p>Fields marked * are required. Rough answers are fine.</p>
+      <div class="fc-head">
+        <div><h2>Start a project</h2><p>Fields marked * are required. Rough answers are fine.</p></div>
+        <div class="fc-ring" data-ring style="--p:0" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="fc-ring-v" cx="22" cy="22" r="19"/></svg><span data-ring-n>0/3</span></div>
+      </div>
       <form class="form" id="enquiry" action="forms/contact.php" method="post" novalidate>
         <div class="field-row">
           <div class="field"><label for="f-name">Your name *</label><input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Dr. Priya Raman" required></div>
@@ -33,26 +35,28 @@
           <div class="field"><label for="f-phone">Phone / WhatsApp</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
           <div class="field"><label for="f-org">Institution or society</label><input class="input" id="f-org" name="organisation" type="text" autocomplete="organization" placeholder="Department, college or IEEE section"></div>
         </div>
-        <div class="field-row">
-          <div class="field"><label for="f-type">Type of event</label>
-            <select class="input" id="f-type" name="event_type">
-              <option value="International conference">International conference</option>
-              <option value="National conference">National conference</option>
-              <option value="Workshop &amp; FDP">Workshop / FDP</option>
-              <option value="Webinar series">Webinar series</option>
-              <option value="Something else">Something else</option>
-            </select>
+        <div class="field"><fieldset>
+          <legend>Type of event</legend>
+          <div class="type-opts">
+            <label class="type-opt"><input type="radio" name="event_type" value="International conference"><span><i class="mega-ic ic-indigo">{{icon:broadcast}}</i>International conference</span></label>
+            <label class="type-opt"><input type="radio" name="event_type" value="National conference" checked><span><i class="mega-ic ic-marigold">{{icon:graduation}}</i>National conference</span></label>
+            <label class="type-opt"><input type="radio" name="event_type" value="Workshop &amp; FDP"><span><i class="mega-ic ic-mint">{{icon:presentation}}</i>Workshop / FDP</span></label>
+            <label class="type-opt"><input type="radio" name="event_type" value="Webinar series"><span><i class="mega-ic ic-coral">{{icon:hybrid}}</i>Webinar series</span></label>
+            <label class="type-opt"><input type="radio" name="event_type" value="Something else"><span><i class="mega-ic ic-lilac">{{icon:spark}}</i>Something else</span></label>
           </div>
+        </fieldset></div>
+        <div class="field-row">
           <div class="field"><label for="f-when">Tentative dates</label><input class="input" id="f-when" name="dates" type="text" placeholder="e.g. February 2027"></div>
-        </div>
-        <div class="field"><label for="f-delegates">Expected delegates</label>
-          <select class="input" id="f-delegates" name="delegates">
-            <option value="">Not sure yet</option>
-            <option>Under 100</option>
-            <option>100–300</option>
-            <option>300–800</option>
-            <option>800+</option>
-          </select>
+          <div class="field"><fieldset>
+            <legend>Expected delegates</legend>
+            <div class="dseg">
+              <label><input type="radio" name="delegates" value="" checked><span>Not sure</span></label>
+              <label><input type="radio" name="delegates" value="Under 100"><span>&lt;100</span></label>
+              <label><input type="radio" name="delegates" value="100–300"><span>100–300</span></label>
+              <label><input type="radio" name="delegates" value="300–800"><span>300–800</span></label>
+              <label><input type="radio" name="delegates" value="800+"><span>800+</span></label>
+            </div>
+          </fieldset></div>
         </div>
         <div class="field"><fieldset>
           <legend>What can we help with?</legend>
@@ -70,6 +74,7 @@
         <div class="field"><label for="f-msg">About your event *</label><textarea class="input" id="f-msg" name="message" placeholder="Tracks, expected papers, sponsoring society, what's worrying you most…" required></textarea></div>
         <div class="form-foot">
           <button class="btn btn-primary btn-lg" type="submit">Send enquiry {{icon:arrow}}</button>
+          <button class="btn btn-outline btn-lg wa-send" type="button" data-wa-send><span class="wa-ic">{{icon:whatsapp}}</span> Send on WhatsApp instead</button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </div>
         <p class="form-note">We use your details only to reply to this enquiry. See our <a href="privacy.html">privacy policy</a>.</p>
@@ -80,7 +85,7 @@
       <div class="side-card">
         <h3>Prefer to talk?</h3>
         <div class="reach">
-          <a href="https://wa.me/918904732462" target="_blank" rel="noopener"><span class="mega-ic ic-wa">{{icon:whatsapp}}</span><span><small>WhatsApp</small><b>Message us</b></span></a>
+          <a href="https://wa.me/918904732462" target="_blank" rel="noopener"><span class="mega-ic ic-wa">{{icon:whatsapp}}</span><span><small>WhatsApp</small><b>Message us</b></span><em class="fast">Fastest</em></a>
           <a href="tel:+918904732462"><span class="mega-ic ic-marigold">{{icon:phone}}</span><span><small>Call</small><b>+91 89047 32462</b></span></a>
           <a href="mailto:vivrantechnologies@gmail.com"><span class="mega-ic ic-indigo">{{icon:mail}}</span><span><small>Email</small><b>vivrantechnologies@gmail.com</b></span></a>
         </div>
@@ -93,9 +98,34 @@
           <li><div><b>An itemised quote &amp; timeline</b><p>In writing, usually within two working days.</p></div></li>
         </ol>
       </div>
-      <div class="side-card">
-        <h3>Visit us</h3>
-        <address>M/s. Vivran Technologies<br>#84, 3rd Main, BHCS Layout,<br>BTM 2nd Stage, Bengaluru – 560 076<br>Karnataka, India</address>
+      <div class="side-card map-card">
+        <div class="map-art" aria-hidden="true"><i class="road r1"></i><i class="road r2"></i><i class="road r3"></i><i class="road r4"></i><span class="map-pin">{{icon:pin}}</span><span class="map-label">BTM 2nd Stage</span></div>
+        <div class="map-body">
+          <h3>Visit us</h3>
+          <address>M/s. Vivran Technologies<br>#84, 3rd Main, BHCS Layout,<br>BTM 2nd Stage, Bengaluru – 560 076<br>Karnataka, India</address>
+          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=BHCS%20Layout%2C%20BTM%202nd%20Stage%2C%20Bengaluru%20560076" target="_blank" rel="noopener">Open in Google Maps {{icon:arrow-up-right}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-more">
+  <div class="container">
+    <div class="trust" data-reveal>
+      <p class="trust-t">Trusted by the committees behind</p>
+      <ul><li>IEEE MAPCON</li><li>IEEE APS / MTT-S webinars</li><li>IEEE Runtime</li></ul>
+      <div class="trust-stats"><span><b>28</b> conferences</span><span><b>20+</b> committees</span><span><b>50+</b> countries</span></div>
+    </div>
+    <div class="faq-layout cq">
+      <div class="section-head faq-head" data-reveal style="margin-bottom:0">
+        <p class="eyebrow"><span class="dot"></span>Before you write</p>
+        <h2 class="h2">Three quick answers.</h2>
+      </div>
+      <div class="faq-list" data-stagger>
+        <details class="faq-item"><summary>How early should we contact you?<span class="pm">{{icon:plus}}</span></summary><div class="faq-a">Ideally when your dates are fixed – six to nine months ahead for a full conference, a few weeks for a workshop. We've also stepped in on short timelines, so reach out either way.</div></details>
+        <details class="faq-item"><summary>We only need registration. Is that okay?<span class="pm">{{icon:plus}}</span></summary><div class="faq-a">Of course. Every service can be taken on its own – many committees start with one piece and add more later.</div></details>
+        <details class="faq-item"><summary>Do you work outside Bengaluru?<span class="pm">{{icon:plus}}</span></summary><div class="faq-a">Yes. We work across India, on-site and remote.</div></details>
       </div>
     </div>
   </div>

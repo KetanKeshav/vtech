@@ -142,6 +142,79 @@
     window.addEventListener('scroll', () => { if (!tocTick) { tocTick = true; requestAnimationFrame(drawToc); } }, { passive: true });
     drawToc();
   }
+  /* ---------- Legal pages: reading time, clause links, search ---------- */
+  if (toc && prose) {
+    const words = prose.textContent.trim().split(/\s+/).length;
+    const meta = $('.legal-meta');
+    if (meta) { const rt = document.createElement('span'); rt.innerHTML = `Reading time <b>~${Math.max(1, Math.round(words / 220))} min</b>`; meta.appendChild(rt); }
+
+    $$('section[id] > h2', prose).forEach((h) => {
+      const id = h.parentElement.id;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'clause-link'; b.setAttribute('aria-label', 'Copy link to this section'); b.textContent = '#';
+      b.addEventListener('click', async () => {
+        const url = location.href.split('#')[0] + '#' + id;
+        try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; } catch (e) { location.hash = id; b.textContent = 'Linked'; }
+        b.classList.add('is-done');
+        setTimeout(() => { b.textContent = '#'; b.classList.remove('is-done'); }, 1800);
+      });
+      h.appendChild(b);
+    });
+
+    const what = document.body.classList.contains('page-privacy') || /privacy/.test(location.pathname) ? 'policy' : 'terms';
+    const box = document.createElement('div');
+    box.className = 'toc-search';
+    box.innerHTML = `<input type="search" placeholder="Search the ${what}" aria-label="Search the ${what}" autocomplete="off"><p class="ts-out" aria-live="polite"></p>`;
+    const head = $('.toc-bar', toc) || $('.toc-h', toc);
+    head.insertAdjacentElement('afterend', box);
+    const input = $('input', box), out = $('.ts-out', box);
+    const tocLinks = $$('ol a', toc);
+    let marks = [], cur = -1, tId;
+    const clear = () => {
+      $$('mark.hl-q', prose).forEach((m) => { const t = document.createTextNode(m.textContent); m.replaceWith(t); });
+      prose.normalize();
+      tocLinks.forEach((a) => a.classList.remove('is-match', 'is-miss'));
+      marks = []; cur = -1; out.textContent = '';
+    };
+    const search = () => {
+      clear();
+      const q = input.value.trim();
+      if (q.length < 2) return;
+      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      const hit = new Set();
+      $$('section[id]', prose).forEach((sec) => {
+        const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('button') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((n) => {
+          const text = n.nodeValue; re.lastIndex = 0;
+          if (!re.test(text)) return;
+          re.lastIndex = 0;
+          const frag = document.createDocumentFragment(); let last = 0, m;
+          while ((m = re.exec(text))) {
+            frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const mk = document.createElement('mark'); mk.className = 'hl-q'; mk.textContent = m[0];
+            frag.appendChild(mk); marks.push(mk); last = m.index + m[0].length;
+          }
+          frag.appendChild(document.createTextNode(text.slice(last)));
+          n.replaceWith(frag); hit.add(sec.id);
+        });
+      });
+      tocLinks.forEach((a) => a.classList.add(hit.has(a.hash.slice(1)) ? 'is-match' : 'is-miss'));
+      out.textContent = marks.length ? `${marks.length} match${marks.length > 1 ? 'es' : ''} in ${hit.size} section${hit.size > 1 ? 's' : ''} · Enter for next` : 'No matches';
+    };
+    input.addEventListener('input', () => { clearTimeout(tId); tId = setTimeout(search, 180); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { input.value = ''; clear(); }
+      if (e.key === 'Enter' && marks.length) {
+        e.preventDefault();
+        if (marks[cur]) marks[cur].classList.remove('is-cur');
+        cur = (cur + 1) % marks.length;
+        marks[cur].classList.add('is-cur');
+        marks[cur].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        out.textContent = `${cur + 1} of ${marks.length} · Enter for next`;
+      }
+    });
+  }
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
   /* ---------- Packages: "What are you planning?" picker ---------- */

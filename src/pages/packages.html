@@ -76,37 +76,54 @@
 
 <section class="section section-white" id="compare">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow"><span class="dot"></span>Compare</p>
-      <h2 class="h2">What's in each package.</h2>
-      <p>Anything marked "add-on" can be included in a quote. Anything not listed – ask; we've probably built it before.</p>
+    <div class="section-head-row">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="dot"></span>Compare</p>
+        <h2 class="h2">What's in each package.</h2>
+        <p>Anything marked "add-on" can be included in a quote. Anything not listed – ask; we've probably built it before.</p>
+      </div>
+      <ul class="cmp-legend" data-reveal aria-label="Key">
+        <li><span class="y">{{icon:check}}</span> Included</li>
+        <li><span class="o">Add-on</span> Available on request</li>
+        <li><span class="n">–</span> Not included</li>
+      </ul>
     </div>
-    <div class="table-wrap" data-reveal>
+    <div class="cmp-switch" role="group" aria-label="Show package" data-cmp-switch>
+      <button type="button" data-col="2">Workshop &amp; FDP</button>
+      <button type="button" data-col="3" aria-pressed="true">National</button>
+      <button type="button" data-col="4">International</button>
+    </div>
+    <div class="table-wrap cmp-wrap" data-reveal data-show="3">
       <table class="cmp-table">
         <thead>
-          <tr><th>Feature</th><th>Workshop &amp; FDP<small>Short events</small></th><th class="col-feat">National<small>Most requested</small></th><th>International<small>Society-sponsored</small></th></tr>
+          <tr>
+            <th><span class="cmp-th-feat">Feature</span></th>
+            <th><span class="cmp-th"><span class="pkg-ic ic-mint">{{icon:presentation}}</span><b>Workshop &amp; FDP</b><small>Short events · up to ~300</small><a href="contact.html?package=Workshop%20%26%20FDP">Get a quote {{icon:arrow}}</a></span></th>
+            <th class="col-feat"><span class="cmp-th"><span class="cmp-pop">Most requested</span><span class="pkg-ic" style="background:var(--night);color:var(--marigold)">{{icon:graduation}}</span><b>National</b><small>Campus conferences · 150–800</small><a href="contact.html?package=National%20conference">Get a quote {{icon:arrow}}</a></span></th>
+            <th><span class="cmp-th"><span class="pkg-ic ic-indigo">{{icon:broadcast}}</span><b>International</b><small>Society-sponsored · 300+</small><a href="contact.html?package=International%20conference">Get a quote {{icon:arrow}}</a></span></th>
+          </tr>
         </thead>
         <tbody>
-          <tr class="group"><td colspan="4">Website</td></tr>
+          <tr class="group"><td colspan="4"><span class="grp">{{icon:website}} Website</span></td></tr>
           <tr><td>Event website on your domain</td><td>One page</td><td class="col-feat">Multi-page</td><td>Multi-page</td></tr>
           <tr><td>Custom design &amp; event identity</td><td><span class="o">Add-on</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Same-day content updates</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
-          <tr class="group"><td colspan="4">Registration &amp; payments</td></tr>
+          <tr class="group"><td colspan="4"><span class="grp">{{icon:payments}} Registration &amp; payments</span></td></tr>
           <tr><td>Online registration with UPI, cards &amp; net banking</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Category-wise &amp; early-bird pricing</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Automatic invoices</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>USD payments for international delegates</td><td><span class="n">–</span></td><td class="col-feat"><span class="o">Add-on</span></td><td><span class="y">{{icon:check}}</span></td></tr>
-          <tr class="group"><td colspan="4">Papers &amp; programme</td></tr>
+          <tr class="group"><td colspan="4"><span class="grp">{{icon:papers}} Papers &amp; programme</span></td></tr>
           <tr><td>Submission system setup (CMT / EasyChair / EDAS)</td><td><span class="n">–</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Reviewer reminders &amp; decision mails</td><td><span class="n">–</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Camera-ready, copyright &amp; PDF eXpress</td><td><span class="n">–</span></td><td class="col-feat"><span class="o">Add-on</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Programme schedule &amp; chair sheets</td><td><span class="n">–</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
-          <tr class="group"><td colspan="4">Event days</td></tr>
+          <tr class="group"><td colspan="4"><span class="grp">{{icon:onsite}} Event days</span></td></tr>
           <tr><td>Attendance tracking</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>QR badges &amp; check-in desk</td><td><span class="o">Add-on</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Hybrid sessions &amp; live streaming</td><td><span class="o">Add-on</span></td><td class="col-feat"><span class="o">Add-on</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Verifiable e-certificates</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
-          <tr class="group"><td colspan="4">Close-out</td></tr>
+          <tr class="group"><td colspan="4"><span class="grp">{{icon:finance}} Close-out</span></td></tr>
           <tr><td>Registration &amp; payment reports</td><td><span class="y">{{icon:check}}</span></td><td class="col-feat"><span class="y">{{icon:check}}</span></td><td><span class="y">{{icon:check}}</span></td></tr>
           <tr><td>Financial closing report</td><td><span class="n">–</span></td><td class="col-feat"><span class="o">Add-on</span></td><td><span class="y">{{icon:check}}</span></td></tr>
         </tbody>
@@ -120,14 +137,71 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow"><span class="dot"></span>Add-ons</p>
       <h2 class="h2">Extend any package.</h2>
+      <p>Add what your event needs, when it needs it. Each add-on is priced separately and listed line by line in your quote.</p>
     </div>
-    <div class="addons" data-stagger>
-      <div class="addon"><span class="mega-ic ic-coral">{{icon:hybrid}}</span><div><b>Hybrid &amp; streaming</b><p>Remote speakers, live streams and recordings.</p></div></div>
-      <div class="addon"><span class="mega-ic ic-indigo">{{icon:outreach}}</span><div><b>CFP outreach campaign</b><p>Mailers and social media through the submission window.</p></div></div>
-      <div class="addon"><span class="mega-ic ic-marigold">{{icon:design}}</span><div><b>Print &amp; venue branding</b><p>Backdrops, standees, signage and delegate kits.</p></div></div>
-      <div class="addon"><span class="mega-ic ic-mint">{{icon:finance}}</span><div><b>Sponsorship management</b><p>Packages, invoices and logo placement for sponsors.</p></div></div>
-      <div class="addon"><span class="mega-ic ic-lilac">{{icon:papers}}</span><div><b>Proceedings preparation</b><p>Front matter, indexes and publisher-ready files.</p></div></div>
-      <div class="addon"><span class="mega-ic ic-indigo">{{icon:onsite}}</span><div><b>Extra on-site staff</b><p>Additional desk and hall volunteers, briefed by us.</p></div></div>
+    <div class="ad-grid" data-stagger>
+      <div class="ad ad-big">
+        <figure class="ad-photo">{{photo:big-screen}}</figure><div class="ad-body">
+          <span class="mega-ic ic-coral">{{icon:hybrid}}</span>
+          <h3>Hybrid &amp; streaming</h3>
+          <p>Remote speakers, live streams and recordings – tech-checked before every session.</p>
+          <p class="ad-works">{{icon:layers}} Workshop · National · included in International</p>
+          <a class="ad-link" href="contact.html?service=Hybrid%20%26%20streaming">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="ad-body">
+          <span class="mega-ic ic-indigo">{{icon:outreach}}</span>
+          <h3>CFP outreach campaign</h3>
+          <p>Mailers and social media through the submission window.</p>
+          <p class="ad-works">{{icon:layers}} Any package</p>
+          <a class="ad-link" href="contact.html?service=Outreach">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="ad-body">
+          <span class="mega-ic ic-marigold">{{icon:design}}</span>
+          <h3>Print &amp; venue branding</h3>
+          <p>Backdrops, standees, signage and delegate kits.</p>
+          <p class="ad-works">{{icon:layers}} Any package</p>
+          <a class="ad-link" href="contact.html?service=Design%20%26%20print">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="ad-body">
+          <span class="mega-ic ic-mint">{{icon:finance}}</span>
+          <h3>Sponsorship management</h3>
+          <p>Packages, invoices and logo placement for sponsors.</p>
+          <p class="ad-works">{{icon:layers}} Any package</p>
+          <a class="ad-link" href="contact.html?service=Finance%20%26%20reporting">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="ad-body">
+          <span class="mega-ic ic-lilac">{{icon:papers}}</span>
+          <h3>Proceedings preparation</h3>
+          <p>Front matter, indexes and publisher-ready files.</p>
+          <p class="ad-works">{{icon:layers}} National · included in International</p>
+          <a class="ad-link" href="contact.html?service=Paper%20submission">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad">
+        <div class="ad-body">
+          <span class="mega-ic ic-indigo">{{icon:onsite}}</span>
+          <h3>Extra on-site staff</h3>
+          <p>Additional desk and hall volunteers, briefed by us.</p>
+          <p class="ad-works">{{icon:layers}} Any package</p>
+          <a class="ad-link" href="contact.html?service=On-site%20support">Add to enquiry {{icon:plus}}</a>
+        </div>
+      </div>
+      <div class="ad ad-ask">
+        <div class="ad-body">
+          <span class="mega-ic">{{icon:spark}}</span>
+          <h3>Need something else?</h3>
+          <p>If your event needs something that isn't listed here, ask. We've probably built it before.</p>
+          <a class="btn btn-primary btn-sm" href="contact.html">Ask us {{icon:arrow}}</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

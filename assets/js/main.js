@@ -119,9 +119,19 @@
     }));
   }
 
+  /* ---------- Compare table: one package at a time on phones ---------- */
+  const cmpSwitch = document.querySelector('[data-cmp-switch]');
+  if (cmpSwitch) {
+    const wrap = document.querySelector('.cmp-wrap');
+    cmpSwitch.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+      cmpSwitch.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      wrap.dataset.show = btn.dataset.col;
+    }));
+  }
+
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .pk, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+    $$('.tile, .pkg, .pk, .ad, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();

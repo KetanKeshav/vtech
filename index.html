@@ -153,208 +153,92 @@
 
   <!-- Product showcase -->
   <div class="container hero-demo">
-    <p class="hero-demo-label"><span></span>See what your delegates and committee get<span></span></p>
-    <div class="showcase" data-showcase>
-      <div class="showcase-tabs" role="tablist" aria-label="What we build">
-        <button class="showcase-tab" role="tab" aria-selected="true" aria-controls="scr-site" id="tab-site"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M7 13h6M7 16h4"/></svg> Conference website<span class="bar"><i></i></span></button>
-        <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-reg" id="tab-reg" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h3"/></svg> Registration &amp; payments<span class="bar"><i></i></span></button>
-        <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-papers" id="tab-papers" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Paper workflow<span class="bar"><i></i></span></button>
-        <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-event" id="tab-event" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/></svg> Event day<span class="bar"><i></i></span></button>
+    <div class="explore" data-explore>
+      <div class="explore-side">
+        <p class="eyebrow"><span class="dot"></span>What you get</p>
+        <h2 class="h2 explore-h">One team. Four things done properly.</h2>
+        <div class="explore-tabs" role="tablist" aria-label="What we build">
+          <button class="ex-tab" role="tab" id="ex-t1" aria-controls="ex-p1" aria-selected="true">
+            <span class="ex-ic ic-indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M7 13h6M7 16h4"/></svg></span>
+            <span class="ex-body"><b>Conference website</b><span class="ex-desc">Your own site on your domain — call for papers, committees and programme, updated the same day you ask.</span></span>
+            <span class="ex-bar"><i></i></span>
+          </button>
+          <button class="ex-tab" role="tab" id="ex-t2" aria-controls="ex-p2" aria-selected="false" tabindex="-1">
+            <span class="ex-ic ic-marigold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h3"/></svg></span>
+            <span class="ex-body"><b>Registration &amp; payments</b><span class="ex-desc">UPI, cards, net banking and USD. Every payment matched to a delegate and invoiced automatically.</span></span>
+            <span class="ex-bar"><i></i></span>
+          </button>
+          <button class="ex-tab" role="tab" id="ex-t3" aria-controls="ex-p3" aria-selected="false" tabindex="-1">
+            <span class="ex-ic ic-lilac"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <span class="ex-body"><b>Paper workflow</b><span class="ex-desc">CMT, EasyChair or EDAS run for you — reviewer reminders, decisions, camera-ready and copyright.</span></span>
+            <span class="ex-bar"><i></i></span>
+          </button>
+          <button class="ex-tab" role="tab" id="ex-t4" aria-controls="ex-p4" aria-selected="false" tabindex="-1">
+            <span class="ex-ic ic-mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/></svg></span>
+            <span class="ex-body"><b>Event day</b><span class="ex-desc">QR check-in in seconds, streams for remote speakers, and certificates out the week you close.</span></span>
+            <span class="ex-bar"><i></i></span>
+          </button>
+        </div>
       </div>
 
-      <div class="showcase-frame">
-        <div class="showcase-stage">
-          <div class="screens">
-
-            <!-- A: Conference website -->
-            <div class="screen is-active" id="scr-site" role="tabpanel" aria-labelledby="tab-site" data-screen="site">
-              <div class="app">
-                <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> icacc2027.youruniversity.ac.in</span><span class="spacer"></span></div>
-                <div class="app-body"><div class="cw">
-                  <div class="cw-nav"><span class="cw-logo"><i></i>ICACC 2027</span><span>Call for papers</span><span>Committees</span><span>Keynotes</span><span>Venue &amp; travel</span><span class="reg">Register now</span></div>
-                  <div class="cw-hero">
-                    <div>
-                      <span class="cw-kicker">5th International Conference · Hybrid</span>
-                      <p class="cw-title">Advances in Communication &amp; Computing</p>
-                      <div class="cw-meta"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 12–14 March 2027</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Pune, India</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg> 600+ delegates</span></div>
-                      <div class="cw-btns"><span>Submit a paper</span><span>Download CFP</span></div>
-                    </div>
-                    <div class="cw-count">
-                      <span class="cw-count-label">Camera-ready closes in</span>
-                      <div><b>18</b><small>Days</small></div>
-                      <div><b>06</b><small>Hours</small></div>
-                      <div><b>42</b><small>Mins</small></div>
-                    </div>
-                  </div>
-                  <div class="cw-row">
-                    <div class="cw-card"><h5>Important dates</h5>
-                      <ul class="cw-dates">
-                        <li class="done"><span>Paper submission</span><span>15 Oct</span></li>
-                        <li class="done"><span>Acceptance notification</span><span>10 Dec</span></li>
-                        <li class="now"><span>Camera-ready &amp; registration</span><span>05 Jan</span></li>
-                        <li><span>Conference</span><span>12 Mar</span></li>
-                      </ul>
-                    </div>
-                    <div class="cw-card"><h5>Keynote speakers</h5>
-                      <ul class="cw-speakers">
-                        <li><span class="av av-a">SI</span><span><b>Prof. S. Iyer</b><small>Wireless systems</small></span></li>
-                        <li><span class="av av-b">MC</span><span><b>Dr. M. Chen</b><small>Edge AI</small></span></li>
-                        <li><span class="av av-c">RM</span><span><b>Dr. R. Menon</b><small>VLSI design</small></span></li>
-                      </ul>
-                    </div>
-                    <div class="cw-card"><h5>Conference tracks</h5>
-                      <div class="cw-tracks"><span>Wireless &amp; 5G</span><span>Signal processing</span><span>VLSI &amp; embedded</span><span>AI / ML</span><span>IoT systems</span><span>Networks</span><span>Optical comm.</span><span>Security</span></div>
-                    </div>
-                  </div>
-                </div></div>
+      <div class="explore-stage">
+        <!-- 1. Website -->
+        <div class="ex-panel is-active" role="tabpanel" id="ex-p1" aria-labelledby="ex-t1">
+          <figure class="ex-photo"><img src="assets/img/photos/hall-window-800.webp" srcset="assets/img/photos/hall-window-800.webp 800w, assets/img/photos/hall-window-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A full hall during a talk, with tall arched windows" loading="lazy" decoding="async"></figure>
+          <div class="ex-card ex-site" aria-hidden="true">
+            <div class="ex-browser"><i></i><i></i><i></i><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> icacc2027.youruniversity.ac.in</span></div>
+            <div class="ex-site-body">
+              <p class="ex-kicker">5th International Conference · Hybrid</p>
+              <p class="ex-site-title">Advances in Communication &amp; Computing</p>
+              <p class="ex-site-meta"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 12–14 March 2027</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Pune, India</span></p>
+              <div class="ex-site-row">
+                <span class="ex-btn">Submit a paper</span>
+                <div class="ex-count"><span><b>18</b>days</span><span><b>06</b>hrs</span><span><b>42</b>min</span></div>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- B: Registration dashboard -->
-            <div class="screen" id="scr-reg" role="tabpanel" aria-labelledby="tab-reg" data-screen="reg">
-              <div class="app">
-                <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> admin.icacc2027.youruniversity.ac.in</span><span class="spacer"></span></div>
-                <div class="app-body">
-                  <aside class="side">
-                    <div class="side-brand"><i></i>ICACC Admin</div>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg> Overview</a>
-                    <a class="on"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg> Registrations <span class="n">12</span></a>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h3"/></svg> Payments</a>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg> Invoices</a>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Papers</a>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg> Communications</a>
-                    <a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/></svg> Check-in</a>
-                    <div class="side-foot"><b>Early-bird ends</b>in 6 days · 31 Dec</div>
-                  </aside>
-                  <div class="main">
-                    <div class="main-head">
-                      <div><h4>Registrations</h4><small>Updated just now · All categories</small></div>
-                      <div class="actions"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg> GST report</span><span class="pri"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg> Export to Excel</span></div>
-                    </div>
-                    <div class="kpis">
-                      <div class="kpi"><small>Registered delegates</small><b>312</b><span class="delta">+24 this week</span></div>
-                      <div class="kpi"><small>Collected (incl. GST)</small><b>₹21.4L</b><span class="delta">+₹1.9L</span></div>
-                      <div class="kpi"><small>Pending payments</small><b>18</b><span class="delta warn">Reminders sent</span></div>
-                      <div class="kpi"><small>International</small><b>27</b><span class="delta">USD · 9 countries</span></div>
-                    </div>
-                    <div class="dash-row">
-                      <div class="panel">
-                        <h5>Daily registrations <small>Last 14 days</small></h5>
-                        <div class="chart"><i style="--h:22%"></i><i style="--h:30%"></i><i style="--h:26%"></i><i style="--h:38%"></i><i style="--h:34%"></i><i style="--h:48%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:56%"></i><i style="--h:70%"></i><i class="hi" style="--h:78%"></i><i class="hi" style="--h:92%"></i><i class="hi" style="--h:84%"></i></div>
-                        <div class="chart-x"><span>12 Dec</span><span>18 Dec</span><span>25 Dec</span></div>
-                        <div class="legend"><span><i style="background:#e3e0fb"></i>Regular</span><span><i style="background:#5847eb"></i>Early-bird rush</span></div>
-                      </div>
-                      <div class="panel">
-                        <h5>Latest registrations <small>312 total</small></h5>
-                        <table class="tbl">
-                          <thead><tr><th>Delegate</th><th>Category</th><th>Amount</th><th>Status</th></tr></thead>
-                          <tbody>
-                            <tr><td><div class="who"><span class="av av-a">AN</span><span><b>Dr. Anjali Nair</b><small>Author · Paper #142</small></span></div></td><td>IEEE Member</td><td class="amt">₹8,260</td><td><span class="tag ok">UPI · Paid</span></td></tr>
-                            <tr><td><div class="who"><span class="av av-b">RK</span><span><b>Rahul Kulkarni</b><small>Author · Paper #87</small></span></div></td><td>Student</td><td class="amt">₹4,720</td><td><span class="tag ok">Card · Paid</span></td></tr>
-                            <tr><td><div class="who"><span class="av av-c">MS</span><span><b>M. Sato</b><small>Delegate</small></span></div></td><td>International</td><td class="amt">$350</td><td><span class="tag wait">Pending</span></td></tr>
-                            <tr><td><div class="who"><span class="av av-d">PV</span><span><b>Priya Venkatesh</b><small>Author · Paper #203</small></span></div></td><td>Non-member</td><td class="amt">₹10,030</td><td><span class="tag ok">Net banking</span></td></tr>
-                            <tr><td><div class="who"><span class="av av-e">SG</span><span><b>S. Ghosh</b><small>Session chair</small></span></div></td><td>Invited</td><td class="amt">—</td><td><span class="tag info">Complimentary</span></td></tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <!-- 2. Registration -->
+        <div class="ex-panel" role="tabpanel" id="ex-p2" aria-labelledby="ex-t2" hidden>
+          <figure class="ex-photo"><img src="assets/img/photos/team-800.webp" srcset="assets/img/photos/team-800.webp 800w, assets/img/photos/team-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A small team celebrating around a laptop" loading="lazy" decoding="async"></figure>
+          <div class="ex-card ex-pay" aria-hidden="true">
+            <p class="ex-pay-head"><span class="ex-logo"></span>ICACC 2027 · Registration</p>
+            <div class="ex-pay-line"><span>Student · Early bird</span><b>₹4,720</b></div>
+            <div class="ex-methods"><span class="on">UPI</span><span>Card</span><span>Net banking</span></div>
+            <div class="ex-paid"><span class="ex-tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Payment successful</b><small>Invoice INV-0412 emailed</small></div></div>
+          </div>
+        </div>
+
+        <!-- 3. Papers -->
+        <div class="ex-panel" role="tabpanel" id="ex-p3" aria-labelledby="ex-t3" hidden>
+          <figure class="ex-photo"><img src="assets/img/photos/students-800.webp" srcset="assets/img/photos/students-800.webp 800w, assets/img/photos/students-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Students working together with laptops" loading="lazy" decoding="async"></figure>
+          <div class="ex-card ex-paper" aria-hidden="true">
+            <p class="ex-kicker dark">Paper #203 · Track 2</p>
+            <p class="ex-paper-title">A low-power front-end for 6G receivers</p>
+            <ol class="ex-steps">
+              <li class="done"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Submitted</li>
+              <li class="done"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>3 reviews in</li>
+              <li class="done"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Accepted</li>
+              <li class="now"><span></span>Camera-ready</li>
+            </ol>
+            <p class="ex-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Reminder sent to 4 authors · due 05 Jan</p>
+          </div>
+        </div>
+
+        <!-- 4. Event day -->
+        <div class="ex-panel" role="tabpanel" id="ex-p4" aria-labelledby="ex-t4" hidden>
+          <figure class="ex-photo"><img src="assets/img/photos/audience-800.webp" srcset="assets/img/photos/audience-800.webp 800w, assets/img/photos/audience-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Delegates seated in a conference hall, facing the stage" loading="lazy" decoding="async"></figure>
+          <div class="ex-card ex-badge" aria-hidden="true">
+            <div class="ex-badge-top"><span class="ex-logo"></span>ICACC 2027 · Delegate</div>
+            <div class="ex-badge-body">
+              <div><b>Dr. Priya Raman</b><small>Author · Paper #203</small></div>
+              <div class="qr ex-qr" data-seed="17"></div>
             </div>
-
-            <!-- C: Paper workflow -->
-            <div class="screen" id="scr-papers" role="tabpanel" aria-labelledby="tab-papers" data-screen="papers">
-              <div class="app">
-                <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> admin.icacc2027.youruniversity.ac.in/papers</span><span class="spacer"></span></div>
-                <div class="app-body">
-                  <div class="board">
-                    <div class="main-head">
-                      <div><h4>Paper workflow</h4><small>Synced with submission system · 412 papers across 8 tracks</small></div>
-                      <div class="board-filters"><span class="on">All tracks</span><span>Wireless &amp; 5G</span><span>AI / ML</span><span>VLSI</span></div>
-                    </div>
-                    <div class="cols">
-                      <div class="col">
-                        <div class="col-h"><span><i style="background:#9a97ab"></i>Under review</span><b>96</b></div>
-                        <div class="paper"><span class="pid"><span>#318 · Wireless</span><span>2 / 3 reviews</span></span><b>Low-power LoRa mesh networks for agricultural sensing</b><span class="pf"><span class="score"><i class="f"></i><i class="f"></i><i></i></span><span class="avs"><span class="av av-a">KR</span><span class="av av-c">DM</span></span></span></div>
-                        <div class="paper"><span class="pid"><span>#327 · AI / ML</span><span>1 / 3 reviews</span></span><b>Federated learning for privacy-preserving medical imaging</b><span class="pf"><span class="score"><i class="f"></i><i></i><i></i></span><span class="avs"><span class="av av-b">AJ</span></span></span></div>
-                        <div class="paper"><span class="pid"><span>#331 · Networks</span><span>Reminder sent</span></span><b>QoS-aware routing in software-defined vehicular networks</b></div>
-                      </div>
-                      <div class="col">
-                        <div class="col-h"><span><i style="background:#5847eb"></i>Accepted</span><b>138</b></div>
-                        <div class="paper"><span class="pid"><span>#142 · Signal proc.</span><span>Oral</span></span><b>Sparse channel estimation for mmWave MIMO using deep unfolding</b><span class="pf"><span class="score"><i class="f"></i><i class="f"></i><i class="f"></i></span><span class="tag info">Notified</span></span></div>
-                        <div class="paper"><span class="pid"><span>#087 · VLSI</span><span>Poster</span></span><b>Approximate multipliers for energy-efficient edge inference</b><span class="pf"><span class="score"><i class="f"></i><i class="f"></i><i></i></span><span class="tag info">Notified</span></span></div>
-                      </div>
-                      <div class="col">
-                        <div class="col-h"><span><i style="background:#e48f00"></i>Camera-ready</span><b>112</b></div>
-                        <div class="paper"><span class="pid"><span>#203 · IoT</span><span>Due 05 Jan</span></span><b>Digital twin framework for smart campus energy management</b><span class="pf"><span class="tag ok">PDF eXpress ✓</span><span class="tag ok">Copyright ✓</span></span></div>
-                        <div class="paper"><span class="pid"><span>#215 · AI / ML</span><span>Due 05 Jan</span></span><b>Explainable crop-disease detection on low-cost devices</b><span class="pf"><span class="tag wait">Fix margins</span><span class="tag ok">Copyright ✓</span></span></div>
-                      </div>
-                      <div class="col">
-                        <div class="col-h"><span><i style="background:#0f9f76"></i>Scheduled</span><b>87</b></div>
-                        <div class="paper"><span class="pid"><span>Session 3B · Hall 2</span><span>Day 2 · 11:30</span></span><b>Wireless Systems I — 6 papers</b><span class="pf"><span class="avs"><span class="av av-a">AN</span><span class="av av-d">PV</span><span class="av av-b">RK</span><span class="av av-e">+3</span></span><span class="tag ok">Chair confirmed</span></span></div>
-                        <div class="paper"><span class="pid"><span>Session 4A · Hall 1</span><span>Day 2 · 14:00</span></span><b>Edge AI &amp; Embedded — 5 papers</b><span class="pf"><span class="tag ok">Remote: 2</span><span class="tag ok">Chair confirmed</span></span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- D: Event day -->
-            <div class="screen" id="scr-event" role="tabpanel" aria-labelledby="tab-event" data-screen="event">
-              <div class="app">
-                <div class="app-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> checkin.icacc2027.youruniversity.ac.in</span><span class="spacer"></span></div>
-                <div class="app-body">
-                  <div class="ev">
-                    <div class="ev-card">
-                      <h5>Registration desk · Scanner 2 <span class="live-badge"><i></i>LIVE</span></h5>
-                      <div class="scan"><div class="qr" data-seed="42"></div></div>
-                      <div class="ev-ok"><span class="toast-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Dr. Anjali Nair checked in</b><small>Badge printed · Kit collected</small></span></div>
-                    </div>
-                    <div class="ev-card">
-                      <h5>Day 2 · Attendance <span style="font:500 11px var(--mono);color:#8f8bb6">13 MAR · 11:42 IST</span></h5>
-                      <div class="ring-wrap">
-                        <div class="ring">
-                          <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle class="ring-fg" cx="75" cy="75" r="64" fill="none" stroke="#ffb224" stroke-width="12" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="34"/></svg>
-                          <div class="lbl"><b data-checked>286</b><small>of 312 checked in</small></div>
-                        </div>
-                        <div class="ring-stats">
-                          <div><b>41</b>Remote attendees</div>
-                          <div><b>6</b>Parallel sessions</div>
-                          <div><b>0</b>Open help tickets</div>
-                        </div>
-                      </div>
-                      <h5 style="margin-top:4px">Recent check-ins</h5>
-                      <ul class="feed">
-                        <li><span class="av av-b">RK</span>Rahul Kulkarni<small>11:41</small></li>
-                        <li><span class="av av-d">PV</span>Priya Venkatesh<small>11:39</small></li>
-                        <li><span class="av av-c">MS</span>M. Sato<small>11:36</small></li>
-                      </ul>
-                    </div>
-                    <div class="ev-card">
-                      <h5>Live programme</h5>
-                      <div class="halls">
-                        <div class="hall"><span class="tm">11:30</span><span><b>Session 3B · Wireless Systems</b><small>Hall 2 · Streaming</small></span><span class="now">NOW</span></div>
-                        <div class="hall"><span class="tm">11:30</span><span><b>Session 3C · Edge AI</b><small>Hall 3 · 2 remote talks</small></span><span class="now">NOW</span></div>
-                        <div class="hall"><span class="tm">13:00</span><span><b>Lunch &amp; poster session</b><small>Atrium</small></span><span class="soon">NEXT</span></div>
-                        <div class="hall"><span class="tm">14:00</span><span><b>Keynote · Dr. M. Chen</b><small>Main auditorium</small></span><span class="soon">14:00</span></div>
-                      </div>
-                      <div class="cert-progress">
-                        <span>E-certificates generated</span>
-                        <div class="bar"><i></i></div>
-                        <span style="color:#8f8bb6">Sent automatically after closing ceremony</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+            <div class="ex-checked"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Checked in · Hall A · 09:12</div>
           </div>
         </div>
       </div>
-      <p class="showcase-caption">Real interfaces we build and run for organising committees · sample data</p>
     </div>
   </div>
 </section>
@@ -378,7 +262,7 @@
       <div class="stat"><p class="stat-num"><span data-count="28">28</span></p><p>Conferences delivered end-to-end</p></div>
       <div class="stat"><p class="stat-num"><span data-count="20">20</span><sup>+</sup></p><p>Organising committees served</p></div>
       <div class="stat"><p class="stat-num"><span data-count="2000">2,000</span><sup>+</sup></p><p>Hours of live event support</p></div>
-      <div class="stat"><p class="stat-num"><span data-count="5">5</span></p><p>Countries our delegates come from</p></div>
+      <div class="stat"><p class="stat-num"><span data-count="50">50</span><sup>+</sup></p><p>Countries our delegates come from</p></div>
     </div>
   </div>
 </section>

@@ -47,7 +47,7 @@
   }
 
   /* ---------- Floating cards: show once the showcase / mosaic is on screen ---------- */
-  $$('.showcase, .hero-mosaic, .hv').forEach((el) => {
+  $$('.hero-mosaic, .hv').forEach((el) => {
     if (reduceMotion || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
     const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.2 });
     o.observe(el);
@@ -192,25 +192,15 @@
   /* ---------- Marquee: duplicate content for a seamless loop ---------- */
   $$('.marquee-items, .gallery-items').forEach((track) => { track.innerHTML += track.innerHTML; });
 
-  /* ---------- Product showcase ---------- */
-  const showcase = $('[data-showcase]');
-  if (showcase) {
-    const stage = $('.showcase-stage', showcase);
-    const screens = $('.screens', showcase);
-    const tabs = $$('.showcase-tab', showcase);
-    const panes = $$('.screen', showcase);
-    const BASE_W = 1120, BASE_H = 640, INTERVAL = 6500;
-    let index = 0, timer = null, userPicked = false;
+  /* ---------- Feature explorer (home) ---------- */
+  const explore = $('[data-explore]');
+  if (explore) {
+    const tabs = $$('.ex-tab', explore);
+    const panels = $$('.ex-panel', explore);
+    const DURATION = 7000;
+    let index = 0, timer = null, userChose = false;
 
-    const fit = () => {
-      const scale = stage.clientWidth / BASE_W;
-      screens.style.transform = `scale(${scale})`;
-      stage.style.height = `${BASE_H * scale}px`;
-    };
-    fit();
-    new ResizeObserver(fit).observe(stage);
-
-    const show = (i) => {
+    const show = (i, focus = false) => {
       index = (i + tabs.length) % tabs.length;
       tabs.forEach((t, k) => {
         const on = k === index;
@@ -218,59 +208,37 @@
         t.tabIndex = on ? 0 : -1;
         t.classList.remove('is-timing');
       });
-      panes.forEach((p, k) => p.classList.toggle('is-active', k === index));
-      const pane = panes[index];
-      pane.dispatchEvent(new CustomEvent('screen:show'));
-      if (!userPicked && !reduceMotion) {
-        void tabs[index].offsetWidth; // restart the progress animation
+      panels.forEach((p, k) => {
+        const on = k === index;
+        if (on) { p.hidden = false; requestAnimationFrame(() => p.classList.add('is-active')); }
+        else { p.classList.remove('is-active'); setTimeout(() => { if (!p.classList.contains('is-active')) p.hidden = true; }, 700); }
+      });
+      if (focus) tabs[index].focus();
+      if (!userChose && !reduceMotion) {
+        void tabs[index].offsetWidth;
+        tabs[index].style.setProperty('--ex-ms', DURATION + 'ms');
         tabs[index].classList.add('is-timing');
       }
     };
-    const schedule = () => {
-      clearInterval(timer);
-      if (userPicked || reduceMotion) return;
-      timer = setInterval(() => show(index + 1), INTERVAL);
+    const stop = () => { clearInterval(timer); timer = null; tabs.forEach((t) => t.classList.remove('is-timing')); };
+    const play = () => {
+      if (userChose || reduceMotion || timer) return;
+      show(index);
+      timer = setInterval(() => show(index + 1), DURATION);
     };
-    showcase.style.setProperty('--tab-ms', `${INTERVAL}ms`);
 
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => { userPicked = true; clearInterval(timer); show(i); });
-      tab.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        userPicked = true; clearInterval(timer);
-        show(index + (e.key === 'ArrowRight' ? 1 : -1));
-        tabs[index].focus();
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => { userChose = true; stop(); show(k); });
+      t.addEventListener('keydown', (e) => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (keys[e.key]) { e.preventDefault(); userChose = true; stop(); show(index + keys[e.key], true); }
       });
     });
+    explore.addEventListener('pointerenter', () => { if (timer) { clearInterval(timer); timer = null; tabs[index].classList.add('is-paused'); } });
+    explore.addEventListener('pointerleave', () => { tabs[index].classList.remove('is-paused'); if (!userChose && !reduceMotion) { timer = setInterval(() => show(index + 1), DURATION); show(index); } });
 
-    // Pause autoplay while the showcase is off-screen
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { show(index); schedule(); } else { clearInterval(timer); }
-    }, { threshold: .25 }).observe(showcase);
-
-    // Live-feeling details on the event-day screen
-    const evPane = $('[data-screen="event"]', showcase);
-    if (evPane) {
-      const ring = $('.ring-fg', evPane);
-      const num = $('[data-checked]', evPane);
-      const certs = $('.cert-progress .bar i', evPane);
-      evPane.addEventListener('screen:show', () => {
-        const total = 312, target = 286, C = 2 * Math.PI * 64;
-        ring.style.strokeDasharray = `${C}`;
-        ring.style.transition = 'none';
-        ring.style.strokeDashoffset = `${C}`;
-        certs.style.transition = 'none'; certs.style.width = '0%';
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          ring.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)';
-          ring.style.strokeDashoffset = `${C * (1 - target / total)}`;
-          certs.style.transition = 'width 1.8s cubic-bezier(.2,.7,.2,1) .3s';
-          certs.style.width = '64%';
-        }));
-        let v = 240;
-        const step = () => { v = Math.min(target, v + 2); num.textContent = v; if (v < target) setTimeout(step, 30); };
-        step();
-      });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.35 }).observe(explore);
     }
   }
 

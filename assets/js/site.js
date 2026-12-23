@@ -47,7 +47,7 @@
 
   /* Package links pre-select the event type in the form */
   const typeSelect = document.getElementById('f-type');
-  document.querySelectorAll('[data-pkg]').forEach((a) => {
+  if (typeSelect) document.querySelectorAll('[data-pkg]').forEach((a) => {
     a.addEventListener('click', () => {
       const wanted = a.getAttribute('data-pkg');
       [...typeSelect.options].forEach((o) => { if (o.text === wanted) typeSelect.value = o.value; });
@@ -57,6 +57,7 @@
   /* Enquiry form: post to the PHP handler; if the host can't run PHP,
      fall back to a pre-filled email so no enquiry is ever lost. */
   const form = document.getElementById('enquiry');
+  if (form) {
   const status = form.querySelector('.form-status');
   const button = form.querySelector('button[type="submit"]');
   const TO = 'vivrantechnologies@gmail.com';
@@ -121,6 +122,21 @@
       field.classList.remove('is-invalid');
     }
   });
+
+  }
+
+  /* Legal pages: highlight the table-of-contents entry for the section in view */
+  const toc = document.querySelector('.toc');
+  if (toc && 'IntersectionObserver' in window) {
+    const tocLinks = [...toc.querySelectorAll('a')];
+    const tocSpy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach((a) => a.classList.toggle('is-active', a.hash === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    tocLinks.forEach((a) => { const t = document.querySelector(a.hash); if (t) tocSpy.observe(t); });
+  }
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

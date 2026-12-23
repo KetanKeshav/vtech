@@ -442,6 +442,23 @@
     drawQb();
   }
 
+  /* ---------- About: copy firm details for vendor forms ---------- */
+  const copyBtn = $('[data-copy-firm]');
+  if (copyBtn) {
+    const label = $('span', copyBtn);
+    copyBtn.addEventListener('click', async () => {
+      const rows = $$('.facts dl').map((dl) => {
+        const dts = $$('dt', dl), dds = $$('dd', dl);
+        return dts.map((dt, k) => [dt.textContent.trim(), dds[k].textContent.trim().replace(/\s+/g, ' ')]).filter(([t]) => t !== 'WhatsApp').map(([t, v]) => `${t}: ${v}`).join('\n');
+      }).join('\n');
+      let ok = false;
+      try { await navigator.clipboard.writeText(rows); ok = true; } catch (e) { ok = false; }
+      label.textContent = ok ? 'Copied – paste into your vendor form' : 'Select and copy the details above';
+      copyBtn.classList.toggle('is-done', ok);
+      setTimeout(() => { label.textContent = 'Copy firm details'; copyBtn.classList.remove('is-done'); }, 3200);
+    });
+  }
+
   /* ---------- Enquiry form ---------- */
   const form = $('#enquiry');
   if (form) {

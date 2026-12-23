@@ -2346,3 +2346,38 @@ main:has(> section.on-dark:last-child) + .cta-band { padding-top: clamp(64px, 8v
 @media (max-width: 480px) { .st { padding: 16px; } .st small { display: none; } .st .mega-ic { width: 36px; height: 36px; margin-bottom: 4px; } .st-tick { top: 14px; right: 14px; width: 22px; height: 22px; } .st b { font-size: 15px; } .stack-bar { padding: 16px; } .stack-bar .btn { justify-self: stretch; justify-content: center; } }
 .stack-sec .section-head p { color: #b9b5d9; }
 .mock-web figcaption { top: 15px; bottom: auto; }
+
+/* ===== Packages v7: quote request builder ===== */
+.qb-sec .section-head p { color: #c9c6e4; max-width: 680px; }
+.qb { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.qb-steps { display: grid; gap: 12px; }
+.qb-q { margin: 0; padding: 20px 22px 22px; border-radius: var(--r-lg); border: 1px solid rgba(255,255,255,.09); background: var(--night-2); min-width: 0; }
+.qb-q legend { float: left; width: 100%; display: flex; align-items: center; gap: 10px; padding: 0; font: 600 16px/1.2 var(--display); letter-spacing: -.01em; color: #fff; }
+.qb-q legend .icon { width: 17px; height: 17px; color: var(--marigold); }
+.qb-n { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,255,255,.08); font: 600 12px/1 var(--mono); color: #c9c6e4; }
+.qb-opts, .qb-extras { clear: both; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.qb-two .qb-opts + .qb-opts { padding-top: 8px; }
+.qb-opts label, .qb-extras label { cursor: pointer; }
+.qb-opts input, .qb-extras input { position: absolute; opacity: 0; pointer-events: none; }
+.qb-opts span, .qb-extras span { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.14); font: 500 14px/1 var(--sans); color: #d9d6f0; transition: background-color .2s, border-color .2s, color .2s; }
+.qb-extras span .icon { width: 16px; height: 16px; color: #a29ec9; }
+.qb-opts label:hover span, .qb-extras label:hover span { border-color: rgba(255,255,255,.35); color: #fff; }
+.qb-opts input:checked + span { background: var(--marigold); border-color: var(--marigold); color: var(--night); font-weight: 600; }
+.qb-extras input:checked + span { background: rgba(255,178,36,.14); border-color: var(--marigold); color: #fff; }
+.qb-extras input:checked + span .icon { color: var(--marigold); }
+.qb-opts input:focus-visible + span, .qb-extras input:focus-visible + span { outline: 2px solid var(--marigold); outline-offset: 2px; }
+.qb-card { position: sticky; top: calc(var(--header-h) + 20px); padding: 26px; border-radius: var(--r-xl); background: linear-gradient(180deg, #221c5c, var(--night-2)); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); color: #fff; }
+.qb-facts { margin-top: 16px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.06); font: 500 12.5px/1.5 var(--mono); color: #c9c6e4; }
+.qb-card .qc-rows { margin-top: 10px; }
+.qb-card .qc-rows li { animation: qbIn .35s var(--ease) both; }
+@keyframes qbIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.qc-rows em.ask { background: rgba(255,122,92,.16); color: #ff9c85; }
+.qc-rows em.sc { background: rgba(141,127,247,.18); color: #b9adff; }
+.qb-hint { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,178,36,.1); border: 1px solid rgba(255,178,36,.25); font-size: 13.5px; line-height: 1.5; color: #ffe2a8; }
+.qb-foot { margin-top: 20px; display: grid; gap: 12px; }
+.qb-foot .btn { justify-content: center; }
+.qb-foot p { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #a29ec9; }
+.qb-foot p .icon { width: 16px; height: 16px; color: #5fe0b4; flex: none; }
+@media (max-width: 960px) { .qb { grid-template-columns: 1fr; } .qb-card { position: static; } }
+@media (max-width: 480px) { .qb-q { padding: 18px; } .qb-opts span, .qb-extras span { height: 38px; padding: 0 12px; font-size: 13.5px; } .qb-card { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { .qb-card .qc-rows li { animation: none; } }

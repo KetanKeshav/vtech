@@ -391,6 +391,57 @@
     drawStack();
   }
 
+  /* ---------- Packages: quote request builder ---------- */
+  const qb = $('[data-qb]');
+  if (qb) {
+    const BASE = {
+      'Workshop & FDP': ['One-page event website', 'Registration with UPI & invoices', 'Seat limits, waitlists & attendance', 'Verifiable e-certificates', 'Registration & payment reports'],
+      'National conference': ['Multi-page website & event identity', 'Category-wise registration & invoices', 'Submission system & reviewer reminders', 'Programme schedule & chair sheets', 'QR badges & check-in desk', 'Verifiable e-certificates'],
+      'International conference': ['Everything in National', 'INR + USD payments', 'Camera-ready, copyright & PDF eXpress', 'Hybrid sessions & live streaming', 'Proceedings files for the publisher', 'Financial closing report'],
+    };
+    const EXTRA = {
+      hybrid: ['Hybrid sessions & live streaming', 'add', 'add', 'in', 'Hybrid & streaming'],
+      usd: ['USD payments for foreign delegates', 'none', 'add', 'in', ''],
+      camera: ['Camera-ready, copyright & PDF eXpress', 'none', 'add', 'in', 'Paper submission'],
+      qr: ['QR badges & check-in desk', 'add', 'in', 'in', 'On-site support'],
+      design: ['Custom design & event identity', 'add', 'in', 'in', 'Design & print'],
+      finance: ['Financial closing report', 'none', 'add', 'in', 'Finance & reporting'],
+    };
+    const COL = { 'Workshop & FDP': 1, 'National conference': 2, 'International conference': 3 };
+    const title = $('[data-qb-title]', qb), facts = $('[data-qb-facts]', qb), rows = $('[data-qb-rows]', qb), hint = $('[data-qb-hint]', qb), go = $('[data-qb-go]', qb);
+    const val = (n) => (qb.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const drawQb = () => {
+      const pkg = val('qb-pkg'), del = val('qb-del'), pap = val('qb-pap'), days = val('qb-days'), halls = val('qb-halls');
+      const xs = $$('input[name="qb-x"]:checked', qb).map((x) => x.value);
+      title.textContent = pkg;
+      facts.textContent = `${del} delegates · ${pap === 'None' ? 'no papers' : pap + ' papers'} · ${days} · ${halls}`;
+      const list = BASE[pkg].map((t) => [t, 'in', 'Included']);
+      const services = new Set();
+      let ask = false;
+      xs.forEach((x) => {
+        const e = EXTRA[x], st = e[COL[pkg]];
+        if (e[4]) services.add(e[4]);
+        if (st === 'add') list.push([e[0], 'add', 'Add-on']);
+        else if (st === 'none') { list.push([e[0], 'ask', 'Ask us']); ask = true; }
+      });
+      if (halls !== '1 hall') list.push([`Hall support across ${halls.replace(' parallel', '')}`, 'sc', 'Scoped']);
+      rows.innerHTML = list.map(([t, c, l]) => `<li>${esc(t)}<em class="${c}">${l}</em></li>`).join('');
+      let h = '';
+      if (pkg === 'Workshop & FDP' && pap !== 'None') h = 'Peer-reviewed papers usually mean the National package, which includes the submission system and reviewer reminders.';
+      else if (pkg === 'Workshop & FDP' && (del === '300–800' || del === '800+')) h = 'The Workshop package suits up to about 300 delegates. For more, we\'d usually start from National.';
+      else if (ask) h = 'Items marked "Ask us" sit outside this package, but we can usually include them in your quote.';
+      else if (pkg !== 'International conference' && xs.length >= 4) h = 'With this many extras, the International package may work out simpler. We\'ll compare both in your quote.';
+      hint.hidden = !h; hint.textContent = h;
+      const details = [`Quote request: ${pkg}`, `Delegates: ${del}`, `Papers: ${pap}`, `Days: ${days}`, `Halls: ${halls}`, xs.length ? `Extras: ${xs.map((x) => EXTRA[x][0]).join(', ')}` : ''].filter(Boolean).join('\n');
+      const q = new URLSearchParams({ package: pkg, delegates: del, details });
+      if (services.size) q.set('service', [...services].join(','));
+      go.href = 'contact.html?' + q.toString();
+    };
+    qb.addEventListener('change', drawQb);
+    drawQb();
+  }
+
   /* ---------- Enquiry form ---------- */
   const form = $('#enquiry');
   if (form) {
@@ -403,6 +454,10 @@
     const pkg = params.get('package');
     if (pkg) { const r = $(`input[name="event_type"][value="${CSS.escape(pkg)}"]`, form); if (r) r.checked = true; }
     const svc = params.get('service');
+    const del = params.get('delegates');
+    if (del) { const r = $(`input[name="delegates"][value="${CSS.escape(del)}"]`, form); if (r) r.checked = true; }
+    const details = params.get('details');
+    if (details && form.elements.message && !form.elements.message.value) form.elements.message.value = details;
     if (svc) svc.split(',').forEach((v) => { const box = $(`input[name="services"][value="${CSS.escape(v.trim())}"]`, form); if (box) box.checked = true; });
 
     // Completion ring for the three required fields

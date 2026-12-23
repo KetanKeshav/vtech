@@ -9,6 +9,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Packages</span></nav>
     <h1>Three proven starting points. <span class="hl">Tailored to you.</span></h1>
     <p class="lede">Every package starts from a conference template refined across dozens of events, then adapts to your tracks, fees and requirements. Pick the closest fit – we'll shape the rest together.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="#quote">Build my quote request {{icon:arrow}}</a><a class="btn btn-ghost-light btn-lg" href="#compare">Compare packages</a></div>
     </div>
     <div class="quote-card" data-reveal aria-label="Example of an itemised quote">
       <div class="qc-head">
@@ -206,20 +207,47 @@
   </div>
 </section>
 
-<section class="section on-dark">
+<section class="section on-dark qb-sec" id="quote">
+  <div class="bg-grid"></div>
   <div class="bg-glow glow-a" style="opacity:.6"></div>
   <div class="container">
     <div class="section-head" data-reveal>
       <p class="eyebrow eyebrow-light"><span class="dot"></span>How quotes work</p>
-      <h2 class="h2">Clear scope. No surprises.</h2>
-      <p style="color:#c9c6e4">Every event is quoted individually, based on four things. You'll get an itemised quote before any work starts, and we'll tell you before anything adds to the cost.</p>
+      <h2 class="h2">A few answers. One itemised quote.</h2>
+      <p>Every event is quoted individually, based on delegates, papers, days and the services you choose. Answer below to see your quote take shape, then send it to us – no prices are guessed here, and nothing is committed.</p>
     </div>
-    <div class="factors" data-stagger>
-      <div class="factor">{{icon:users}}<b>Delegates</b><p>Expected registrations, categories and international participation.</p></div>
-      <div class="factor">{{icon:papers}}<b>Papers &amp; tracks</b><p>Submission volume, number of tracks and publication requirements.</p></div>
-      <div class="factor">{{icon:calendar}}<b>Days &amp; venue</b><p>Event length, parallel halls and how much on-site support you need.</p></div>
-      <div class="factor">{{icon:layers}}<b>Services chosen</b><p>Which services and add-ons you take on – and which you already have.</p></div>
-    </div>
+    <form class="qb" data-qb data-reveal onsubmit="return false">
+      <div class="qb-steps">
+        <fieldset class="qb-q"><legend><span class="qb-n">1</span>What are you planning?</legend>
+          <div class="qb-opts"><label><input type="radio" name="qb-pkg" value="Workshop &amp; FDP"><span>Workshop / FDP</span></label><label><input type="radio" name="qb-pkg" value="National conference" checked><span>National conference</span></label><label><input type="radio" name="qb-pkg" value="International conference"><span>International / IEEE</span></label></div></fieldset>
+        <fieldset class="qb-q"><legend><span class="qb-n">2</span>{{icon:users}} Expected delegates</legend>
+          <div class="qb-opts"><label><input type="radio" name="qb-del" value="Under 100"><span>Under 100</span></label><label><input type="radio" name="qb-del" value="100–300" checked><span>100–300</span></label><label><input type="radio" name="qb-del" value="300–800"><span>300–800</span></label><label><input type="radio" name="qb-del" value="800+"><span>800+</span></label></div></fieldset>
+        <fieldset class="qb-q"><legend><span class="qb-n">3</span>{{icon:papers}} Papers expected</legend>
+          <div class="qb-opts"><label><input type="radio" name="qb-pap" value="None"><span>None</span></label><label><input type="radio" name="qb-pap" value="Under 100" checked><span>Under 100</span></label><label><input type="radio" name="qb-pap" value="100–300"><span>100–300</span></label><label><input type="radio" name="qb-pap" value="300+"><span>300+</span></label></div></fieldset>
+        <fieldset class="qb-q qb-two"><legend><span class="qb-n">4</span>{{icon:calendar}} Days &amp; halls</legend>
+          <div class="qb-opts"><label><input type="radio" name="qb-days" value="1 day"><span>1 day</span></label><label><input type="radio" name="qb-days" value="2–3 days" checked><span>2–3 days</span></label><label><input type="radio" name="qb-days" value="4+ days"><span>4+ days</span></label></div>
+          <div class="qb-opts"><label><input type="radio" name="qb-halls" value="1 hall" checked><span>1 hall</span></label><label><input type="radio" name="qb-halls" value="2–3 parallel halls"><span>2–3 halls</span></label><label><input type="radio" name="qb-halls" value="4+ parallel halls"><span>4+ halls</span></label></div></fieldset>
+        <fieldset class="qb-q"><legend><span class="qb-n">5</span>{{icon:layers}} Anything extra?</legend>
+          <div class="qb-extras">
+            <label><input type="checkbox" name="qb-x" value="hybrid"><span>{{icon:hybrid}} Hybrid &amp; streaming</span></label>
+            <label><input type="checkbox" name="qb-x" value="usd"><span>{{icon:payments}} USD payments</span></label>
+            <label><input type="checkbox" name="qb-x" value="camera"><span>{{icon:papers}} Camera-ready &amp; PDF eXpress</span></label>
+            <label><input type="checkbox" name="qb-x" value="qr"><span>{{icon:onsite}} QR badges &amp; check-in</span></label>
+            <label><input type="checkbox" name="qb-x" value="design"><span>{{icon:design}} Custom design</span></label>
+            <label><input type="checkbox" name="qb-x" value="finance"><span>{{icon:finance}} Financial closing report</span></label>
+          </div></fieldset>
+      </div>
+      <aside class="qb-card" aria-live="polite">
+        <div class="qc-head"><span class="qc-ic">{{icon:papers}}</span><div><p class="qc-eyebrow">Your quote request</p><p class="qc-title" data-qb-title>National conference</p></div></div>
+        <p class="qb-facts" data-qb-facts></p>
+        <ul class="qc-rows" data-qb-rows></ul>
+        <p class="qb-hint" data-qb-hint hidden></p>
+        <div class="qb-foot">
+          <a class="btn btn-primary" href="contact.html" data-qb-go>Send this request {{icon:arrow}}</a>
+          <p>{{icon:shield}} Itemised quote in writing, usually within two working days.</p>
+        </div>
+      </aside>
+    </form>
   </div>
 </section>
 

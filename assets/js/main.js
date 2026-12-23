@@ -84,6 +84,47 @@
     drawRail();
   }
 
+  /* ---------- Process: conference / workshop timings ---------- */
+  const tlSwitch = document.querySelector('[data-tl-switch]');
+  if (tlSwitch) {
+    tlSwitch.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-mode]');
+      if (!btn || btn.classList.contains('is-on')) return;
+      const mode = btn.dataset.mode;
+      tlSwitch.querySelectorAll('button').forEach((b) => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+      document.querySelectorAll('[data-conf][data-ws]').forEach((el) => {
+        const v = el.dataset[mode];
+        if (el.classList.contains('t')) {
+          const [t, unit] = v.split('|');
+          el.textContent = t;
+          const sm = document.createElement('small'); sm.textContent = unit; el.appendChild(sm);
+        } else el.textContent = v;
+        el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap');
+      });
+    });
+  }
+
+  /* ---------- Process: sticky stage bar follows the timeline ---------- */
+  const pbar = document.querySelector('[data-pbar]');
+  if (pbar) {
+    const links = Array.from(pbar.querySelectorAll('a'));
+    const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+    let pTick = false;
+    const drawBar = () => {
+      const mark = window.innerHeight * 0.45;
+      let idx = -1;
+      targets.forEach((t, k) => { if (t && t.getBoundingClientRect().top < mark) idx = k; });
+      links.forEach((a, k) => { a.classList.toggle('is-on', k === idx); a.classList.toggle('is-past', k < idx); });
+      pbar.style.setProperty('--pf', idx < 0 ? 0 : (idx / (links.length - 1)).toFixed(4));
+      const r = pbar.getBoundingClientRect();
+      pbar.classList.toggle('is-stuck', r.top <= parseFloat(getComputedStyle(pbar).top) + 1);
+      pTick = false;
+    };
+    window.addEventListener('scroll', () => { if (!pTick) { pTick = true; requestAnimationFrame(drawBar); } }, { passive: true });
+    window.addEventListener('resize', drawBar);
+    drawBar();
+  }
+
   /* ---------- Legal pages: reading progress in the contents, print ---------- */
   const toc = document.querySelector('[data-toc]');
   const prose = document.querySelector('.prose');
@@ -131,7 +172,7 @@
 
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .pk, .ad, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+    $$('.tile, .pkg, .pk, .ad, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card, .loop-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();

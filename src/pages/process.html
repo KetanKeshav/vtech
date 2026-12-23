@@ -10,11 +10,23 @@
       <h1>A calm, predictable path <span class="hl">to event day.</span></h1>
       <p class="lede">Conferences fail in the details: a payment that didn't reconcile, a reviewer who never got the reminder, a hall with no stream. We run a plan refined across dozens of events, so nothing is left to chance.</p>
     </div>
-    <div class="hero-points" data-stagger>
-      <div class="hero-point">{{icon:calendar}} A shared timeline from day one</div>
-      <div class="hero-point">{{icon:chat}} One coordinator, reachable on WhatsApp</div>
-      <div class="hero-point">{{icon:layers}} Weekly status updates during peak weeks</div>
-      <div class="hero-point">{{icon:shield}} Backups for every critical system</div>
+    <div class="status-card" data-reveal aria-label="Example of a weekly status update">
+      <div class="sc-head">
+        <div><p class="sc-eyebrow">Weekly update · example</p><p class="sc-title">Your conference · week 14 of 36</p></div>
+        <span class="sc-pill"><i></i>On track</span>
+      </div>
+      <div class="sc-bar"><i style="width:39%"></i></div>
+      <ul class="sc-list">
+        <li class="done"><span class="sc-ic">{{icon:check}}</span>Website live on your domain<em>Done</em></li>
+        <li class="done"><span class="sc-ic">{{icon:check}}</span>Second call-for-papers mailer sent<em>Done</em></li>
+        <li class="now"><span class="sc-ic"></span>Reviews in progress<em>142 / 210</em></li>
+        <li><span class="sc-ic"></span>Registration opens<em>3 March</em></li>
+      </ul>
+      <div class="sc-foot">
+        <span class="sc-av">V</span>
+        <p><b>Your coordinator</b><small>Same person, on WhatsApp and phone</small></p>
+        <span class="sc-chip">{{icon:shield}} Backups ready</span>
+      </div>
     </div>
   </div>
 </section>
@@ -27,7 +39,7 @@
       <p>A typical national or international conference. Workshops and FDPs follow the same path, compressed into a few weeks.</p>
     </div>
 
-    <div class="phases" data-stagger>
+    <div class="phases" data-stagger data-rail>
       <article class="phase">
         <div class="phase-when"><span class="phase-dot" style="background:var(--lilac)"></span><p class="t">T–9<small>months</small></p></div>
         <div>

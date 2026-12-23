@@ -66,9 +66,27 @@
     draw();
   }
 
+  /* ---------- Process rail: fills as you scroll ---------- */
+  const rail = document.querySelector('[data-rail]');
+  if (rail) {
+    const phases = Array.from(rail.children);
+    let railTick = false;
+    const drawRail = () => {
+      const r = rail.getBoundingClientRect();
+      const mark = window.innerHeight * 0.55;
+      const f = Math.max(0, Math.min(1, (mark - r.top) / r.height));
+      rail.style.setProperty('--fill', f.toFixed(4));
+      phases.forEach((ph) => ph.classList.toggle('is-past', ph.getBoundingClientRect().top + 40 < mark));
+      railTick = false;
+    };
+    window.addEventListener('scroll', () => { if (!railTick) { railTick = true; requestAnimationFrame(drawRail); } }, { passive: true });
+    window.addEventListener('resize', drawRail);
+    drawRail();
+  }
+
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .pstat, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+    $$('.tile, .pkg, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();

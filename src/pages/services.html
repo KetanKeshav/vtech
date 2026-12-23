@@ -11,11 +11,24 @@
       <p class="lede">Eight services, one team, one point of contact. Take the complete stack for a stress-free event, or pick only the parts your committee needs help with.</p>
       <div class="hero-actions"><a class="btn btn-primary btn-lg" href="contact.html">Discuss your event {{icon:arrow}}</a><a class="btn btn-ghost-light btn-lg" href="packages.html">See packages</a></div>
     </div>
-    <div class="hero-points" data-stagger>
-      <div class="hero-point">{{icon:code}} Built by our own engineers – no plugin patchwork</div>
-      <div class="hero-point">{{icon:payments}} Designed for UPI, GST and Indian accounts offices</div>
-      <div class="hero-point">{{icon:shield}} Society requirements planned in from day one</div>
-      <div class="hero-point">{{icon:chat}} A named coordinator on WhatsApp and phone</div>
+    <div class="svc-map" data-reveal>
+      <p class="svc-map-head"><span><i></i>One point of contact</span><span>8 services</span></p>
+      <div class="svc-map-grid">
+        <a class="sm" href="#websites"><span class="sm-ic ic-indigo">{{icon:website}}</span><span>Websites</span></a>
+        <a class="sm" href="#registration"><span class="sm-ic ic-marigold">{{icon:payments}}</span><span>Registration</span></a>
+        <a class="sm" href="#papers"><span class="sm-ic ic-lilac">{{icon:papers}}</span><span>Papers</span></a>
+        <a class="sm" href="#hybrid"><span class="sm-ic ic-coral">{{icon:hybrid}}</span><span>Hybrid</span></a>
+        <a class="sm" href="#finance"><span class="sm-ic ic-mint">{{icon:finance}}</span><span>Finance</span></a>
+        <a class="sm" href="#outreach"><span class="sm-ic ic-indigo">{{icon:outreach}}</span><span>Outreach</span></a>
+        <a class="sm" href="#design"><span class="sm-ic ic-coral">{{icon:design}}</span><span>Design</span></a>
+        <a class="sm" href="#onsite"><span class="sm-ic ic-marigold">{{icon:onsite}}</span><span>On-site</span></a>
+      </div>
+      <ul class="svc-map-points">
+        <li>{{icon:check}} Our own engineers, no plugin patchwork</li>
+        <li>{{icon:check}} Built for UPI, GST and accounts offices</li>
+        <li>{{icon:check}} Society requirements planned in</li>
+        <li>{{icon:check}} A named coordinator on WhatsApp</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -35,10 +48,10 @@
 
 <div class="container">
 
-  <section class="svc" id="websites">
+  <section class="svc" id="websites" data-n="01" style="--acc:var(--indigo)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-indigo">{{icon:website}}</span><span class="svc-num">01 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-indigo">{{icon:website}}</span><span class="svc-num">01<small> / 08</small></span></div>
         <h2>Conference websites</h2>
         <p class="lede">A fast, mobile-first website designed around your event – not a template with your logo swapped in. It's the first thing authors, reviewers and sponsors see, so we make it count.</p>
         <div class="svc-chips"><span class="chip">Custom design</span><span class="chip">Your .ac.in / .edu.in domain</span><span class="chip">Mobile-first</span><span class="chip">Same-day updates</span><span class="chip">SSL &amp; hosting</span></div>
@@ -60,10 +73,10 @@
     </div>
   </section>
 
-  <section class="svc" id="registration">
+  <section class="svc" id="registration" data-n="02" style="--acc:var(--marigold)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-marigold">{{icon:payments}}</span><span class="svc-num">02 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-marigold">{{icon:payments}}</span><span class="svc-num">02<small> / 08</small></span></div>
         <h2>Registration &amp; payments</h2>
         <p class="lede">Registration that handles every real-world case – IEEE members, students, foreign delegates, co-authors, accompanying persons – and gives your finance office exactly what it needs.</p>
         <div class="svc-chips"><span class="chip">UPI · Cards · Net banking</span><span class="chip">INR + USD</span><span class="chip">Razorpay or your gateway</span><span class="chip">GST invoices</span><span class="chip">Excel exports</span></div>
@@ -84,10 +97,10 @@
     </div>
   </section>
 
-  <section class="svc" id="papers">
+  <section class="svc" id="papers" data-n="03" style="--acc:#8b7cf6">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-lilac">{{icon:papers}}</span><span class="svc-num">03 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-lilac">{{icon:papers}}</span><span class="svc-num">03<small> / 08</small></span></div>
         <h2>Paper submission &amp; technical programme</h2>
         <p class="lede">We set up and run the submission system you prefer, keep reviewers on schedule, and turn accepted papers into a programme your session chairs can follow.</p>
         <div class="svc-chips"><span class="chip">Microsoft CMT</span><span class="chip">EasyChair</span><span class="chip">EDAS</span><span class="chip">PDF eXpress</span><span class="chip">Copyright forms</span></div>
@@ -109,10 +122,10 @@
     </div>
   </section>
 
-  <section class="svc" id="hybrid">
+  <section class="svc" id="hybrid" data-n="04" style="--acc:var(--coral)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-coral">{{icon:hybrid}}</span><span class="svc-num">04 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-coral">{{icon:hybrid}}</span><span class="svc-num">04<small> / 08</small></span></div>
         <h2>Virtual &amp; hybrid sessions</h2>
         <p class="lede">International keynotes and remote presenters are now normal. We make sure they sound and look as good as the people in the room – in every parallel track.</p>
         <div class="svc-chips"><span class="chip">Zoom · Teams · Meet</span><span class="chip">YouTube live</span><span class="chip">Rehearsals</span><span class="chip">Recordings</span></div>
@@ -133,10 +146,10 @@
     </div>
   </section>
 
-  <section class="svc" id="finance">
+  <section class="svc" id="finance" data-n="05" style="--acc:var(--mint)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-mint">{{icon:finance}}</span><span class="svc-num">05 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-mint">{{icon:finance}}</span><span class="svc-num">05<small> / 08</small></span></div>
         <h2>Finance &amp; reporting</h2>
         <p class="lede">Conference money touches delegates, sponsors, your institution and often a sponsoring society. We keep every rupee traceable, so closing the books is a formality.</p>
         <div class="svc-chips"><span class="chip">Budgets</span><span class="chip">Sponsor invoicing</span><span class="chip">GST / VAT</span><span class="chip">Reconciliation</span><span class="chip">Closing reports</span></div>
@@ -155,10 +168,10 @@
     </div>
   </section>
 
-  <section class="svc" id="outreach">
+  <section class="svc" id="outreach" data-n="06" style="--acc:var(--indigo)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-indigo">{{icon:outreach}}</span><span class="svc-num">06 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-indigo">{{icon:outreach}}</span><span class="svc-num">06<small> / 08</small></span></div>
         <h2>Outreach &amp; publicity</h2>
         <p class="lede">Good conferences need good submissions. We get your call for papers in front of the right departments, chapters and researchers – early enough that you don't have to extend the deadline.</p>
         <div class="svc-chips"><span class="chip">CFP mailers</span><span class="chip">LinkedIn · X · Instagram</span><span class="chip">Event listings</span><span class="chip">Reminders</span></div>
@@ -177,10 +190,10 @@
     </div>
   </section>
 
-  <section class="svc" id="design">
+  <section class="svc" id="design" data-n="07" style="--acc:var(--coral)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-coral">{{icon:design}}</span><span class="svc-num">07 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-coral">{{icon:design}}</span><span class="svc-num">07<small> / 08</small></span></div>
         <h2>Design &amp; print</h2>
         <p class="lede">One consistent identity across the website, the venue and every certificate – so your conference looks like it belongs in the same league as the papers it accepts.</p>
         <div class="svc-chips"><span class="chip">Event identity</span><span class="chip">Banners &amp; standees</span><span class="chip">ID badges</span><span class="chip">E-certificates</span></div>
@@ -201,10 +214,10 @@
     </div>
   </section>
 
-  <section class="svc" id="onsite">
+  <section class="svc" id="onsite" data-n="08" style="--acc:var(--marigold)">
     <div class="svc-grid">
       <div data-reveal>
-        <div class="svc-top"><span class="svc-ic ic-marigold">{{icon:onsite}}</span><span class="svc-num">08 / 08</span></div>
+        <div class="svc-top"><span class="svc-ic ic-marigold">{{icon:onsite}}</span><span class="svc-num">08<small> / 08</small></span></div>
         <h2>On-site event support</h2>
         <p class="lede">On the day, our team runs the registration desk and the technology, so your organising committee can welcome guests instead of troubleshooting projectors.</p>
         <div class="svc-chips"><span class="chip">QR check-in</span><span class="chip">Help desk</span><span class="chip">Badge printing</span><span class="chip">Hall AV</span><span class="chip">Live programme</span></div>

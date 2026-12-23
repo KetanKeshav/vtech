@@ -84,6 +84,25 @@
     drawRail();
   }
 
+  /* ---------- Legal pages: reading progress in the contents, print ---------- */
+  const toc = document.querySelector('[data-toc]');
+  const prose = document.querySelector('.prose');
+  if (toc && prose) {
+    const bar = toc.querySelector('[data-toc-bar]');
+    const pct = toc.querySelector('[data-toc-pct]');
+    let tocTick = false;
+    const drawToc = () => {
+      const r = prose.getBoundingClientRect();
+      const f = Math.max(0, Math.min(1, (window.innerHeight * 0.4 - r.top) / (r.height - window.innerHeight * 0.4)));
+      bar.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+      pct.textContent = Math.round(f * 100) + '%';
+      tocTick = false;
+    };
+    window.addEventListener('scroll', () => { if (!tocTick) { tocTick = true; requestAnimationFrame(drawToc); } }, { passive: true });
+    drawToc();
+  }
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
     $$('.tile, .pkg, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {

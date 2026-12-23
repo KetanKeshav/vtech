@@ -3,7 +3,8 @@
 <section class="page-hero on-dark">
   <div class="bg-grid"></div>
   <div class="bg-glow glow-c" style="opacity:.6"></div>
-  <div class="container">
+  <div class="container page-hero-grid">
+    <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Terms &amp; Conditions</span></nav>
     <h1>Terms &amp; Conditions</h1>
     <p class="lede">The terms on which we provide conference and event technology services. They are written to be read, not just signed – if anything is unclear, ask us.</p>
@@ -12,12 +13,25 @@
       <span>Last updated <b>23 December 2026</b></span>
       <span>See also <a href="privacy.html">Privacy Policy</a></span>
     </div>
+    </div>
+    <aside class="brief" data-reveal aria-label="Summary">
+      <p class="brief-h"><span><i></i>In short</span><span>5 key points</span></p>
+      <ul>
+        <li><a href="#engagement"><span class="brief-ic">{{icon:papers}}</span><span>Every engagement starts with a written proposal that sets the scope.</span></a></li>
+        <li><a href="#fees"><span class="brief-ic">{{icon:payments}}</span><span>Invoices are due within 15 days. We are not GST-registered, so no GST is added.</span></a></li>
+        <li><a href="#delegate-payments"><span class="brief-ic">{{icon:shield}}</span><span>Delegate payments go through a licensed gateway – we never see card or UPI details.</span></a></li>
+        <li><a href="#services"><span class="brief-ic">{{icon:graduation}}</span><span>Academic decisions on papers, speakers and programme stay with your committee.</span></a></li>
+        <li><a href="#law"><span class="brief-ic">{{icon:building}}</span><span>Indian law applies, with arbitration seated in Bengaluru.</span></a></li>
+      </ul>
+      <p class="brief-note">A plain-language summary for convenience. The full text below is what applies.</p>
+    </aside>
   </div>
 </section>
 
 <div class="container legal-layout">
-  <nav class="toc" aria-label="On this page">
-        <p class="toc-h">On this page</p>
+  <nav class="toc" aria-label="On this page" data-toc>
+        <p class="toc-h"><span>On this page</span><span class="toc-pct" data-toc-pct>0%</span></p>
+        <div class="toc-bar"><i data-toc-bar></i></div>
         <ol>
           <li><a href="#introduction">Introduction</a></li>
           <li><a href="#engagement">How an engagement is agreed</a></li>
@@ -40,6 +54,7 @@
           <li><a href="#general">General</a></li>
           <li><a href="#contact">Contact us</a></li>
         </ol>
+        <button class="toc-print" type="button" data-print>{{icon:papers}} Print or save as PDF</button>
       </nav>
 
   <article class="prose">

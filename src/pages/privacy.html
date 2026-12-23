@@ -3,7 +3,8 @@
 <section class="page-hero on-dark">
   <div class="bg-grid"></div>
   <div class="bg-glow glow-c" style="opacity:.6"></div>
-  <div class="container">
+  <div class="container page-hero-grid">
+    <div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Privacy Policy</span></nav>
     <h1>Privacy Policy</h1>
     <p class="lede">How we collect, use and protect personal data – for visitors to this website, our clients, and delegates at the events we support.</p>
@@ -12,12 +13,25 @@
       <span>Last updated <b>23 December 2026</b></span>
       <span>See also <a href="terms.html">Terms &amp; Conditions</a></span>
     </div>
+    </div>
+    <aside class="brief" data-reveal aria-label="Summary">
+      <p class="brief-h"><span><i></i>In short</span><span>5 key points</span></p>
+      <ul>
+        <li><a href="#use"><span class="brief-ic">{{icon:shield}}</span><span>We do not sell personal data.</span></a></li>
+        <li><a href="#collect"><span class="brief-ic">{{icon:website}}</span><span>No advertising or analytics cookies on this website.</span></a></li>
+        <li><a href="#collect"><span class="brief-ic">{{icon:payments}}</span><span>Card, bank and UPI details are handled by the payment gateway, not us.</span></a></li>
+        <li><a href="#rights"><span class="brief-ic">{{icon:users}}</span><span>You can access, correct or erase your data, and withdraw consent.</span></a></li>
+        <li><a href="#grievance"><span class="brief-ic">{{icon:chat}}</span><span>A named Grievance Officer resolves requests within 30 days.</span></a></li>
+      </ul>
+      <p class="brief-note">A plain-language summary for convenience. The full text below is what applies.</p>
+    </aside>
   </div>
 </section>
 
 <div class="container legal-layout">
-  <nav class="toc" aria-label="On this page">
-        <p class="toc-h">On this page</p>
+  <nav class="toc" aria-label="On this page" data-toc>
+        <p class="toc-h"><span>On this page</span><span class="toc-pct" data-toc-pct>0%</span></p>
+        <div class="toc-bar"><i data-toc-bar></i></div>
         <ol>
           <li><a href="#about">About this policy</a></li>
           <li><a href="#roles">Our two roles</a></li>
@@ -31,6 +45,7 @@
           <li><a href="#grievance">Grievance Officer</a></li>
           <li><a href="#changes">Changes to this policy</a></li>
         </ol>
+        <button class="toc-print" type="button" data-print>{{icon:papers}} Print or save as PDF</button>
       </nav>
 
   <article class="prose">

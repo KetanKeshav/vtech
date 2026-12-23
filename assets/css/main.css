@@ -1727,3 +1727,64 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .paperwork-t .icon { width: 20px; height: 20px; color: var(--marigold); }
 .paperwork .svc-chips { margin-top: 0; }
 .paperwork .chip { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); color: #e4e1f7; }
+
+/* =========================================================
+   Legal pages v5 – summary card, contents card, print
+   ========================================================= */
+.brief { position: relative; border-radius: var(--r-lg); padding: clamp(20px, 2.2vw, 28px); color: #fff;
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  border: 1px solid rgba(255,255,255,.13); box-shadow: 0 30px 80px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.page-hero-grid:has(.brief) { align-items: center; }
+.brief-h { display: flex; justify-content: space-between; gap: 12px; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #b9b5da; }
+.brief-h span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--marigold); }
+.brief-h i { width: 7px; height: 7px; border-radius: 50%; background: var(--marigold); box-shadow: 0 0 0 4px rgba(255,178,36,.18); }
+.brief ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 2px; }
+.brief li a { display: flex; align-items: flex-start; gap: 12px; padding: 10px; margin: 0 -10px; border-radius: 12px; font-size: 14.5px; line-height: 1.45; color: #e4e1f7; transition: background-color .25s; }
+.brief li a:hover { background: rgba(255,255,255,.07); color: #fff; }
+.brief-ic { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,178,36,.13); color: var(--marigold); }
+.brief-ic .icon { width: 16px; height: 16px; }
+.brief li a > span:last-child { padding-top: 5px; }
+.brief-note { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; color: #a29ec9; }
+
+/* Contents as a card */
+.toc { padding: 22px 20px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 20px 50px -36px rgba(16,13,43,.35); }
+.toc-h { display: flex; justify-content: space-between; align-items: center; }
+.toc-pct { color: var(--indigo); font-variant-numeric: tabular-nums; }
+.toc-bar { height: 4px; border-radius: 4px; background: var(--line-2); overflow: hidden; margin: -2px 0 16px; }
+.toc-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--indigo), var(--marigold)); transform-origin: left; transform: scaleX(0); }
+.toc-print { margin-top: 16px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 600 13.5px/1 var(--sans); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.toc-print:hover { background: #fff; border-color: var(--ink); }
+.toc-print .icon { width: 16px; height: 16px; }
+
+/* Section numbers as chips */
+.prose h2 { align-items: center; gap: 14px; }
+.prose h2 .n { flex: none; display: grid; place-items: center; min-width: 38px; height: 30px; padding: 0 8px; border-radius: 9px; background: var(--marigold-soft); color: #9a5c00; font-size: 12.5px; font-weight: 600; }
+.prose > section { scroll-margin-top: calc(var(--header-h) + 24px); }
+.prose > section:target h2 .n { background: var(--marigold); color: var(--night); }
+
+/* Contact cards on legal pages: dark */
+.prose .contact-card { background: var(--night); border-color: var(--night); padding: 26px 28px; border-radius: var(--r-lg); box-shadow: 0 24px 60px -36px rgba(16,13,43,.6); }
+.prose .contact-card dt { color: #a29ec9; }
+.prose .contact-card dd { color: #fff; }
+.prose .contact-card a { color: var(--marigold); }
+
+@media (max-width: 900px) { .toc { position: static; max-height: none; } }
+
+/* Print: just the document */
+@page { margin: 18mm 16mm; }
+@media print {
+  .site-header, .site-footer, .cta-band, .toc, .brief, .bg-grid, .bg-glow, .skip, [data-progress] { display: none !important; }
+  body { background: #fff; }
+  .page-hero { padding: 0 0 16px; background: none !important; color: #000; }
+  .page-hero h1 { color: #000; font-size: 30px; }
+  .page-hero .lede, .legal-meta, .legal-meta b { color: #333 !important; }
+  .page-hero-grid, .legal-layout { display: block; padding: 0; }
+  .prose { max-width: none; font-size: 11pt; color: #000; }
+  .prose > section { padding-bottom: 14px; margin-bottom: 14px; }
+  .prose h2 { break-after: avoid; }
+  .legal-meta a { color: #000 !important; }
+  .prose .contact-card { background: #fff; border: 1px solid #ccc; box-shadow: none; }
+  .prose .contact-card dt, .prose .contact-card dd, .prose .contact-card a { color: #000; }
+  .js [data-reveal], .js [data-stagger] > * { opacity: 1 !important; transform: none !important; }
+}

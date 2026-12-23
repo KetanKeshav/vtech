@@ -68,7 +68,7 @@
 
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+    $$('.tile, .pkg, .pstat, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -308,7 +308,7 @@
         '',
         data.get('message'),
       ];
-      location.href = `mailto:${TO}?subject=${encodeURIComponent('Event enquiry — ' + data.get('event_type'))}&body=${encodeURIComponent(lines.join('\n'))}`;
+      location.href = `mailto:${TO}?subject=${encodeURIComponent('Event enquiry – ' + data.get('event_type'))}&body=${encodeURIComponent(lines.join('\n'))}`;
     };
 
     form.addEventListener('submit', async (e) => {
@@ -324,7 +324,7 @@
         const json = res.ok ? await res.json().catch(() => null) : null;
         if (json && json.ok) {
           form.reset();
-          setStatus('Thank you — your enquiry is with us. We usually reply within one working day.', 'ok');
+          setStatus('Thank you – your enquiry is with us. We usually reply within one working day.', 'ok');
           return;
         }
         throw new Error('handler unavailable');

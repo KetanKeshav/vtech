@@ -42,7 +42,7 @@ if ($errors) {
 }
 
 $toEmail = 'ketan.keshav7@gmail.com';
-$subject = 'Event enquiry — ' . ($eventType !== '' ? $eventType : 'Website');
+$subject = 'Event enquiry – ' . ($eventType !== '' ? $eventType : 'Website');
 
 $body = implode(PHP_EOL, [
     "Name: {$name}",

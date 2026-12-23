@@ -1,4 +1,4 @@
-Vivran Technologies — website
+Vivran Technologies – website
 =============================
 
 Static multi-page site. No framework; a small Python build script

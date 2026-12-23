@@ -1,0 +1,277 @@
+(() => {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  /* ---------- Header: transparent over the dark hero, solid after ---------- */
+  const header = $('[data-header]');
+  const syncHeader = () => header.classList.toggle('is-solid', window.scrollY > 24);
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $('.menu-btn');
+  const nav = $('#site-nav');
+  const setMenu = (open) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Reveal on scroll ---------- */
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    $$('[data-reveal]').forEach((el) => io.observe(el));
+    // stagger children of a [data-stagger] container
+    $$('[data-stagger]').forEach((group) => {
+      [...group.children].forEach((child, i) => {
+        child.setAttribute('data-reveal', '');
+        child.style.setProperty('--d', `${Math.min(i, 8) * 70}ms`);
+        io.observe(child);
+      });
+    });
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  const counters = $$('[data-count]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    const fmt = new Intl.NumberFormat('en-IN');
+    const run = (el) => {
+      const end = Number(el.dataset.count);
+      if (reduceMotion) { el.textContent = fmt.format(end); return; }
+      const start = performance.now();
+      const dur = 1400;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt.format(Math.round(end * eased));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        co.unobserve(entry.target);
+      });
+    }, { threshold: .6 });
+    counters.forEach((el) => co.observe(el));
+  }
+
+  /* ---------- QR-style pattern (decorative) ---------- */
+  $$('.qr[data-seed]').forEach((qr) => {
+    let seed = Number(qr.dataset.seed) || 7;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const n = 11;
+    const finder = (r, c) => {
+      const inBox = (r0, c0) => r >= r0 && r < r0 + 3 && c >= c0 && c < c0 + 3;
+      return inBox(0, 0) || inBox(0, n - 3) || inBox(n - 3, 0);
+    };
+    let html = '';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const on = finder(r, c) || rand() > .48;
+        html += `<i${on ? '' : ' class="o"'}></i>`;
+      }
+    }
+    qr.innerHTML = html;
+  });
+
+  /* ---------- Marquee: duplicate content for a seamless loop ---------- */
+  $$('.marquee-items').forEach((track) => { track.innerHTML += track.innerHTML; });
+
+  /* ---------- Product showcase ---------- */
+  const showcase = $('[data-showcase]');
+  if (showcase) {
+    const stage = $('.showcase-stage', showcase);
+    const screens = $('.screens', showcase);
+    const tabs = $$('.showcase-tab', showcase);
+    const panes = $$('.screen', showcase);
+    const BASE_W = 1120, BASE_H = 640, INTERVAL = 6500;
+    let index = 0, timer = null, userPicked = false;
+
+    const fit = () => {
+      const scale = stage.clientWidth / BASE_W;
+      screens.style.transform = `scale(${scale})`;
+      stage.style.height = `${BASE_H * scale}px`;
+    };
+    fit();
+    new ResizeObserver(fit).observe(stage);
+
+    const show = (i) => {
+      index = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === index;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        t.classList.remove('is-timing');
+      });
+      panes.forEach((p, k) => p.classList.toggle('is-active', k === index));
+      const pane = panes[index];
+      pane.dispatchEvent(new CustomEvent('screen:show'));
+      if (!userPicked && !reduceMotion) {
+        void tabs[index].offsetWidth; // restart the progress animation
+        tabs[index].classList.add('is-timing');
+      }
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (userPicked || reduceMotion) return;
+      timer = setInterval(() => show(index + 1), INTERVAL);
+    };
+    showcase.style.setProperty('--tab-ms', `${INTERVAL}ms`);
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { userPicked = true; clearInterval(timer); show(i); });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        userPicked = true; clearInterval(timer);
+        show(index + (e.key === 'ArrowRight' ? 1 : -1));
+        tabs[index].focus();
+      });
+    });
+
+    // Pause autoplay while the showcase is off-screen
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { show(index); schedule(); } else { clearInterval(timer); }
+    }, { threshold: .25 }).observe(showcase);
+
+    // Live-feeling details on the event-day screen
+    const evPane = $('[data-screen="event"]', showcase);
+    if (evPane) {
+      const ring = $('.ring-fg', evPane);
+      const num = $('[data-checked]', evPane);
+      const certs = $('.cert-progress .bar i', evPane);
+      evPane.addEventListener('screen:show', () => {
+        const total = 312, target = 286, C = 2 * Math.PI * 64;
+        ring.style.strokeDasharray = `${C}`;
+        ring.style.transition = 'none';
+        ring.style.strokeDashoffset = `${C}`;
+        certs.style.transition = 'none'; certs.style.width = '0%';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          ring.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)';
+          ring.style.strokeDashoffset = `${C * (1 - target / total)}`;
+          certs.style.transition = 'width 1.8s cubic-bezier(.2,.7,.2,1) .3s';
+          certs.style.width = '64%';
+        }));
+        let v = 240;
+        const step = () => { v = Math.min(target, v + 2); num.textContent = v; if (v < target) setTimeout(step, 30); };
+        step();
+      });
+    }
+  }
+
+  /* ---------- Sticky in-page navigation (services, legal) ---------- */
+  const spyGroups = [$('.jump'), $('.toc')].filter(Boolean);
+  spyGroups.forEach((group) => {
+    const links = $$('a[href^="#"]', group);
+    const targets = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => {
+          const on = a.hash === '#' + entry.target.id;
+          a.classList.toggle('is-active', on);
+          if (on && group.classList.contains('jump')) {
+            const row = a.parentElement;
+            row.scrollTo({ left: a.offsetLeft - row.clientWidth / 2 + a.clientWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    targets.forEach((t) => spy.observe(t));
+  });
+
+  /* ---------- Enquiry form ---------- */
+  const form = $('#enquiry');
+  if (form) {
+    const status = $('.form-status', form);
+    const button = $('button[type="submit"]', form);
+    const TO = 'vivrantechnologies@gmail.com';
+
+    // Pre-select from ?package= or ?service= links
+    const params = new URLSearchParams(location.search);
+    const pkg = params.get('package');
+    if (pkg) { const sel = $('#f-type'); [...sel.options].forEach((o) => { if (o.value === pkg) sel.value = pkg; }); }
+    const svc = params.get('service');
+    if (svc) { const box = $(`input[name="services"][value="${CSS.escape(svc)}"]`, form); if (box) box.checked = true; }
+
+    const setStatus = (msg, kind = '') => { status.textContent = msg; status.className = 'form-status' + (kind ? ' ' + kind : ''); };
+
+    const validate = () => {
+      let first = null;
+      $$('[required]', form).forEach((input) => {
+        const ok = input.value.trim() !== '' && input.checkValidity();
+        input.closest('.field').classList.toggle('is-invalid', !ok);
+        if (!ok && !first) first = input;
+      });
+      if (first) first.focus();
+      return !first;
+    };
+
+    form.addEventListener('input', (e) => {
+      const field = e.target.closest('.field');
+      if (field && field.classList.contains('is-invalid') && e.target.value.trim() && e.target.checkValidity()) field.classList.remove('is-invalid');
+    });
+
+    const mailtoFallback = (data) => {
+      const lines = [
+        `Name: ${data.get('name')}`,
+        `Email: ${data.get('email')}`,
+        `Phone: ${data.get('phone') || '-'}`,
+        `Institution: ${data.get('organisation') || '-'}`,
+        `Event type: ${data.get('event_type')}`,
+        `Tentative dates: ${data.get('dates') || '-'}`,
+        `Expected delegates: ${data.get('delegates') || '-'}`,
+        `Services: ${data.getAll('services').join(', ') || '-'}`,
+        '',
+        data.get('message'),
+      ];
+      location.href = `mailto:${TO}?subject=${encodeURIComponent('Event enquiry — ' + data.get('event_type'))}&body=${encodeURIComponent(lines.join('\n'))}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) { setStatus('Please add your name, a valid email and a short message.', 'err'); return; }
+      const data = new FormData(form);
+      // send selected services as one readable line for the PHP handler
+      data.set('services_list', data.getAll('services').join(', '));
+      button.disabled = true;
+      setStatus('Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = res.ok ? await res.json().catch(() => null) : null;
+        if (json && json.ok) {
+          form.reset();
+          setStatus('Thank you — your enquiry is with us. We usually reply within one working day.', 'ok');
+          return;
+        }
+        throw new Error('handler unavailable');
+      } catch (_) {
+        setStatus('Opening your email app with everything filled in…', 'ok');
+        mailtoFallback(data);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  /* ---------- Footer year ---------- */
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();

@@ -26,6 +26,8 @@ $organisation = $field('organisation');
 $phone        = $field('phone');
 $eventType    = $field('event_type');
 $dates        = $field('dates');
+$delegates    = $field('delegates');
+$services     = $field('services_list');
 $message      = isset($_POST['message']) ? trim((string) $_POST['message']) : '';
 
 $errors = [];
@@ -49,6 +51,8 @@ $body = implode(PHP_EOL, [
     'Phone: ' . ($phone ?: '-'),
     'Event type: ' . ($eventType ?: '-'),
     'Tentative dates: ' . ($dates ?: '-'),
+    'Expected delegates: ' . ($delegates ?: '-'),
+    'Services: ' . ($services ?: '-'),
     '',
     $message,
 ]);

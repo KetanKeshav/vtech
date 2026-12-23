@@ -1,0 +1,94 @@
+<!--meta {"title": "Contact — Vivran Technologies", "description": "Tell us about your conference, workshop or webinar. Vivran Technologies replies within one working day with next steps and a free 30-minute planning call.", "nav": "contact", "hide_cta": true} -->
+
+<section class="page-hero on-dark" style="padding-bottom:clamp(120px,13vw,180px)">
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-c"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+    <h1>Tell us about <span class="hl">your event.</span></h1>
+    <p class="lede">Share a few details and we'll reply within one working day with next steps — and a free 30-minute planning call if you'd like one. No obligation.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container contact-layout">
+    <div class="form-card" data-reveal>
+      <h2>Start a project</h2>
+      <p>Fields marked * are required. Rough answers are fine.</p>
+      <form class="form" id="enquiry" action="forms/contact.php" method="post" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="f-name">Your name *</label><input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="Dr. Priya Raman" required></div>
+          <div class="field"><label for="f-email">Email *</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@institution.ac.in" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-phone">Phone / WhatsApp</label><input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
+          <div class="field"><label for="f-org">Institution or society</label><input class="input" id="f-org" name="organisation" type="text" autocomplete="organization" placeholder="Department, college or IEEE section"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-type">Type of event</label>
+            <select class="input" id="f-type" name="event_type">
+              <option value="International conference">International conference</option>
+              <option value="National conference">National conference</option>
+              <option value="Workshop &amp; FDP">Workshop / FDP</option>
+              <option value="Webinar series">Webinar series</option>
+              <option value="Something else">Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-when">Tentative dates</label><input class="input" id="f-when" name="dates" type="text" placeholder="e.g. February 2027"></div>
+        </div>
+        <div class="field"><label for="f-delegates">Expected delegates</label>
+          <select class="input" id="f-delegates" name="delegates">
+            <option value="">Not sure yet</option>
+            <option>Under 100</option>
+            <option>100–300</option>
+            <option>300–800</option>
+            <option>800+</option>
+          </select>
+        </div>
+        <div class="field"><fieldset>
+          <legend>What can we help with?</legend>
+          <div class="chips">
+            <label class="chip-check"><input type="checkbox" name="services" value="Website"><span>{{icon:check}} Website</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Registration &amp; payments"><span>{{icon:check}} Registration &amp; payments</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Paper submission"><span>{{icon:check}} Paper submission</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Hybrid &amp; streaming"><span>{{icon:check}} Hybrid &amp; streaming</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Finance &amp; reporting"><span>{{icon:check}} Finance &amp; reporting</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Outreach"><span>{{icon:check}} Outreach</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="Design &amp; print"><span>{{icon:check}} Design &amp; print</span></label>
+            <label class="chip-check"><input type="checkbox" name="services" value="On-site support"><span>{{icon:check}} On-site support</span></label>
+          </div>
+        </fieldset></div>
+        <div class="field"><label for="f-msg">About your event *</label><textarea class="input" id="f-msg" name="message" placeholder="Tracks, expected papers, sponsoring society, what's worrying you most…" required></textarea></div>
+        <div class="form-foot">
+          <button class="btn btn-primary btn-lg" type="submit">Send enquiry {{icon:arrow}}</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="form-note">We use your details only to reply to this enquiry. See our <a href="privacy.html">privacy policy</a>.</p>
+      </form>
+    </div>
+
+    <div style="display:grid;gap:18px" data-stagger>
+      <div class="side-card">
+        <h3>Prefer to talk?</h3>
+        <div class="reach">
+          <a href="https://wa.me/918904732462" target="_blank" rel="noopener"><span class="mega-ic ic-wa">{{icon:whatsapp}}</span><span><small>WhatsApp</small><b>Message us</b></span></a>
+          <a href="tel:+918904732462"><span class="mega-ic ic-marigold">{{icon:phone}}</span><span><small>Call</small><b>+91 89047 32462</b></span></a>
+          <a href="mailto:vivrantechnologies@gmail.com"><span class="mega-ic ic-indigo">{{icon:mail}}</span><span><small>Email</small><b>vivrantechnologies@gmail.com</b></span></a>
+        </div>
+      </div>
+      <div class="side-card dark">
+        <h3>What happens next</h3>
+        <ol class="next-steps">
+          <li><div><b>We reply within a working day</b><p>With a few questions and times for a call.</p></div></li>
+          <li><div><b>A 30-minute planning call</b><p>We walk through your event and what you need.</p></div></li>
+          <li><div><b>An itemised quote &amp; timeline</b><p>In writing, usually within two working days.</p></div></li>
+        </ol>
+      </div>
+      <div class="side-card">
+        <h3>Visit us</h3>
+        <address>M/s. Vivran Technologies<br>#84, 3rd Main, BHCS Layout,<br>BTM 2nd Stage, Bengaluru – 560 076<br>Karnataka, India</address>
+      </div>
+    </div>
+  </div>
+</section>

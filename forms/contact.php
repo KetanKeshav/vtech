@@ -1,49 +1,66 @@
 <?php
+/**
+ * Enquiry form handler.
+ * Responds with JSON so the front end can show an inline confirmation.
+ * If PHP is not available on the host, the front end falls back to a
+ * pre-filled email instead.
+ */
 
-$errors = [];
-$errorMessage = '';
-$sentMessage = '';
+header('Content-Type: application/json; charset=utf-8');
 
-if (!empty($_POST)) {
-    $name=$_POST['name'];
-    $email=$_POST['email'];
-    $subject=$_POST['subject'];
-    $message=$_POST['message'];
-    
-    if (empty($name)) {
-        $errors[] = 'Name is empty';
-    }
-
-    if (empty($email)) {
-        $errors[] = 'Email is empty';
-    } else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Email is invalid';
-    }
-
-    if (empty($message)) {
-        $errors[] = 'Message is empty';
-    }
-
-
-    if (!empty($errors)) {
-        $allErrors = join('<br/>', $errors);
-        $errorMessage = "<p style='color: red;'>{$allErrors}</p>";
-    } else {
-        $toEmail = 'ketan.keshav7@gmail.com';
-        $emailSubject = $subject;
-        $headers = ['From' => $email, 'Reply-To' => $email, 'Content-type' => 'text/html; charset=iso-8859-1'];
-
-        $bodyParagraphs = ["Name: {$name}", "Email: {$email}", "Message:", $message];
-        $body = join(PHP_EOL, $bodyParagraphs);
-
-        if (mail($toEmail, $emailSubject, $body, $headers)) {
-            $sentMessage = "Your message has been sent. Thank you!";
-            header('location: index.php');
-        } else {
-            $errorMessage = "<p style='color: red;'>Oops, something went wrong. Please try again later</p>";
-        }
-    }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['ok' => false, 'error' => 'Method not allowed']);
+    exit;
 }
 
-?>
+$field = function (string $key): string {
+    $value = isset($_POST[$key]) ? trim((string) $_POST[$key]) : '';
+    // Strip line breaks from single-line fields to prevent header injection.
+    return str_replace(["\r", "\n"], ' ', $value);
+};
 
+$name         = $field('name');
+$email        = $field('email');
+$organisation = $field('organisation');
+$phone        = $field('phone');
+$eventType    = $field('event_type');
+$dates        = $field('dates');
+$message      = isset($_POST['message']) ? trim((string) $_POST['message']) : '';
+
+$errors = [];
+if ($name === '')                                   { $errors[] = 'Name is empty'; }
+if (!filter_var($email, FILTER_VALIDATE_EMAIL))     { $errors[] = 'Email is invalid'; }
+if ($message === '')                                { $errors[] = 'Message is empty'; }
+
+if ($errors) {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'errors' => $errors]);
+    exit;
+}
+
+$toEmail = 'ketan.keshav7@gmail.com';
+$subject = 'Event enquiry — ' . ($eventType !== '' ? $eventType : 'Website');
+
+$body = implode(PHP_EOL, [
+    "Name: {$name}",
+    "Email: {$email}",
+    'Organisation: ' . ($organisation ?: '-'),
+    'Phone: ' . ($phone ?: '-'),
+    'Event type: ' . ($eventType ?: '-'),
+    'Tentative dates: ' . ($dates ?: '-'),
+    '',
+    $message,
+]);
+
+$headers = [
+    'Reply-To'     => $email,
+    'Content-Type' => 'text/plain; charset=utf-8',
+];
+
+if (mail($toEmail, $subject, $body, $headers)) {
+    echo json_encode(['ok' => true]);
+} else {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'Mail could not be sent']);
+}

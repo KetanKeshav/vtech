@@ -47,7 +47,7 @@
   }
 
   /* ---------- Floating cards: show once the showcase / mosaic is on screen ---------- */
-  $$('.showcase, .hero-mosaic').forEach((el) => {
+  $$('.showcase, .hero-mosaic, .hv').forEach((el) => {
     if (reduceMotion || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
     const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.2 });
     o.observe(el);
@@ -76,6 +76,71 @@
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
     });
+  }
+
+  /* ---------- Home hero: live "control room" ---------- */
+  const hv = $('[data-hero-visual]');
+  if (hv) {
+    const inr = new Intl.NumberFormat('en-IN');
+    const toasts = $$('.hv-toast', hv);
+    const amountEl = $('[data-hv-amount]', hv);
+    const deltaEl = $('[data-hv-delta]', hv);
+    const viewersEl = $('[data-hv-viewers]', hv);
+    const checkedEl = $('[data-hv-checked]', hv);
+    const ring = $('[data-hv-ring]', hv);
+    const bars = $$('[data-hv-bars] i', hv);
+    let amount = 1842600, checked = 412, viewers = 142, step = 0;
+    const fees = { pay: 4720, pay2: 10080 };
+
+    const setRing = () => ring.style.setProperty('--off', String(100 - (checked / 620) * 100));
+    const layout = () => toasts.forEach((t, i) => {
+      const pos = (i - step + toasts.length * 100) % toasts.length;
+      t.classList.toggle('is-0', pos === 0);
+      t.classList.toggle('is-1', pos === 1);
+      t.classList.toggle('is-out', pos === toasts.length - 1);
+    });
+    const tick = () => {
+      const current = toasts[step % toasts.length];
+      const fee = fees[current.dataset.toast];
+      if (fee) {
+        amount += fee;
+        amountEl.textContent = inr.format(amount);
+        deltaEl.textContent = '+₹' + inr.format(fee);
+        deltaEl.classList.remove('bump'); void deltaEl.offsetWidth; deltaEl.classList.add('bump');
+        bars.push(bars.shift());
+        bars.forEach((b, i) => b.style.setProperty('--h', `${Math.min(100, 28 + i * 6 + Math.random() * 10)}%`));
+      }
+      checked = Math.min(618, checked + 2 + Math.floor(Math.random() * 4));
+      checkedEl.textContent = checked;
+      setRing();
+      viewers = Math.max(120, viewers + Math.floor(Math.random() * 9) - 3);
+      viewersEl.textContent = viewers;
+    };
+
+    layout();
+    if (reduceMotion) {
+      setRing();
+    } else {
+      // start once visible; pause while the hero is off screen or the tab is hidden
+      let timer = null;
+      const play = () => { if (!timer) timer = setInterval(() => { step += 1; layout(); tick(); }, 2800); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { setTimeout(setRing, 500); play(); } else stop();
+      }).observe(hv);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+
+      // depth parallax: layers drift against the pointer
+      const heroEl = hv.closest('.hero');
+      if (window.matchMedia('(hover: hover)').matches) {
+        heroEl.addEventListener('pointermove', (e) => {
+          const r = heroEl.getBoundingClientRect();
+          hv.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+          hv.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+        heroEl.addEventListener('pointerleave', () => { hv.style.setProperty('--px', 0); hv.style.setProperty('--py', 0); });
+      }
+    }
   }
 
   /* ---------- Count-up numbers ---------- */

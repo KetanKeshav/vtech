@@ -103,9 +103,25 @@
   }
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
+  /* ---------- Packages: "What are you planning?" picker ---------- */
+  const fit = document.querySelector('[data-fit]');
+  if (fit) {
+    const cards = Array.from(document.querySelectorAll('[data-fit-card]'));
+    const msg = fit.querySelector('[data-fit-msg]');
+    const grid = cards.length ? cards[0].parentElement : null;
+    fit.querySelectorAll('[data-pick]').forEach((btn) => btn.addEventListener('click', () => {
+      fit.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => c.classList.toggle('is-pick', c.dataset.fitCard === btn.dataset.pick));
+      if (grid) grid.classList.add('has-pick');
+      msg.textContent = btn.dataset.msg;
+      const target = cards.find((c) => c.dataset.fitCard === btn.dataset.pick);
+      if (target && window.matchMedia('(max-width: 960px)').matches) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  }
+
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+    $$('.tile, .pkg, .pk, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();

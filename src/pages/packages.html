@@ -29,53 +29,46 @@
 
 <section class="section">
   <div class="container">
-    <div class="pkg-grid" data-stagger>
-      <div class="pkg">
-        <div class="pkg-top"><span class="pkg-ic ic-mint">{{icon:presentation}}</span></div>
-        <h3>Workshop &amp; FDP</h3>
-        <p class="for">FDPs, short-term courses, hands-on workshops and webinar series.</p>
-        <div class="scale"><span>{{icon:calendar}} 1–5 days</span><span>{{icon:users}} Up to ~300</span><span>{{icon:clock}} Live in days</span></div>
-        <ul class="checks">
-          <li>{{icon:check}} One-page event website</li>
-          <li>{{icon:check}} Free or paid registration with UPI</li>
-          <li>{{icon:check}} Seat limits and waitlists</li>
-          <li>{{icon:check}} Session-wise attendance</li>
-          <li>{{icon:check}} Feedback forms</li>
-          <li>{{icon:check}} Verifiable e-certificates</li>
-        </ul>
-        <a class="btn btn-outline" href="contact.html?package=Workshop%20%26%20FDP">Get a quote {{icon:arrow}}</a>
+    <div class="fit" data-fit data-reveal>
+      <p class="fit-q">{{icon:spark}} What are you planning?</p>
+      <div class="fit-opts" role="group" aria-label="What are you planning?">
+        <button type="button" data-pick="workshop" data-msg="A workshop or FDP fits the Workshop &amp; FDP package – live within days.">A workshop or FDP</button>
+        <button type="button" data-pick="workshop" data-msg="Webinar and lecture series run on the Workshop &amp; FDP package, with streaming as an add-on.">A webinar series</button>
+        <button type="button" data-pick="national" data-msg="Most campus conferences start from the National package.">A national conference</button>
+        <button type="button" data-pick="international" data-msg="Society-sponsored and international events need the International package.">An IEEE / ACM or international conference</button>
       </div>
-      <div class="pkg pkg-featured">
-        <div class="pkg-top"><span class="pkg-ic" style="background:rgba(255,178,36,.16);color:var(--marigold)">{{icon:graduation}}</span><span class="pkg-badge">Most requested</span></div>
-        <h3>National conference</h3>
-        <p class="for">Multi-track, peer-reviewed conferences hosted on campus.</p>
-        <div class="scale"><span>{{icon:calendar}} 2–3 days</span><span>{{icon:users}} 150–800</span><span>{{icon:clock}} 4–9 month cycle</span></div>
-        <ul class="checks">
-          <li>{{icon:check}} Full multi-page conference website</li>
-          <li>{{icon:check}} Category-wise registration with invoices</li>
-          <li>{{icon:check}} Submission system setup &amp; author support</li>
-          <li>{{icon:check}} Reviewer reminders &amp; decision mails</li>
-          <li>{{icon:check}} Programme schedule &amp; chair sheets</li>
-          <li>{{icon:check}} Badges, QR check-in &amp; e-certificates</li>
-          <li>{{icon:check}} Help desk on event days</li>
-        </ul>
-        <a class="btn btn-primary" href="contact.html?package=National%20conference">Get a quote {{icon:arrow}}</a>
+      <p class="fit-msg" data-fit-msg aria-live="polite">Pick one and we'll point you to the closest starting point.</p>
+    </div>
+    <div class="pk-grid" data-stagger>
+      <div class="pk" id="pk-workshop" data-fit-card="workshop">
+        <figure class="pk-photo">{{photo:workshop}}<figcaption><span>{{icon:calendar}} 1–5 days</span><span>{{icon:users}} Up to ~300</span><span>{{icon:clock}} Live in days</span></figcaption></figure>
+        <div class="pk-body">
+          <div class="pk-title"><span class="pkg-ic ic-mint">{{icon:presentation}}</span><h3>Workshop &amp; FDP</h3></div>
+          <p class="for">FDPs, short-term courses, hands-on workshops and webinar series.</p>
+          <div class="pk-meter"><p><span>Typical delegates</span><b>Up to ~300</b></p><div class="pk-bar"><i style="--w:30%"></i></div></div>
+          <ul class="checks"><li>{{icon:check}} One-page event website</li><li>{{icon:check}} Free or paid registration with UPI</li><li>{{icon:check}} Seat limits and waitlists</li><li>{{icon:check}} Session-wise attendance</li><li>{{icon:check}} Feedback forms</li><li>{{icon:check}} Verifiable e-certificates</li></ul>
+          <a class="btn btn-outline" href="contact.html?package=Workshop%20%26%20FDP">Get a quote {{icon:arrow}}</a>
+        </div>
       </div>
-      <div class="pkg">
-        <div class="pkg-top"><span class="pkg-ic ic-indigo">{{icon:broadcast}}</span></div>
-        <h3>International conference</h3>
-        <p class="for">IEEE / ACM sponsored or co-sponsored events with global delegates.</p>
-        <div class="scale"><span>{{icon:calendar}} 2–4 days</span><span>{{icon:users}} 300+</span><span>{{icon:clock}} 6–12 month cycle</span></div>
-        <ul class="checks">
-          <li>{{icon:check}} Everything in National</li>
-          <li>{{icon:check}} INR + USD payments, foreign delegate flow</li>
-          <li>{{icon:check}} Camera-ready, copyright &amp; PDF eXpress</li>
-          <li>{{icon:check}} Proceedings files for the publisher</li>
-          <li>{{icon:check}} Hybrid sessions &amp; live streaming</li>
-          <li>{{icon:check}} Visa invitation letters</li>
-          <li>{{icon:check}} Financial closing report</li>
-        </ul>
-        <a class="btn btn-outline" href="contact.html?package=International%20conference">Get a quote {{icon:arrow}}</a>
+      <div class="pk pk-featured" id="pk-national" data-fit-card="national">
+        <figure class="pk-photo">{{photo:audience}}<figcaption><span>{{icon:calendar}} 2–3 days</span><span>{{icon:users}} 150–800</span><span>{{icon:clock}} 4–9 month cycle</span></figcaption><span class="pk-badge">Most requested</span></figure>
+        <div class="pk-body">
+          <div class="pk-title"><span class="pkg-ic " style="background:rgba(255,178,36,.16);color:var(--marigold)">{{icon:graduation}}</span><h3>National conference</h3></div>
+          <p class="for">Multi-track, peer-reviewed conferences hosted on campus.</p>
+          <div class="pk-meter"><p><span>Typical delegates</span><b>150–800</b></p><div class="pk-bar"><i style="--w:65%"></i></div></div>
+          <ul class="checks"><li>{{icon:check}} Full multi-page conference website</li><li>{{icon:check}} Category-wise registration with invoices</li><li>{{icon:check}} Submission system setup &amp; author support</li><li>{{icon:check}} Reviewer reminders &amp; decision mails</li><li>{{icon:check}} Programme schedule &amp; chair sheets</li><li>{{icon:check}} Badges, QR check-in &amp; e-certificates</li><li>{{icon:check}} Help desk on event days</li></ul>
+          <a class="btn btn-primary" href="contact.html?package=National%20conference">Get a quote {{icon:arrow}}</a>
+        </div>
+      </div>
+      <div class="pk" id="pk-international" data-fit-card="international">
+        <figure class="pk-photo">{{photo:panel}}<figcaption><span>{{icon:calendar}} 2–4 days</span><span>{{icon:users}} 300+</span><span>{{icon:clock}} 6–12 month cycle</span></figcaption></figure>
+        <div class="pk-body">
+          <div class="pk-title"><span class="pkg-ic ic-indigo">{{icon:broadcast}}</span><h3>International conference</h3></div>
+          <p class="for">IEEE / ACM sponsored or co-sponsored events with global delegates.</p>
+          <div class="pk-meter"><p><span>Typical delegates</span><b>300+</b></p><div class="pk-bar"><i style="--w:100%"></i></div></div>
+          <ul class="checks"><li>{{icon:check}} Everything in National</li><li>{{icon:check}} INR + USD payments, foreign delegate flow</li><li>{{icon:check}} Camera-ready, copyright &amp; PDF eXpress</li><li>{{icon:check}} Proceedings files for the publisher</li><li>{{icon:check}} Hybrid sessions &amp; live streaming</li><li>{{icon:check}} Visa invitation letters</li><li>{{icon:check}} Financial closing report</li></ul>
+          <a class="btn btn-outline" href="contact.html?package=International%20conference">Get a quote {{icon:arrow}}</a>
+        </div>
       </div>
     </div>
   </div>
@@ -122,7 +115,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="addons">
   <div class="container">
     <div class="section-head" data-reveal>
       <p class="eyebrow"><span class="dot"></span>Add-ons</p>

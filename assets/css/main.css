@@ -1788,3 +1788,67 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
   .prose .contact-card dt, .prose .contact-card dd, .prose .contact-card a { color: #000; }
   .js [data-reveal], .js [data-stagger] > * { opacity: 1 !important; transform: none !important; }
 }
+
+/* =========================================================
+   Packages v5 – photo cards, delegate meter, fit picker
+   ========================================================= */
+.pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.pk { position: relative; display: flex; flex-direction: column; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s var(--ease), opacity .35s, filter .35s; }
+.pk:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.pk-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; }
+.pk-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pk:hover .pk-photo img { transform: scale(1.05); }
+.pk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,13,43,.05) 30%, rgba(16,13,43,.75)); }
+.pk-photo figcaption { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pk-photo figcaption span { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.22); color: #fff; font: 500 12px/1 var(--sans); }
+.pk-photo figcaption .icon { width: 14px; height: 14px; color: var(--marigold); }
+.pk-badge { position: absolute; z-index: 1; top: 14px; right: 14px; font: 600 11.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 8px 11px; border-radius: 999px; background: var(--marigold); color: var(--night); box-shadow: 0 8px 20px -6px rgba(255,178,36,.6); }
+.pk-body { flex: 1; display: flex; flex-direction: column; padding: 26px 28px 28px; }
+.pk-title { display: flex; align-items: center; gap: 14px; }
+.pk-title .pkg-ic { flex: none; width: 44px; height: 44px; }
+.pk h3 { font: 650 clamp(24px, 2.2vw, 29px)/1.05 var(--display); letter-spacing: -.035em; }
+.pk .for { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
+.pk-meter { margin-top: 20px; }
+.pk-meter p { display: flex; justify-content: space-between; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.pk-meter b { color: var(--ink); font-weight: 600; }
+.pk-bar { margin-top: 9px; height: 6px; border-radius: 6px; background: var(--line-2); overflow: hidden; }
+.pk-bar i { display: block; height: 100%; width: var(--w); border-radius: inherit; background: linear-gradient(90deg, var(--mint), var(--indigo)); transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--ease) .3s; }
+.pk.is-in .pk-bar i, .is-in > .pk .pk-bar i, html:not(.js) .pk-bar i { transform: scaleX(1); }
+.pk .checks { margin: 22px 0 26px; padding-top: 22px; }
+.pk .btn { margin-top: auto; width: 100%; }
+.pk-featured { background: var(--night); color: #fff; border-color: transparent; box-shadow: 0 0 0 1.5px rgba(255,178,36,.55), var(--shadow-lg); }
+.pk-featured .for { color: #c9c6e4; }
+.pk-featured .pk-meter p { color: #a29ec9; }
+.pk-featured .pk-meter b { color: #fff; }
+.pk-featured .pk-bar { background: rgba(255,255,255,.12); }
+.pk-featured .pk-bar i { background: linear-gradient(90deg, var(--marigold), #ffd27a); }
+.pk-featured .checks { border-top-color: rgba(255,255,255,.12); }
+.pk-featured .checks .icon { color: var(--marigold); }
+@media (max-width: 960px) { .pk-grid { grid-template-columns: 1fr; max-width: 560px; } }
+
+/* Picker */
+.fit { margin-bottom: clamp(32px, 4vw, 48px); padding: 22px 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 14px 24px; align-items: center; }
+.fit-q { display: flex; align-items: center; gap: 10px; font: 600 18px/1.2 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.fit-q .icon { width: 20px; height: 20px; color: var(--marigold-deep); }
+.fit-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fit-opts button { min-height: 40px; padding: 9px 16px; text-align: left; line-height: 1.3; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14.5px; font-weight: 500; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.fit-opts button:hover { border-color: var(--ink); }
+.fit-opts button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #fff; }
+.fit-msg { grid-column: 1 / -1; font-size: 14.5px; color: var(--muted); }
+.pk-grid.has-pick .pk:not(.is-pick) { opacity: .62; }
+.pk-grid.has-pick .pk-featured:not(.is-pick) { opacity: .82; box-shadow: none; }
+.pk-grid.has-pick .pk.is-pick { box-shadow: 0 0 0 2px var(--marigold), var(--shadow-lg); opacity: 1; }
+@media (max-width: 760px) { .fit { grid-template-columns: 1fr; } .fit-q { white-space: normal; } }
+
+/* Home: what every package includes */
+.pk-strip { margin-top: 28px; display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; padding: 18px 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.pk-strip > p { font: 600 16px/1.2 var(--display); }
+.pk-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: var(--ink-2); }
+.pk-strip li { display: inline-flex; align-items: center; gap: 8px; }
+.pk-strip li .icon { width: 17px; height: 17px; color: var(--indigo); }
+.pk-strip .link-arrow { margin-left: auto; font-size: 15px; color: var(--indigo); }
+@media (max-width: 760px) { .pk-strip .link-arrow { margin-left: 0; } }
+
+/* Add-ons: a little more life */
+.addon { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s; }
+.addon:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }

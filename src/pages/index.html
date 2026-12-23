@@ -9,7 +9,7 @@
   <div class="container">
     <a class="pill pill-dark" href="packages.html"><span class="tag">New</span> Conference packages for the 2027 season {{icon:arrow}}</a>
 
-    <h1>You run the conference. <span class="swash">We run the tech.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 5 150 3 297 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <h1>You run the <span class="h-photo" aria-hidden="true">{{photo-eager:audience}}</span> conference. <span class="swash">We run the tech.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 5 150 3 297 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
 
     <p class="lede">Websites, registration with UPI payments, paper submissions, hybrid sessions and on-site check-in — built and run by one Bengaluru team, from the call for papers to the closing report.</p>
 
@@ -32,6 +32,13 @@
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-reg" id="tab-reg" tabindex="-1">{{icon:payments}} Registration &amp; payments<span class="bar"><i></i></span></button>
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-papers" id="tab-papers" tabindex="-1">{{icon:papers}} Paper workflow<span class="bar"><i></i></span></button>
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-event" id="tab-event" tabindex="-1">{{icon:onsite}} Event day<span class="bar"><i></i></span></button>
+      </div>
+
+      <div class="float-cards" aria-hidden="true">
+        <div class="fcard fc-1"><span class="fc-ic ic-mint">{{icon:check}}</span><div><b>Payment received</b><small>₹4,720 · UPI · Dr. A. Menon</small></div></div>
+        <div class="fcard fc-2"><span class="fc-ic ic-indigo">{{icon:papers}}</span><div><b>Paper #203 accepted</b><small>Track 2 · 4 authors notified</small></div></div>
+        <div class="fcard fc-3 fc-photo">{{photo:speaker}}<span class="fc-live"><i></i>Live · Hall A</span><div><b>Keynote streaming</b><small>142 joining remotely</small></div></div>
+        <div class="fcard fc-4"><span class="fc-ic ic-marigold">{{icon:spark}}</span><div><b>612 certificates sent</b><small>ICACC 2027 · just now</small></div></div>
       </div>
 
       <div class="showcase-frame">
@@ -255,6 +262,28 @@
   </div>
 </section>
 
+<!-- Event-day gallery -->
+<section class="gallery" aria-labelledby="gallery-h">
+  <div class="container section-head-row">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow"><span class="dot"></span>On the ground</p>
+      <h2 class="h2" id="gallery-h">We're there before the doors open.</h2>
+    </div>
+    <p class="gallery-note" data-reveal>Software is half the job. On event days our team runs the registration desk, the hall tech and the live streams — from the first badge to the last certificate.</p>
+  </div>
+  <div class="gallery-track" data-gallery>
+    <div class="gallery-items">
+      <figure class="g-card g-wide">{{photo:hall-setup}}<figcaption><span class="g-time">06:30</span><b>Halls set, streams tested</b></figcaption></figure>
+      <figure class="g-card">{{photo:audience}}<figcaption><span class="g-time">09:00</span><b>Inaugural session</b></figcaption></figure>
+      <figure class="g-card g-wide">{{photo:speaker}}<figcaption><span class="g-time">10:15</span><b>Keynote, live to remote delegates</b></figcaption></figure>
+      <figure class="g-card">{{photo:panel}}<figcaption><span class="g-time">12:00</span><b>Panel discussion</b></figcaption></figure>
+      <figure class="g-card g-wide">{{photo:workshop}}<figcaption><span class="g-time">14:00</span><b>Hands-on workshop</b></figcaption></figure>
+      <figure class="g-card">{{photo:big-screen}}<figcaption><span class="g-time">16:30</span><b>Best paper awards</b></figcaption></figure>
+      <figure class="g-card g-wide">{{photo:hall-window}}<figcaption><span class="g-time">17:45</span><b>Valedictory &amp; certificates</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- Services bento -->
 <section class="section" style="padding-top:clamp(24px,4vw,48px)">
   <div class="container">
@@ -397,6 +426,13 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Statement -->
+<section class="statement">
+  <div class="container">
+    <p class="statement-text" data-reveal>From the first <span class="s-photo">{{photo:students}}</span> call for papers to the last <span class="s-photo">{{photo:hall-stage}}</span> certificate, one <span class="s-photo">{{photo:team}}</span> team runs it all — <span class="s-em">so your committee can focus on the science.</span></p>
   </div>
 </section>
 

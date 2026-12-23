@@ -1,0 +1,20 @@
+Photographs from Unsplash (https://unsplash.com), used under the Unsplash
+License (free for commercial use, no attribution required). Source IDs:
+
+audience     photo-1540575467063-178a50c2df87
+arena        photo-1587825140708-dfaf72ae4b04
+panel        photo-1561489396-888724a1543d
+seated       photo-1559223607-a43c990c692c
+hall-stage   photo-1523580494863-6f3031224c94
+hall-setup   photo-1511578314322-379afb476865
+big-screen   photo-1505373877841-8d25f7d46678
+speaker      photo-1544531586-fde5298cdd40
+team         photo-1576267423445-b2e0074d68a4
+students     photo-1543269865-cbf427effbad
+workshop     photo-1522202176988-66273c2fd55f
+hall-window  photo-1531058020387-3be344556be6
+mic          photo-1475721027785-f74eccf877e2
+
+These are illustrative stock images, not photographs of Vivran events.
+Replace them with your own event photography (same file names, 800 and
+1600 px wide WebP) whenever you can.

@@ -68,11 +68,43 @@ def icon(name: str) -> str:
             f'stroke-linejoin="round">{path}</svg>')
 
 
+# Photographs in assets/img/photos/<name>-800.webp and <name>-1600.webp.
+# Alt text lives here so every use of a photo describes it the same way.
+PHOTOS = {
+    "audience": ("Delegates seated in a conference hall, facing the stage", 1600, 1067),
+    "arena": ("A keynote speaker on stage in front of a full auditorium", 1600, 1067),
+    "panel": ("A panel discussion on a round stage with an audience around it", 1600, 1067),
+    "seated": ("Conference delegates listening to a session", 1600, 1067),
+    "hall-stage": ("A speaker presenting to a packed conference hall", 1600, 1067),
+    "hall-setup": ("A conference hall set up with tables and screens before delegates arrive", 1600, 1068),
+    "big-screen": ("A presentation on a large screen in a darkened hall", 1600, 1143),
+    "speaker": ("A speaker addressing a large audience", 1600, 1067),
+    "team": ("A small team celebrating around a laptop", 1600, 1067),
+    "students": ("Students working together with laptops", 1600, 1067),
+    "workshop": ("Workshop participants collaborating at a table", 1600, 1067),
+    "hall-window": ("A full hall during a talk, with tall arched windows", 1600, 1067),
+    "mic": ("A microphone in front of a blurred audience", 1600, 1067),
+}
+
+
+def photo(name: str, eager: bool = False) -> str:
+    alt, w, h = PHOTOS[name]
+    base = f"assets/img/photos/{name}"
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{base}-800.webp" srcset="{base}-800.webp 800w, {base}-1600.webp 1600w" '
+            f'sizes="(max-width: 900px) 100vw, 50vw" width="{w}" height="{h}" alt="{alt}" '
+            f'{loading} decoding="async">')
+
+
 def render(template: str, values: dict) -> str:
     def sub(match):
         key = match.group(1)
         if key.startswith("icon:"):
             return icon(key[5:])
+        if key.startswith("photo:"):
+            return photo(key[6:])
+        if key.startswith("photo-eager:"):
+            return photo(key[12:], eager=True)
         if key not in values:
             raise KeyError(f"Unknown placeholder {{{{{key}}}}}")
         return str(values[key])

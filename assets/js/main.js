@@ -46,6 +46,38 @@
     });
   }
 
+  /* ---------- Floating cards: show once the showcase / mosaic is on screen ---------- */
+  $$('.showcase, .hero-mosaic').forEach((el) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.2 });
+    o.observe(el);
+  });
+
+  /* ---------- Reading progress in the header ---------- */
+  const progress = $('[data-progress]');
+  if (progress) {
+    let ticking = false;
+    const draw = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+
+  /* ---------- Pointer spotlight on cards ---------- */
+  if (window.matchMedia('(hover: hover)').matches) {
+    $$('.tile, .pkg, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card').forEach((card) => {
+      card.classList.add('spot');
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
   /* ---------- Count-up numbers ---------- */
   const counters = $$('[data-count]');
   if (counters.length && 'IntersectionObserver' in window) {
@@ -93,7 +125,7 @@
   });
 
   /* ---------- Marquee: duplicate content for a seamless loop ---------- */
-  $$('.marquee-items').forEach((track) => { track.innerHTML += track.innerHTML; });
+  $$('.marquee-items, .gallery-items').forEach((track) => { track.innerHTML += track.innerHTML; });
 
   /* ---------- Product showcase ---------- */
   const showcase = $('[data-showcase]');

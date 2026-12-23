@@ -88,6 +88,7 @@
       <span></span><span></span>
     </button>
   </div>
+  <div class="progress" data-progress aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -100,7 +101,7 @@
   <div class="container">
     <a class="pill pill-dark" href="packages.html"><span class="tag">New</span> Conference packages for the 2027 season <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
-    <h1>You run the conference. <span class="swash">We run the tech.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 5 150 3 297 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <h1>You run the <span class="h-photo" aria-hidden="true"><img src="assets/img/photos/audience-800.webp" srcset="assets/img/photos/audience-800.webp 800w, assets/img/photos/audience-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Delegates seated in a conference hall, facing the stage" fetchpriority="high" decoding="async"></span> conference. <span class="swash">We run the tech.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C60 5 150 3 297 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
 
     <p class="lede">Websites, registration with UPI payments, paper submissions, hybrid sessions and on-site check-in — built and run by one Bengaluru team, from the call for papers to the closing report.</p>
 
@@ -123,6 +124,13 @@
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-reg" id="tab-reg" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h3"/></svg> Registration &amp; payments<span class="bar"><i></i></span></button>
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-papers" id="tab-papers" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Paper workflow<span class="bar"><i></i></span></button>
         <button class="showcase-tab" role="tab" aria-selected="false" aria-controls="scr-event" id="tab-event" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13 13h3v3h-3z"/></svg> Event day<span class="bar"><i></i></span></button>
+      </div>
+
+      <div class="float-cards" aria-hidden="true">
+        <div class="fcard fc-1"><span class="fc-ic ic-mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><b>Payment received</b><small>₹4,720 · UPI · Dr. A. Menon</small></div></div>
+        <div class="fcard fc-2"><span class="fc-ic ic-indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Paper #203 accepted</b><small>Track 2 · 4 authors notified</small></div></div>
+        <div class="fcard fc-3 fc-photo"><img src="assets/img/photos/speaker-800.webp" srcset="assets/img/photos/speaker-800.webp 800w, assets/img/photos/speaker-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A speaker addressing a large audience" loading="lazy" decoding="async"><span class="fc-live"><i></i>Live · Hall A</span><div><b>Keynote streaming</b><small>142 joining remotely</small></div></div>
+        <div class="fcard fc-4"><span class="fc-ic ic-marigold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><div><b>612 certificates sent</b><small>ICACC 2027 · just now</small></div></div>
       </div>
 
       <div class="showcase-frame">
@@ -346,6 +354,28 @@
   </div>
 </section>
 
+<!-- Event-day gallery -->
+<section class="gallery" aria-labelledby="gallery-h">
+  <div class="container section-head-row">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow"><span class="dot"></span>On the ground</p>
+      <h2 class="h2" id="gallery-h">We're there before the doors open.</h2>
+    </div>
+    <p class="gallery-note" data-reveal>Software is half the job. On event days our team runs the registration desk, the hall tech and the live streams — from the first badge to the last certificate.</p>
+  </div>
+  <div class="gallery-track" data-gallery>
+    <div class="gallery-items">
+      <figure class="g-card g-wide"><img src="assets/img/photos/hall-setup-800.webp" srcset="assets/img/photos/hall-setup-800.webp 800w, assets/img/photos/hall-setup-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1068" alt="A conference hall set up with tables and screens before delegates arrive" loading="lazy" decoding="async"><figcaption><span class="g-time">06:30</span><b>Halls set, streams tested</b></figcaption></figure>
+      <figure class="g-card"><img src="assets/img/photos/audience-800.webp" srcset="assets/img/photos/audience-800.webp 800w, assets/img/photos/audience-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Delegates seated in a conference hall, facing the stage" loading="lazy" decoding="async"><figcaption><span class="g-time">09:00</span><b>Inaugural session</b></figcaption></figure>
+      <figure class="g-card g-wide"><img src="assets/img/photos/speaker-800.webp" srcset="assets/img/photos/speaker-800.webp 800w, assets/img/photos/speaker-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A speaker addressing a large audience" loading="lazy" decoding="async"><figcaption><span class="g-time">10:15</span><b>Keynote, live to remote delegates</b></figcaption></figure>
+      <figure class="g-card"><img src="assets/img/photos/panel-800.webp" srcset="assets/img/photos/panel-800.webp 800w, assets/img/photos/panel-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A panel discussion on a round stage with an audience around it" loading="lazy" decoding="async"><figcaption><span class="g-time">12:00</span><b>Panel discussion</b></figcaption></figure>
+      <figure class="g-card g-wide"><img src="assets/img/photos/workshop-800.webp" srcset="assets/img/photos/workshop-800.webp 800w, assets/img/photos/workshop-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Workshop participants collaborating at a table" loading="lazy" decoding="async"><figcaption><span class="g-time">14:00</span><b>Hands-on workshop</b></figcaption></figure>
+      <figure class="g-card"><img src="assets/img/photos/big-screen-800.webp" srcset="assets/img/photos/big-screen-800.webp 800w, assets/img/photos/big-screen-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1143" alt="A presentation on a large screen in a darkened hall" loading="lazy" decoding="async"><figcaption><span class="g-time">16:30</span><b>Best paper awards</b></figcaption></figure>
+      <figure class="g-card g-wide"><img src="assets/img/photos/hall-window-800.webp" srcset="assets/img/photos/hall-window-800.webp 800w, assets/img/photos/hall-window-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A full hall during a talk, with tall arched windows" loading="lazy" decoding="async"><figcaption><span class="g-time">17:45</span><b>Valedictory &amp; certificates</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- Services bento -->
 <section class="section" style="padding-top:clamp(24px,4vw,48px)">
   <div class="container">
@@ -488,6 +518,13 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Statement -->
+<section class="statement">
+  <div class="container">
+    <p class="statement-text" data-reveal>From the first <span class="s-photo"><img src="assets/img/photos/students-800.webp" srcset="assets/img/photos/students-800.webp 800w, assets/img/photos/students-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="Students working together with laptops" loading="lazy" decoding="async"></span> call for papers to the last <span class="s-photo"><img src="assets/img/photos/hall-stage-800.webp" srcset="assets/img/photos/hall-stage-800.webp 800w, assets/img/photos/hall-stage-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A speaker presenting to a packed conference hall" loading="lazy" decoding="async"></span> certificate, one <span class="s-photo"><img src="assets/img/photos/team-800.webp" srcset="assets/img/photos/team-800.webp 800w, assets/img/photos/team-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1067" alt="A small team celebrating around a laptop" loading="lazy" decoding="async"></span> team runs it all — <span class="s-em">so your committee can focus on the science.</span></p>
   </div>
 </section>
 

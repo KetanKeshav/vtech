@@ -172,7 +172,7 @@
 
   /* ---------- Pointer spotlight on cards ---------- */
   if (window.matchMedia('(hover: hover)').matches) {
-    $$('.tile, .pkg, .pk, .ad, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card, .loop-card').forEach((card) => {
+    $$('.tile, .pkg, .pk, .ad, .pstat, .sm, .principle, .factor, .type, .value, .addon, .svc-panel, .phase, .seg-card, .side-card, .loop-card, .st').forEach((card) => {
       card.classList.add('spot');
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -367,6 +367,30 @@
     targets.forEach((t) => spy.observe(t));
   });
 
+  /* ---------- Services: build your stack ---------- */
+  const stack = $('[data-stack]');
+  if (stack) {
+    const tiles = $$('.st', stack);
+    const n = $('[data-stack-n]'), meter = $('[data-stack-meter]'), msg = $('[data-stack-msg]'), go = $('[data-stack-go]');
+    const drawStack = () => {
+      const on = tiles.filter((t) => t.getAttribute('aria-pressed') === 'true');
+      n.textContent = on.length;
+      meter.style.transform = `scaleX(${on.length / tiles.length})`;
+      stack.classList.toggle('has-pick', on.length > 0);
+      msg.textContent = on.length === 0 ? 'Tap the services you\'d like help with.'
+        : on.length === tiles.length ? 'The full stack. One team, start to finish.'
+        : on.map((t) => $('b', t).textContent).join(' · ');
+      go.href = on.length ? 'contact.html?service=' + encodeURIComponent(on.map((t) => t.dataset.val).join(',')) : 'contact.html';
+    };
+    tiles.forEach((t) => t.addEventListener('click', () => { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); drawStack(); }));
+    const all = $('[data-stack-all]');
+    if (all) all.addEventListener('click', () => {
+      const every = tiles.every((t) => t.getAttribute('aria-pressed') === 'true');
+      tiles.forEach((t, k) => setTimeout(() => { t.setAttribute('aria-pressed', String(!every)); drawStack(); }, reduceMotion ? 0 : k * 60));
+    });
+    drawStack();
+  }
+
   /* ---------- Enquiry form ---------- */
   const form = $('#enquiry');
   if (form) {
@@ -379,7 +403,7 @@
     const pkg = params.get('package');
     if (pkg) { const r = $(`input[name="event_type"][value="${CSS.escape(pkg)}"]`, form); if (r) r.checked = true; }
     const svc = params.get('service');
-    if (svc) { const box = $(`input[name="services"][value="${CSS.escape(svc)}"]`, form); if (box) box.checked = true; }
+    if (svc) svc.split(',').forEach((v) => { const box = $(`input[name="services"][value="${CSS.escape(v.trim())}"]`, form); if (box) box.checked = true; });
 
     // Completion ring for the three required fields
     const ring = $('[data-ring]');

@@ -322,29 +322,30 @@
       <h2 class="h2">Running a conference shouldn't feel like a second job.</h2>
       <p>Most organisers are faculty and researchers with classes to teach and papers to review. Here's what changes when we take over the tech.</p>
     </div>
-    <div class="compare" data-stagger>
-      <div class="compare-card cmp-old">
-        <span class="cmp-tag">The usual way</span>
-        <h3 class="h3" style="margin-top:16px">Five vendors, three spreadsheets.</h3>
-        <ul>
-          <li><span class="mk">{{icon:plus}}</span>Chasing a web vendor for every date change</li>
-          <li><span class="mk">{{icon:plus}}</span>Matching bank statements to registrations by hand</li>
-          <li><span class="mk">{{icon:plus}}</span>Emailing authors one by one for camera-ready files</li>
-          <li><span class="mk">{{icon:plus}}</span>Remote speakers whose audio fails on the day</li>
-          <li><span class="mk">{{icon:plus}}</span>Weeks of certificates and accounts after it ends</li>
-        </ul>
+    <div class="swap" data-reveal>
+      <div class="swap-head">
+        <div class="sw-old">
+          <span class="sw-tag">The usual way</span>
+          <h3>Five vendors, three spreadsheets.</h3>
+          <div class="sw-vendors" aria-hidden="true"><span>Web agency</span><span>Payment gateway</span><span>AV rental</span><span>Printer</span><span>Mailing list</span></div>
+        </div>
+        <div class="sw-new">
+          <span class="sw-tag">With Vivran</span>
+          <h3>One team. One WhatsApp group.</h3>
+          <div class="sw-one" aria-hidden="true"><span class="sw-av">V</span><span><b>Your coordinator</b><small>Website, payments, papers, event day</small></span><span class="sw-wa">{{icon:whatsapp}}</span></div>
+        </div>
       </div>
-      <div class="compare-card cmp-new">
-        <span class="cmp-tag">With Vivran</span>
-        <h3 class="h3" style="margin-top:16px">One team. One WhatsApp group.</h3>
-        <ul>
-          <li><span class="mk">{{icon:check}}</span>Website changes live the same day you ask</li>
-          <li><span class="mk">{{icon:check}}</span>Every payment matched and invoiced automatically</li>
-          <li><span class="mk">{{icon:check}}</span>Authors reminded, files checked, copyright collected</li>
-          <li><span class="mk">{{icon:check}}</span>Every remote talk rehearsed and tech-checked</li>
-          <li><span class="mk">{{icon:check}}</span>Certificates and closing report within days</li>
-        </ul>
-      </div>
+      <ol class="swap-rows">
+        <li><div class="sw-old"><span class="sw-cat">{{icon:website}} Website</span><p><s>Chasing a web vendor for every date change</s></p></div><span class="sw-arrow" aria-hidden="true">{{icon:arrow}}</span><div class="sw-new"><span class="sw-ok">{{icon:check}}</span><p>Website changes live the same day you ask</p></div></li>
+        <li><div class="sw-old"><span class="sw-cat">{{icon:payments}} Payments</span><p><s>Matching bank statements to registrations by hand</s></p></div><span class="sw-arrow" aria-hidden="true">{{icon:arrow}}</span><div class="sw-new"><span class="sw-ok">{{icon:check}}</span><p>Every payment matched and invoiced automatically</p></div></li>
+        <li><div class="sw-old"><span class="sw-cat">{{icon:papers}} Papers</span><p><s>Emailing authors one by one for camera-ready files</s></p></div><span class="sw-arrow" aria-hidden="true">{{icon:arrow}}</span><div class="sw-new"><span class="sw-ok">{{icon:check}}</span><p>Authors reminded, files checked, copyright collected</p></div></li>
+        <li><div class="sw-old"><span class="sw-cat">{{icon:hybrid}} Remote talks</span><p><s>Remote speakers whose audio fails on the day</s></p></div><span class="sw-arrow" aria-hidden="true">{{icon:arrow}}</span><div class="sw-new"><span class="sw-ok">{{icon:check}}</span><p>Every remote talk rehearsed and tech-checked</p></div></li>
+        <li><div class="sw-old"><span class="sw-cat">{{icon:finance}} Close-out</span><p><s>Weeks of certificates and accounts after it ends</s></p></div><span class="sw-arrow" aria-hidden="true">{{icon:arrow}}</span><div class="sw-new"><span class="sw-ok">{{icon:check}}</span><p>Certificates and closing report within days</p></div></li>
+      </ol>
+    </div>
+    <div class="swap-foot" data-reveal>
+      <p>Sound familiar? <span>Tell us which of these you're dealing with now.</span></p>
+      <div class="swap-actions"><a class="btn btn-primary" href="contact.html">Start a project {{icon:arrow}}</a><a class="link-arrow" href="process.html">See how we work {{icon:arrow}}</a></div>
     </div>
   </div>
 </section>

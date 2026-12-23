@@ -1903,7 +1903,7 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; 
 .types-dark .type .mega-ic.ic-mint { color: #5fe0b4; }
 .types-dark .type .mega-ic.ic-coral { color: #ff8a6e; }
 .types-dark .type .mega-ic.ic-lilac { color: #c7bdff; }
-.types-dark + .cta-band { padding-top: clamp(64px, 8vw, 110px); }
+main:has(> section.on-dark:last-child) + .cta-band { padding-top: clamp(64px, 8vw, 110px); }
 @media (max-width: 560px) {
   .case.cs { padding: 14px 14px 26px; }
   .cs-visual { padding: 40px 18px 26px; }

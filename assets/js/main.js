@@ -233,6 +233,32 @@
     }));
   }
 
+  /* ---------- Packages: template pairing tabs ---------- */
+  const pair = document.querySelector('[data-pair]');
+  const showPair = (key) => {
+    if (!pair) return;
+    pair.querySelectorAll('[data-pt]').forEach((t) => {
+      const on = t.dataset.pt === key;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  if (pair) {
+    const tabs = Array.from(pair.querySelectorAll('[data-pt]'));
+    tabs.forEach((t, i) => {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener('click', () => showPair(t.dataset.pt));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        showPair(n.dataset.pt); n.focus();
+      });
+    });
+    if (fit) fit.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => showPair(b.dataset.pick)));
+  }
+
   /* ---------- Compare table: one package at a time on phones ---------- */
   const cmpSwitch = document.querySelector('[data-cmp-switch]');
   if (cmpSwitch) {

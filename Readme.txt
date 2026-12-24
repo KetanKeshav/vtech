@@ -32,7 +32,7 @@ process (How we work), work, about, contact, terms, privacy and 404.
 Conference website templates
 ----------------------------
 
-  templates/template-01 … template-10   Ten self-contained conference site
+  templates/template-01 … template-20   Twenty self-contained conference site
                         designs (index.html, style.css, script.js). All
                         content in them is sample data.
   templates/_shared/guard.js            Loaded first by every template. Sends
@@ -44,7 +44,10 @@ Conference website templates
   preview.html          The live-preview viewer (template switcher, desktop /
                         tablet / mobile sizes, "Use this template"). It is a
                         hand-written root file, not built from src/.
-  assets/js/template-catalog.js   Names and tags shown in the viewer.
+  src/data/templates.json  Names, tags and thumbnails of every template.
+                        Edit it, then run python3 tools/gen_templates.py
+                        (rewrites the gallery cards, the home-page rail and
+                        assets/js/template-catalog.js) and tools/build.py.
   assets/img/templates/ Gallery thumbnails (full-page captures, 720px wide).
   robots.txt            Keeps search engines out of /templates/ and the viewer.
 

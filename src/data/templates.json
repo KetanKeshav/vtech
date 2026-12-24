@@ -1,0 +1,332 @@
+[
+ {
+  "id": "01",
+  "name": "Meridian",
+  "kind": "IEEE-style international conference",
+  "group": "international",
+  "accent": "#1d2f8f",
+  "url": "wavecon2027.org",
+  "alt": "Meridian template: an IEEE-style international conference website with a speaker carousel and sponsor bands",
+  "tags": [
+   "Hero slider",
+   "Live countdown",
+   "Special-session carousel",
+   "Sponsor band",
+   "INR + USD fees"
+  ]
+ },
+ {
+  "id": "02",
+  "name": "Orbit",
+  "kind": "Aerospace & defence conference",
+  "group": "international",
+  "accent": "#0a1f6e",
+  "url": "astra2027.org",
+  "alt": "Orbit template: an aerospace conference website with a dark slideshow hero and animated statistics",
+  "tags": [
+   "Photo slideshow hero",
+   "Animated stats",
+   "Sponsor marquee",
+   "Timeline schedule",
+   "INR + USD fees"
+  ]
+ },
+ {
+  "id": "03",
+  "name": "Aurora",
+  "kind": "Modern tech conference",
+  "group": "tech",
+  "accent": "#7b2ff7",
+  "url": "nexus2027.org",
+  "alt": "Aurora template: a modern tech conference website with a gradient hero and live countdown",
+  "tags": [
+   "Live countdown",
+   "Schedule tabs",
+   "Glass cards",
+   "Pricing cards",
+   "FAQ"
+  ]
+ },
+ {
+  "id": "04",
+  "name": "Scholar",
+  "kind": "Classic academic conference",
+  "group": "university",
+  "accent": "#1f3a5f",
+  "url": "icams2027.ac.in",
+  "alt": "Scholar template: a classic academic conference website with serif typography and a notice board",
+  "tags": [
+   "Institute crest",
+   "Notice board",
+   "Committee lists",
+   "Printed programme",
+   "Past editions"
+  ]
+ },
+ {
+  "id": "05",
+  "name": "Pulse",
+  "kind": "AI & computing conference",
+  "group": "tech",
+  "accent": "#0b0d12",
+  "url": "computeai2027.org",
+  "alt": "Pulse template: a dark-mode AI and computing conference website with a bento layout",
+  "tags": [
+   "Dark mode",
+   "Terminal hero",
+   "Bento layout",
+   "Timeline schedule",
+   "Countdown"
+  ]
+ },
+ {
+  "id": "06",
+  "name": "Campus",
+  "kind": "National conference at a college",
+  "group": "university",
+  "accent": "#0f6e6e",
+  "url": "ncets2027.svit.ac.in",
+  "alt": "Campus template: a national conference website for an Indian college with INR fees and travel directions",
+  "tags": [
+   "College emblem",
+   "Announcement marquee",
+   "Date status chips",
+   "UPI payment block",
+   "How to reach"
+  ]
+ },
+ {
+  "id": "07",
+  "name": "Summit",
+  "kind": "Flagship international congress",
+  "group": "international",
+  "accent": "#b8902f",
+  "url": "ges2027.org",
+  "alt": "Summit template: a black and gold flagship congress website with a cinematic hero",
+  "tags": [
+   "Black & gold",
+   "Ken-Burns hero",
+   "Featured keynote",
+   "Tiered passes",
+   "Countdown"
+  ]
+ },
+ {
+  "id": "08",
+  "name": "Horizon",
+  "kind": "Minimal international conference",
+  "group": "international",
+  "accent": "#1f3fff",
+  "url": "iccn2027.org",
+  "alt": "Horizon template: a minimal Swiss-style international conference website with clean tables",
+  "tags": [
+   "Swiss minimal",
+   "INR / USD toggle",
+   "Live “today” timeline",
+   "Sticky schedule",
+   "Track ticker"
+  ]
+ },
+ {
+  "id": "09",
+  "name": "Catalyst",
+  "kind": "Workshop, FDP & short course",
+  "group": "workshop",
+  "accent": "#0f8a73",
+  "url": "fdp.kce.ac.in",
+  "alt": "Catalyst template: a workshop and FDP website with a registration card and day-wise sessions",
+  "tags": [
+   "Registration card",
+   "Seats-left bar",
+   "Day-wise accordion",
+   "E-certificate preview",
+   "UPI block"
+  ]
+ },
+ {
+  "id": "10",
+  "name": "Mosaic",
+  "kind": "Multidisciplinary symposium",
+  "group": "university",
+  "accent": "#ff5a3c",
+  "url": "synapse2027.org",
+  "alt": "Mosaic template: a bold, colourful multidisciplinary symposium website with a bento tracks grid",
+  "tags": [
+   "Colour blocks",
+   "Collage hero",
+   "Bento tracks",
+   "Sticker badges",
+   "Pill schedule tabs"
+  ]
+ },
+ {
+  "id": "11",
+  "name": "Lumen",
+  "kind": "AI & machine-learning flagship",
+  "group": "research",
+  "accent": "#f26b1d",
+  "url": "clair2027.org",
+  "alt": "Lumen template: a sober, research-first machine-learning conference website with an animated embedding hero and a searchable programme",
+  "tags": [
+   "Live embedding hero",
+   "AoE / local-time dates",
+   "Searchable programme",
+   "Saved personal agenda",
+   "Expo floor plan"
+  ],
+  "new": true
+ },
+ {
+  "id": "12",
+  "name": "Canvas",
+  "kind": "Human–computer interaction",
+  "group": "research",
+  "accent": "#5b2a6e",
+  "url": "kaleido2027.org",
+  "alt": "Canvas template: a warm, illustrated human-computer interaction conference website with an accessibility panel and a trip route map",
+  "tags": [
+   "Illustrated hero",
+   "Accessibility panel",
+   "Format-highlight programme",
+   "Speaker carousel",
+   "Trip route map"
+  ],
+  "new": true
+ },
+ {
+  "id": "13",
+  "name": "Spectra",
+  "kind": "Graphics & interactive techniques",
+  "group": "research",
+  "accent": "#ff4fa3",
+  "url": "lumina2027.org",
+  "alt": "Spectra template: a dark, cinematic graphics conference website with a generative light hero and programme experiences",
+  "tags": [
+   "Generative hero",
+   "Programme filter + My Schedule",
+   "Interactive floor plan",
+   "Pass currency toggle",
+   "Dark mode"
+  ],
+  "new": true
+ },
+ {
+  "id": "14",
+  "name": "Relay",
+  "kind": "Communications society flagship",
+  "group": "international",
+  "accent": "#1546c9",
+  "url": "iconic2027.org",
+  "alt": "Relay template: a communications society flagship website with an animated city skyline and a parallel-track programme grid",
+  "tags": [
+   "Animated skyline hero",
+   "Quick-links bar",
+   "Parallel-track grid",
+   "Symposia tabs",
+   "News column"
+  ],
+  "new": true
+ },
+ {
+  "id": "15",
+  "name": "Kinetic",
+  "kind": "Robotics & automation flagship",
+  "group": "research",
+  "accent": "#ff5b14",
+  "url": "kinetica2027.org",
+  "alt": "Kinetic template: a bold robotics conference website with an animated robot-arm hero, challenges and an interactive expo floor plan",
+  "tags": [
+   "Robot-arm hero",
+   "Gantt dates",
+   "Expo floor plan",
+   "My agenda",
+   "Robot challenges"
+  ],
+  "new": true
+ },
+ {
+  "id": "16",
+  "name": "Vital",
+  "kind": "Biomedical engineering & imaging",
+  "group": "research",
+  "accent": "#0f8b8d",
+  "url": "biomedicon2027.org",
+  "alt": "Vital template: a calm, clinical biomedical engineering conference website with an animated scan hero and theme tabs",
+  "tags": [
+   "Scan + ECG hero",
+   "Theme tabs",
+   "Grand challenges",
+   "Speaker abstracts",
+   "Programme search"
+  ],
+  "new": true
+ },
+ {
+  "id": "17",
+  "name": "Lattice",
+  "kind": "Data mining, web & databases",
+  "group": "research",
+  "accent": "#7c5cff",
+  "url": "kdx2027.org",
+  "alt": "Lattice template: a data-visual research conference website with an animated network graph and charts",
+  "tags": [
+   "Animated graph hero",
+   "Stats as charts",
+   "Gantt dates",
+   "Programme filters + My agenda",
+   "Data challenge leaderboard"
+  ],
+  "new": true
+ },
+ {
+  "id": "18",
+  "name": "Heritage",
+  "kind": "Indian national flagship",
+  "group": "international",
+  "accent": "#c2410c",
+  "url": "samagam2027.in",
+  "alt": "Heritage template: a regal Indian flagship conference website with a temple-arch hero, jaali patterns and a stepwell timeline",
+  "tags": [
+   "Jharokha arch hero",
+   "Stepwell timeline",
+   "Chief guest & patrons",
+   "Congress tabs",
+   "UPI + NEFT payment"
+  ],
+  "new": true
+ },
+ {
+  "id": "19",
+  "name": "Gridline",
+  "kind": "Power & energy general meeting",
+  "group": "international",
+  "accent": "#0f5132",
+  "url": "pegm2027.org",
+  "alt": "Gridline template: an industrial power and energy meeting website with an animated grid network and a live control-room panel",
+  "tags": [
+   "Live grid console",
+   "Session-type filters",
+   "Booth floor plan",
+   "Sustainability pledge",
+   "INR / USD toggle"
+  ],
+  "new": true
+ },
+ {
+  "id": "20",
+  "name": "Cipher",
+  "kind": "Security & systems symposium",
+  "group": "research",
+  "accent": "#d9381e",
+  "url": "trustsys2027.org",
+  "alt": "Cipher template: an editorial security symposium website with a light/dark toggle, submission cycles and searchable accepted papers",
+  "tags": [
+   "Light / dark toggle",
+   "Submission cycles",
+   "Paper search",
+   "Star your agenda",
+   "Artifact badges"
+  ],
+  "new": true
+ }
+]

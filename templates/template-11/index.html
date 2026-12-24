@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-template="11">
+<head>
+<script src="../_shared/guard.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAIR 2027 – Fourteenth Annual Conference on Learning, Algorithms &amp; Intelligent Reasoning | Hyderabad, 6–12 December 2027</title>
+<meta name="description" content="CLAIR 2027 – the Fourteenth Annual Conference on Learning, Algorithms and Intelligent Reasoning. Deccan International Convention Centre, Hyderabad, India, 6–12 December 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="util" role="region" aria-label="Conference utilities">
+  <div class="wrap util__in">
+    <p class="util__l"><span class="dot" aria-hidden="true"></span> CLAIR 2027 <span class="util__sep">/</span> Hyderabad, India <span class="util__sep">/</span> 6–12 Dec 2027</p>
+    <div class="util__r">
+      <span class="util__clock" title="Anywhere on Earth (UTC−12)"><span class="mono">AoE</span> <time id="aoeClock">--:--:--</time></span>
+      <a href="#programme" class="util__agenda" id="agendaLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg> My agenda <span class="pill" id="agendaCount">0</span></a>
+      <a href="#" class="util__login">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="top">
+  <div class="wrap hdr__in">
+    <a href="#top" class="brand" aria-label="CLAIR 2027 – home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#0b0f1a"/>
+        <g fill="#fff"><circle cx="11" cy="14" r="1.6"/><circle cx="16" cy="26" r="1.6"/><circle cx="25" cy="12" r="1.6"/><circle cx="29" cy="24" r="1.6"/></g>
+        <g stroke="#fff" stroke-width=".8" opacity=".55"><path d="M11 14L20 20M16 26L20 20M25 12L20 20M29 24L20 20"/></g>
+        <circle cx="20" cy="20" r="3.4" fill="#ff5b14"/>
+        <circle cx="20" cy="20" r="6.5" fill="none" stroke="#ff5b14" stroke-width=".8" opacity=".6"/>
+      </svg>
+      <span class="brand__txt"><b>CLAIR</b><span>2027</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#calls">Call for Papers</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#registration">Registration</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#registration" class="btn btn--ink nav__cta">Register</a>
+    </nav>
+    <div class="hdr__act">
+      <a href="#registration" class="btn btn--ink btn--sm hdr__reg">Register</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="mono">No. 14</span> The Fourteenth Annual Conference on Learning, Algorithms &amp; Intelligent Reasoning</p>
+      <h1 id="heroTitle" class="hero__title">CLAIR <span>2027</span></h1>
+      <p class="hero__lede">Seven days of foundational and applied research in machine learning – from theory and optimisation to generative models, agents and learning for science. <em>Theme: Reasoning under uncertainty.</em></p>
+      <dl class="hero__meta">
+        <div><dt>Main conference</dt><dd>8–10 December 2027</dd></div>
+        <div><dt>Expo, tutorials &amp; workshops</dt><dd>6–7 &amp; 11–12 December</dd></div>
+        <div><dt>Venue</dt><dd>Deccan International Convention Centre, Hyderabad</dd></div>
+      </dl>
+      <div class="hero__cta">
+        <a href="#calls" class="btn btn--accent">Submit a paper <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        <a href="#registration" class="btn btn--line">Registration &amp; pricing</a>
+      </div>
+    </div>
+    <aside class="deadline" aria-label="Next deadline">
+      <div class="deadline__head"><span class="live" aria-hidden="true"></span> Next deadline</div>
+      <p class="deadline__what" id="dlWhat">Full paper submission</p>
+      <p class="deadline__when mono" id="dlWhen">20 May 2027 · 23:59 AoE</p>
+      <div class="cd" id="countdown" aria-live="off">
+        <div><b id="cdD">000</b><span>days</span></div>
+        <div><b id="cdH">00</b><span>hrs</span></div>
+        <div><b id="cdM">00</b><span>min</span></div>
+        <div><b id="cdS">00</b><span>sec</span></div>
+      </div>
+      <a href="#dates" class="deadline__all">All dates &amp; times <span aria-hidden="true">→</span></a>
+      <p class="deadline__hint">The field behind this card is a live 2-D embedding – move your cursor to query its nearest neighbours.</p>
+    </aside>
+  </div>
+  <div class="wrap hero__strip">
+    <div class="strip">
+      <div><b data-count="21840">0</b><span>submissions in 2026</span></div>
+      <div><b data-count="26.4" data-dec="1">0</b><span>% acceptance rate</span></div>
+      <div><b data-count="14500">0</b><span>expected attendees</span></div>
+      <div><b data-count="92">0</b><span>countries represented</span></div>
+      <div><b data-count="58">0</b><span>workshops &amp; tutorials</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANNOUNCEMENTS ============ -->
+<section class="news" aria-label="Latest announcements">
+  <div class="wrap news__in">
+    <h2 class="news__label">Latest announcements</h2>
+    <ul class="news__list">
+      <li><time class="mono">22 Dec 2026</time> <span>The CLAIR 2027 <a href="#calls">Call for Papers</a> is now live. The submission portal opens on 1 April 2027.</span></li>
+      <li><time class="mono">15 Dec 2026</time> Call for Tutorials and Call for Workshops published – proposals due early June.</li>
+      <li><time class="mono">02 Dec 2026</time> Dates and venue confirmed: Deccan International Convention Centre, Hyderabad, 6–12 December 2027.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about" aria-labelledby="aboutT">
+  <div class="wrap grid12">
+    <header class="sec__head col-4">
+      <p class="secno mono">§ 01</p>
+      <h2 id="aboutT">About the conference</h2>
+    </header>
+    <div class="col-8 about">
+      <p class="lead">CLAIR is an annual, interdisciplinary meeting for research on learning systems – their theory, their algorithms and their consequences. It brings together researchers in machine learning, statistics, optimisation, neuroscience, linguistics and the sciences that increasingly depend on them.</p>
+      <div class="about__cols">
+        <p>The programme combines invited talks, contributed orals and poster sessions with a full day of tutorials, two days of workshops, an industry expo and a dedicated Datasets &amp; Benchmarks track. All accepted papers are presented as posters; around 1.5% are additionally selected for oral presentation.</p>
+        <p>CLAIR is a non-profit conference with a commitment to openness: reviews of accepted papers are published, proceedings are free to read, and financial aid supports students and early-career researchers from under-represented regions to attend in person.</p>
+      </div>
+      <div class="host">
+        <div class="host__mark" aria-hidden="true">CF</div>
+        <div>
+          <h3>Organised by the CLAIR Foundation</h3>
+          <p>A non-profit corporation that supports the exchange of research on learning and intelligent systems through conferences, workshops and open proceedings. Hosted in 2027 in association with the Department of Computer Science &amp; Engineering, [Institute name], Hyderabad. Technically co-sponsored by [Your Society].</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATES ============ -->
+<section class="sec sec--tint" id="dates" aria-labelledby="datesT">
+  <div class="wrap grid12">
+    <header class="sec__head col-4">
+      <p class="secno mono">§ 02</p>
+      <h2 id="datesT">Important dates</h2>
+      <p class="muted">All deadlines are at 23:59 <abbr title="Anywhere on Earth, UTC−12">AoE</abbr> unless stated. A deadline has passed only when it has passed everywhere on Earth.</p>
+      <div class="tz" role="group" aria-label="Show times in">
+        <button class="tz__b is-on" data-tz="aoe" aria-pressed="true">AoE</button>
+        <button class="tz__b" data-tz="local" aria-pressed="false">My time zone</button>
+      </div>
+      <p class="tz__note mono" id="tzNote">Showing Anywhere on Earth (UTC−12)</p>
+    </header>
+    <div class="col-8">
+      <div class="dtable" role="table" aria-label="Important dates">
+        <div class="dtable__row dtable__row--h" role="row">
+          <span role="columnheader">Milestone</span><span role="columnheader">Date</span><span role="columnheader">Time</span><span role="columnheader">Status</span>
+        </div>
+        <div id="datesBody"></div>
+      </div>
+      <p class="dtable__foot">Rebuttal period: 4–11 August 2027 · Author–reviewer discussion closes 18 August 2027. <a href="#">Add all dates to calendar (.ics)</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALLS ============ -->
+<section class="sec" id="calls" aria-labelledby="callsT">
+  <div class="wrap grid12">
+    <header class="sec__head col-4">
+      <p class="secno mono">§ 03</p>
+      <h2 id="callsT">Calls for participation</h2>
+      <p class="muted">CLAIR welcomes submissions across all areas of machine learning. Choose a call below.</p>
+    </header>
+    <div class="col-8">
+      <div class="tabs" role="tablist" aria-label="Calls">
+        <button role="tab" id="tab-papers" aria-controls="p-papers" aria-selected="true">Main track papers</button>
+        <button role="tab" id="tab-db" aria-controls="p-db" aria-selected="false" tabindex="-1">Datasets &amp; Benchmarks</button>
+        <button role="tab" id="tab-tut" aria-controls="p-tut" aria-selected="false" tabindex="-1">Tutorials</button>
+        <button role="tab" id="tab-ws" aria-controls="p-ws" aria-selected="false" tabindex="-1">Workshops</button>
+        <button role="tab" id="tab-dc" aria-controls="p-dc" aria-selected="false" tabindex="-1">Doctoral consortium</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-papers" aria-labelledby="tab-papers">
+        <p>We invite original, unpublished research papers. Submissions are limited to <b>nine content pages</b>, with unlimited pages for references and appendices, using the CLAIR 2027 style file. Review is <b>double-blind</b>; at least three reviewers and an area chair assess each paper.</p>
+        <h3 class="h-sm">Subject areas</h3>
+        <ol class="areas">
+          <li><span class="mono">01</span><div><b>Deep learning</b><p>Architectures, representation learning, scaling behaviour, efficient training and inference.</p></div></li>
+          <li><span class="mono">02</span><div><b>Generative models &amp; language</b><p>Diffusion, flows, autoregressive models, LLM alignment, evaluation and reasoning.</p></div></li>
+          <li><span class="mono">03</span><div><b>Reinforcement learning &amp; agents</b><p>Planning, exploration, offline RL, multi-agent systems, tool use and decision-making.</p></div></li>
+          <li><span class="mono">04</span><div><b>Learning theory</b><p>Generalisation, statistical and computational limits, online learning, bandits.</p></div></li>
+          <li><span class="mono">05</span><div><b>Optimisation</b><p>Convex and non-convex methods, stochastic optimisation, distributed and federated training.</p></div></li>
+          <li><span class="mono">06</span><div><b>Probabilistic methods</b><p>Bayesian inference, causal discovery, uncertainty quantification, Gaussian processes.</p></div></li>
+          <li><span class="mono">07</span><div><b>Trustworthy ML</b><p>Fairness, privacy, robustness, interpretability, safety and societal impact.</p></div></li>
+          <li><span class="mono">08</span><div><b>ML for the sciences</b><p>Climate, materials, biology, health, physics and the social sciences.</p></div></li>
+          <li><span class="mono">09</span><div><b>Neuroscience &amp; cognition</b><p>Biologically plausible learning, cognitive models, brain–computer interfaces.</p></div></li>
+        </ol>
+        <div class="guide">
+          <div>
+            <h3 class="h-sm">Submission guidelines</h3>
+            <ul class="ticks">
+              <li>Anonymised PDF, nine content pages, CLAIR 2027 LaTeX template.</li>
+              <li>Mandatory paper checklist on reproducibility, compute and broader impact.</li>
+              <li>Code and data may be shared anonymously as supplementary material.</li>
+              <li>Each author may be listed on at most 20 submissions.</li>
+              <li>Use of language models must be disclosed in the methods section.</li>
+            </ul>
+          </div>
+          <div class="note">
+            <h3 class="h-sm">Proceedings</h3>
+            <p>Accepted papers will be published open access in the CLAIR 2027 proceedings and will be submitted for inclusion in indexed digital libraries, subject to the publisher’s quality checks and at least one author registering and presenting the work in person.</p>
+            <a href="#" class="btn btn--ink btn--sm">Download style files</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-db" aria-labelledby="tab-db" hidden>
+        <p>The Datasets &amp; Benchmarks track welcomes high-quality datasets, benchmarks, evaluation protocols and data-centric tools. Submissions are <b>single-blind</b> by default and must include a datasheet, licence and a hosting and maintenance plan.</p>
+        <ul class="ticks">
+          <li>Nine content pages plus unlimited references and documentation.</li>
+          <li>Data must be accessible to reviewers at submission time.</li>
+          <li>Ethics review for datasets that involve people or personal data.</li>
+          <li>Same deadlines as the main track; joint poster sessions at the conference.</li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-tut" aria-labelledby="tab-tut" hidden>
+        <p>Tutorials are 2.5-hour sessions held on Tuesday 7 December that introduce a mature research area to a broad audience. Proposals (four pages) should describe the scope, intended audience, presenters and a draft outline. <b>Proposals due 2 June 2027 AoE.</b></p>
+        <ul class="ticks">
+          <li>At least two presenters from different institutions encouraged.</li>
+          <li>Slides and recordings released publicly after the conference.</li>
+          <li>Presenters receive complimentary tutorial-day registration.</li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-ws" aria-labelledby="tab-ws" hidden>
+        <p>Workshops on 11–12 December provide an informal forum for emerging topics. Proposals should include a call for papers, speakers, organisers and a plan for reviewing. <b>Proposals due 9 June 2027 AoE.</b> Workshop papers are non-archival unless the organisers choose otherwise.</p>
+        <ul class="ticks">
+          <li>Full-day or half-day formats; hybrid participation supported.</li>
+          <li>Diverse organising committees strongly encouraged.</li>
+          <li>Accepted workshops announce their own paper deadlines (typically late August).</li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="p-dc" aria-labelledby="tab-dc" hidden>
+        <p>The Doctoral Consortium pairs late-stage PhD students with two senior mentors for a day of feedback, career conversations and a lightning-talk session. Applicants submit a two-page research statement and a supervisor’s letter. <b>Applications due 1 September 2027.</b></p>
+        <ul class="ticks">
+          <li>Travel grants for all selected participants.</li>
+          <li>Joint session with the Mentorship Lunch on 9 December.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAKERS ============ -->
+<section class="sec sec--ink" id="speakers" aria-labelledby="spkT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 04</p>
+        <h2 id="spkT">Invited speakers</h2>
+      </div>
+      <p class="muted">Eight invited talks open each morning and afternoon of the main conference. Hover or focus a card to read the abstract.</p>
+    </header>
+    <ul class="spk" id="spkGrid">
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:18"><span>AV</span></div>
+        <p class="spk__role mono">Wed 8 Dec · 09:00</p>
+        <h3>Ananya Venkataraman</h3>
+        <p class="spk__aff">Institute for Advanced Computation, Chennai</p>
+        <p class="spk__talk">What do scaling laws forget?</p>
+        <p class="spk__abs">Loss curves are smooth; capabilities are not. A look at the rare skills and failure modes that aggregate metrics average away, and how to measure them.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:205"><span>TL</span></div>
+        <p class="spk__role mono">Wed 8 Dec · 14:00</p>
+        <h3>Tomas Lindqvist</h3>
+        <p class="spk__aff">Nordic Centre for Learning Systems</p>
+        <p class="spk__talk">Causality as a compression prior</p>
+        <p class="spk__abs">Why models that discover causal structure also compress better, and what this suggests for out-of-distribution generalisation.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:330"><span>AO</span></div>
+        <p class="spk__role mono">Thu 9 Dec · 09:00</p>
+        <h3>Amara Okonkwo-Reyes</h3>
+        <p class="spk__aff">West African Institute of Data Science</p>
+        <p class="spk__talk">Learning from the long tail of languages</p>
+        <p class="spk__abs">Building speech and text models for 400 low-resource languages with communities, not just for them.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:160"><span>HT</span></div>
+        <p class="spk__role mono">Thu 9 Dec · 14:00</p>
+        <h3>Hiro Takeda</h3>
+        <p class="spk__aff">Kansai Institute of Information Science</p>
+        <p class="spk__talk">Thinking longer: energy-based reasoning at inference time</p>
+        <p class="spk__abs">Treating inference as optimisation over an energy landscape, and when extra test-time compute is worth more than extra parameters.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:262"><span>LH</span></div>
+        <p class="spk__role mono">Fri 10 Dec · 09:00</p>
+        <h3>Leila Haddad</h3>
+        <p class="spk__aff">Université Rive Gauche, Paris</p>
+        <p class="spk__talk">Private learning, public good</p>
+        <p class="spk__abs">Differential privacy in national statistics and health records: the theory, the trade-offs and the politics.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:28"><span>RM</span></div>
+        <p class="spk__role mono">Fri 10 Dec · 14:00</p>
+        <h3>Rahul Menon</h3>
+        <p class="spk__aff">Kestrel Labs, Bengaluru</p>
+        <p class="spk__talk">Agents that know when to ask</p>
+        <p class="spk__abs">Calibrated uncertainty for tool-using agents, and why the most useful action is sometimes a clarifying question.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:120"><span>SM</span></div>
+        <p class="spk__role mono">Tue 7 Dec · Opening lecture</p>
+        <h3>Sofia Marchetti</h3>
+        <p class="spk__aff">Turin Institute of Technology</p>
+        <p class="spk__talk">The geometry of generalisation</p>
+        <p class="spk__abs">Sharpness, symmetry and the shape of minima: a decade of results, revisited with a unifying lens.</p>
+      </li>
+      <li class="spk__c" tabindex="0">
+        <div class="spk__av" style="--h:190"><span>KA</span></div>
+        <p class="spk__role mono">Sat 11 Dec · Workshop keynote</p>
+        <h3>Kwame Asante</h3>
+        <p class="spk__aff">Accra Institute for AI</p>
+        <p class="spk__talk">Forecasting the monsoon with learned simulators</p>
+        <p class="spk__abs">Hybrid physics–ML weather models for regions where every forecast day saves harvests.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROGRAMME ============ -->
+<section class="sec" id="programme" aria-labelledby="progT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 05</p>
+        <h2 id="progT">Programme</h2>
+      </div>
+      <p class="muted">Search the full schedule, filter by day, format and subject area, and star sessions to build your personal agenda. Stars are saved in this browser.</p>
+    </header>
+
+    <ol class="week" aria-label="Week at a glance">
+      <li data-day="0"><span class="mono">Mon 6</span><b>Expo &amp; affinity</b></li>
+      <li data-day="1"><span class="mono">Tue 7</span><b>Tutorials</b></li>
+      <li data-day="2" class="is-main"><span class="mono">Wed 8</span><b>Main conference</b></li>
+      <li data-day="3" class="is-main"><span class="mono">Thu 9</span><b>Main conference</b></li>
+      <li data-day="4" class="is-main"><span class="mono">Fri 10</span><b>Main conference</b></li>
+      <li data-day="5"><span class="mono">Sat 11</span><b>Workshops</b></li>
+      <li data-day="6"><span class="mono">Sun 12</span><b>Workshops</b></li>
+    </ol>
+
+    <div class="prog">
+      <div class="prog__bar">
+        <label class="search">
+          <span class="sr">Search the programme</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="q" placeholder="Search titles, speakers, rooms…" autocomplete="off">
+          <kbd class="mono">/</kbd>
+        </label>
+        <div class="seg" id="dayFilter" role="group" aria-label="Day">
+          <button data-day="all" aria-pressed="false">All days</button>
+          <button data-day="0" aria-pressed="false">Mon</button>
+          <button data-day="1" aria-pressed="false">Tue</button>
+          <button data-day="2" class="is-on" aria-pressed="true">Wed</button>
+          <button data-day="3" aria-pressed="false">Thu</button>
+          <button data-day="4" aria-pressed="false">Fri</button>
+          <button data-day="5" aria-pressed="false">Sat</button>
+          <button data-day="6" aria-pressed="false">Sun</button>
+        </div>
+      </div>
+      <div class="prog__bar prog__bar--2">
+        <div class="chips" id="typeFilter" role="group" aria-label="Format">
+          <span class="chips__l">Format</span>
+          <button data-type="Keynote" aria-pressed="false">Invited talk</button>
+          <button data-type="Oral" aria-pressed="false">Oral</button>
+          <button data-type="Poster" aria-pressed="false">Poster</button>
+          <button data-type="Tutorial" aria-pressed="false">Tutorial</button>
+          <button data-type="Workshop" aria-pressed="false">Workshop</button>
+          <button data-type="Expo" aria-pressed="false">Expo</button>
+          <button data-type="Social" aria-pressed="false">Community</button>
+        </div>
+        <label class="sel">
+          <span class="chips__l">Area</span>
+          <select id="trackFilter" aria-label="Subject area">
+            <option value="all">All subject areas</option>
+            <option value="DL">Deep learning</option>
+            <option value="GEN">Generative models &amp; language</option>
+            <option value="RL">RL &amp; agents</option>
+            <option value="TH">Theory &amp; optimisation</option>
+            <option value="PROB">Probabilistic methods</option>
+            <option value="TRUST">Trustworthy ML</option>
+            <option value="SCI">ML for the sciences</option>
+            <option value="DB">Datasets &amp; benchmarks</option>
+          </select>
+        </label>
+        <button class="mine" id="mineToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg> My agenda only</button>
+      </div>
+      <p class="prog__count mono" id="progCount" aria-live="polite"></p>
+      <div class="prog__list" id="progList"></div>
+      <p class="prog__empty" id="progEmpty" hidden>No sessions match those filters. <button class="linkbtn" id="resetF">Reset filters</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMATS / AWARDS ============ -->
+<section class="sec sec--tint" aria-labelledby="fmtT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 06</p>
+        <h2 id="fmtT">Orals, posters &amp; awards</h2>
+      </div>
+      <p class="muted">Every accepted paper is presented as a poster. A small number are also selected for an oral or spotlight presentation by the programme committee.</p>
+    </header>
+    <div class="fmt">
+      <article class="fmt__c">
+        <p class="fmt__n mono">~1.5%</p>
+        <h3>Orals</h3>
+        <p>Twelve-minute talks plus three minutes of questions in themed sessions of five papers, followed by the paper’s poster in the next session.</p>
+        <dl><div><dt>Slot</dt><dd>15 min</dd></div><div><dt>Rooms</dt><dd>Halls A–C</dd></div></dl>
+      </article>
+      <article class="fmt__c">
+        <p class="fmt__n mono">~3%</p>
+        <h3>Spotlights</h3>
+        <p>Five-minute lightning presentations grouped by subject area, designed to bring attention to strong papers before their poster session.</p>
+        <dl><div><dt>Slot</dt><dd>5 min</dd></div><div><dt>Rooms</dt><dd>Halls B–C</dd></div></dl>
+      </article>
+      <article class="fmt__c fmt__c--hl">
+        <p class="fmt__n mono">100%</p>
+        <h3>Posters</h3>
+        <p>Six two-hour poster sessions in Exhibit Hall D with 900 boards per session. Posters are A0 portrait; printing on-site is available at a discounted rate.</p>
+        <dl><div><dt>Slot</dt><dd>2 h</dd></div><div><dt>Boards</dt><dd>900 / session</dd></div></dl>
+      </article>
+    </div>
+    <div class="awards">
+      <h3 class="h-sm">Awards presented on Thursday 9 December</h3>
+      <ul>
+        <li><span class="aw" aria-hidden="true">✦</span><span><b>Outstanding Paper Awards</b> – up to four main track papers</span></li>
+        <li><span class="aw" aria-hidden="true">✦</span><span><b>Test of Time Award</b> – for a CLAIR paper from ten years earlier</span></li>
+        <li><span class="aw" aria-hidden="true">✦</span><span><b>Datasets &amp; Benchmarks Award</b> – for lasting community impact</span></li>
+        <li><span class="aw" aria-hidden="true">✦</span><span><b>Outstanding Reviewer recognition</b> – free registration for the top 8% of reviewers</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TUTORIALS & WORKSHOPS ============ -->
+<section class="sec" id="tutorials" aria-labelledby="twT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 07</p>
+        <h2 id="twT">Tutorials &amp; workshops</h2>
+      </div>
+      <p class="muted">A selection from the 2027 programme. The full list of 14 tutorials and 44 workshops is published after acceptance on 15 July 2027.</p>
+    </header>
+    <div class="tw">
+      <div>
+        <h3 class="tw__h"><span class="mono">Tue 7 Dec</span> Tutorials</h3>
+        <ul class="tw__list">
+          <li><b>Flow matching from first principles</b><span>R. Iyer, M. Duarte · Hall A · 09:30</span></li>
+          <li><b>Evaluating language models without fooling yourself</b><span>C. Brandt, N. Qureshi · Hall B · 09:30</span></li>
+          <li><b>Causal inference for machine learners</b><span>P. Ostrowski, S. Kaur · Hall C · 13:30</span></li>
+          <li><b>Mechanistic interpretability: a practical guide</b><span>Y. Abebe, J. Lau · Hall A · 13:30</span></li>
+          <li><b>Machine learning for weather and climate</b><span>D. Rao, E. Mensah · Room 104 · 16:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="tw__h"><span class="mono">Sat 11 – Sun 12 Dec</span> Workshops</h3>
+        <ul class="tw__list tw__list--2">
+          <li><b>Reasoning &amp; planning in foundation models</b></li>
+          <li><b>Trustworthy ML for healthcare</b></li>
+          <li><b>Efficient training at scale</b></li>
+          <li><b>Machine learning for Indic languages</b></li>
+          <li><b>AI for materials discovery</b></li>
+          <li><b>Bayesian deep learning</b></li>
+          <li><b>Multi-agent learning &amp; games</b></li>
+          <li><b>Robot learning in the wild</b></li>
+          <li><b>Privacy-preserving ML</b></li>
+          <li><b>Women in Learning Research</b></li>
+        </ul>
+        <p class="tw__more">Affinity workshops – Women in Learning Research, LGBTQ+ in Learning Research and Global South in ML – run on Monday 6 December alongside the expo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPO ============ -->
+<section class="sec sec--ink" id="expo" aria-labelledby="expoT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 08</p>
+        <h2 id="expoT">Expo &amp; sponsor hall</h2>
+      </div>
+      <p class="muted">Exhibit Hall D hosts 64 booths, demo stages and the poster sessions. Hover or tab through the floor plan to see who is exhibiting.</p>
+    </header>
+    <div class="expo">
+      <div class="floor">
+        <svg viewBox="0 0 720 400" id="floorSvg" role="group" aria-label="Exhibit Hall D floor plan"></svg>
+        <div class="floor__tip" id="floorTip" role="status" aria-live="polite">Select a booth</div>
+        <ul class="floor__key" aria-hidden="true">
+          <li><i class="k k--d"></i>Diamond</li><li><i class="k k--p"></i>Platinum</li><li><i class="k k--g"></i>Gold</li><li><i class="k k--s"></i>Silver &amp; start-ups</li><li><i class="k k--x"></i>Stages &amp; posters</li>
+        </ul>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <h3 class="tier__h mono">Diamond</h3>
+          <div class="logos logos--lg">
+            <span class="wm wm--1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg>Tensorfield</span>
+            <span class="wm wm--2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Halcyon Compute</span>
+          </div>
+        </div>
+        <div class="tier">
+          <h3 class="tier__h mono">Platinum</h3>
+          <div class="logos">
+            <span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L12 4l8 16z"/></svg>Parallax AI</span>
+            <span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>Basalt Cloud</span>
+            <span class="wm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>Lattice Bio</span>
+          </div>
+        </div>
+        <div class="tier">
+          <h3 class="tier__h mono">Gold</h3>
+          <div class="logos logos--sm">
+            <span class="wm">Kestrel Labs</span><span class="wm">Orchid Silicon</span><span class="wm">Sundial Analytics</span><span class="wm">Polaris Quant</span><span class="wm">Meridian Robotics</span><span class="wm">Quill &amp; Vector</span>
+          </div>
+        </div>
+        <div class="sponsor-cta">
+          <p><b>Become a sponsor.</b> Booths, workshop sponsorships and diversity &amp; inclusion packages are available from USD 6,000.</p>
+          <a href="#" class="btn btn--accent btn--sm">Sponsor prospectus</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTRATION ============ -->
+<section class="sec" id="registration" aria-labelledby="regT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 09</p>
+        <h2 id="regT">Registration &amp; pricing</h2>
+      </div>
+      <div class="reg__switch">
+        <p class="muted">Main conference pass (8–10 December). Early pricing ends <b>30 September 2027, 23:59 AoE</b>.</p>
+        <div class="tz" role="group" aria-label="Pricing region">
+          <button class="tz__b is-on" data-cur="inr" aria-pressed="true">Indian delegates · ₹ INR</button>
+          <button class="tz__b" data-cur="usd" aria-pressed="false">International · $ USD</button>
+        </div>
+      </div>
+    </header>
+    <div class="fees-wrap">
+      <table class="fees" id="fees">
+        <caption class="sr">Registration fees</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Category</th><th scope="colgroup" colspan="2">[Society] member</th><th scope="colgroup" colspan="2">Non-member</th></tr>
+          <tr><th scope="col">Early</th><th scope="col">Regular</th><th scope="col">Early</th><th scope="col">Regular</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Student<small>Full-time, valid ID</small></th><td data-inr="6,500" data-usd="225"></td><td data-inr="8,500" data-usd="300"></td><td data-inr="8,000" data-usd="275"></td><td data-inr="10,500" data-usd="350"></td></tr>
+          <tr><th scope="row">Academic<small>Faculty, postdoc, government</small></th><td data-inr="14,000" data-usd="525"></td><td data-inr="18,000" data-usd="650"></td><td data-inr="17,500" data-usd="625"></td><td data-inr="22,000" data-usd="775"></td></tr>
+          <tr><th scope="row">Industry<small>Corporate &amp; start-up</small></th><td data-inr="26,000" data-usd="850"></td><td data-inr="32,000" data-usd="1,050"></td><td data-inr="30,000" data-usd="975"></td><td data-inr="38,000" data-usd="1,200"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="addons">
+      <div><span class="mono">Tutorial day</span><b data-inr="₹ 3,500" data-usd="$ 125"></b></div>
+      <div><span class="mono">Workshop days (2)</span><b data-inr="₹ 5,000" data-usd="$ 175"></b></div>
+      <div><span class="mono">Virtual pass</span><b data-inr="₹ 2,500" data-usd="$ 75"></b></div>
+      <a href="#" class="btn btn--accent">Register now</a>
+    </div>
+    <p class="fine">Fees include 18% GST for Indian delegates. Each accepted paper requires one in-person author registration at the full (non-student) rate. Cancellations before 1 November 2027 are refunded less a 10% processing fee.</p>
+  </div>
+</section>
+
+<!-- ============ ATTEND ============ -->
+<section class="sec sec--tint" id="attend" aria-labelledby="attT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 10</p>
+        <h2 id="attT">Attending CLAIR</h2>
+      </div>
+      <p class="muted">Everything you need to plan your participation – in person or online.</p>
+    </header>
+    <div class="att">
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 14h4"/></svg><h3>Visa letters</h3><p>Registered attendees and authors can request an invitation letter from their account. Requests close 15 October 2027; India’s e-Conference visa usually takes 3–5 weeks.</p><a href="#">Request a letter →</a></article>
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.7-3 2-3 .8-3 2 1.3 2 3 2 3-.8 3-2"/></svg><h3>Financial aid</h3><p>Grants covering registration, travel and accommodation for students, early-career researchers and attendees from low- and middle-income countries. Apply by 15 August 2027.</p><a href="#">Apply for aid →</a></article>
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Code of conduct</h3><p>CLAIR is dedicated to a harassment-free experience for everyone. Our code applies to all venues, online spaces and social events. Concerns can be raised confidentially, 24/7.</p><a href="#">Read the code →</a></article>
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v12M8 21l4-6 4 6"/></svg><h3>Accessibility</h3><p>Step-free venue, live captioning in all plenary halls, reserved seating, a quiet room and sign-language interpretation on request.</p><a href="#">Accessibility guide →</a></article>
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.2 1.3-4 3-4s3 1.8 3 4"/></svg><h3>Childcare &amp; family</h3><p>Subsidised on-site childcare for ages 1–12, a nursing room and family-friendly socials. Book by 1 November 2027.</p><a href="#">Childcare details →</a></article>
+      <article class="att__c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Virtual participation</h3><p>All invited talks, orals and tutorials are live-streamed with chat Q&amp;A; virtual poster rooms run in three time-zone blocks.</p><a href="#">Virtual platform →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VENUE ============ -->
+<section class="sec" id="venue" aria-labelledby="venT">
+  <div class="wrap grid12">
+    <header class="sec__head col-4">
+      <p class="secno mono">§ 11</p>
+      <h2 id="venT">Venue &amp; travel</h2>
+      <p class="muted">Deccan International Convention Centre, HITEC City, Hyderabad 500 081, Telangana, India.</p>
+      <figure class="venue__ph">
+        <img src="../../assets/img/photos/hall-window-800.webp" alt="Wide, light-filled convention hall foyer with floor-to-ceiling windows" loading="lazy" width="800" height="533">
+      </figure>
+    </header>
+    <div class="col-8">
+      <div class="map" aria-label="Stylised map of Hyderabad showing the airport, railway station and venue">
+        <svg viewBox="0 0 640 340" aria-hidden="true">
+          <defs><pattern id="mg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e7e6e0" stroke-width="1"/></pattern></defs>
+          <rect width="640" height="340" fill="url(#mg)"/>
+          <path d="M-10 250 C 120 220, 200 300, 330 260 S 520 200, 660 230" fill="none" stroke="#dfe6ee" stroke-width="18" stroke-linecap="round"/>
+          <ellipse cx="300" cy="140" rx="46" ry="28" fill="#dfe6ee"/>
+          <path d="M40 60 L 600 300 M 80 320 L 560 40 M 0 170 H 640" stroke="#d6d4cc" stroke-width="3" fill="none"/>
+          <path id="route" d="M520 300 C 470 250, 420 230, 360 200 S 230 150, 160 110" fill="none" stroke="#ff5b14" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <g class="pin"><circle cx="160" cy="110" r="9" fill="#ff5b14"/><circle cx="160" cy="110" r="20" fill="#ff5b14" opacity=".15"/></g>
+          <circle cx="520" cy="300" r="7" fill="#0b0f1a"/>
+          <circle cx="410" cy="120" r="7" fill="#0b0f1a"/>
+          <circle cx="300" cy="140" r="4" fill="#9aa6b6"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#0b0f1a">
+            <text x="178" y="106" font-weight="600">DICC · Venue</text>
+            <text x="440" y="318">HYD Airport · 32 km</text>
+            <text x="424" y="116">Secunderabad Jn · 19 km</text>
+            <text x="250" y="182" fill="#6b7280">Hussain Sagar</text>
+          </g>
+        </svg>
+      </div>
+      <div class="travel">
+        <div><h3>By air</h3><p>Rajiv Gandhi International Airport (HYD) has direct flights to 70+ cities. The venue is 45 minutes by airport express bus or taxi.</p></div>
+        <div><h3>By rail</h3><p>Secunderabad and Hyderabad Deccan stations connect to all major Indian cities. The Metro Blue Line runs to HITEC City.</p></div>
+        <div><h3>Where to stay</h3><p>2,800 rooms at negotiated rates in 14 partner hotels, from ₹ 3,900 per night, with shuttles every 15 minutes.</p></div>
+        <div><h3>Weather</h3><p>December is dry and pleasant – 15–28 °C. Light layers for air-conditioned halls are recommended.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMITTEE ============ -->
+<section class="sec sec--tint" id="committee" aria-labelledby="comT">
+  <div class="wrap">
+    <header class="sec__row">
+      <div>
+        <p class="secno mono">§ 12</p>
+        <h2 id="comT">Organising committee</h2>
+      </div>
+      <p class="muted">CLAIR is run by volunteers from the research community, supported by the CLAIR Foundation.</p>
+    </header>
+    <div class="com">
+      <div><h3 class="mono">Patrons</h3><ul><li>Prof. K. Srinivasa Rao<span>President, CLAIR Foundation</span></li><li>Dr. Meera Iyengar<span>Director, [Institute name]</span></li></ul></div>
+      <div><h3 class="mono">General chairs</h3><ul><li>Prof. Nandini Rao<span>[Institute name], Hyderabad</span></li><li>Prof. Daniel Okafor<span>Lakeside University</span></li></ul></div>
+      <div><h3 class="mono">Programme chairs</h3><ul><li>Dr. Yuki Ishikawa<span>Kansai Institute of Information Science</span></li><li>Prof. Arjun Bhatia<span>Northern Institute of Technology</span></li><li>Dr. Clara Weiss<span>Halcyon Compute Research</span></li><li>Prof. Mateo Silva<span>Universidad del Pacífico Sur</span></li></ul></div>
+      <div><h3 class="mono">Tutorial &amp; workshop chairs</h3><ul><li>Dr. Fatima Zahra Idrissi<span>Atlas Institute of AI</span></li><li>Prof. Rohan Gupta<span>Indian Institute of Data Science</span></li><li>Dr. Lena Novak<span>Central European Learning Lab</span></li></ul></div>
+      <div><h3 class="mono">Datasets &amp; benchmarks chairs</h3><ul><li>Dr. Priya Nair<span>Sundial Analytics</span></li><li>Prof. Samuel Adeyemi<span>Eko Technical University</span></li></ul></div>
+      <div><h3 class="mono">Diversity, inclusion &amp; aid</h3><ul><li>Dr. Ines Carvalho<span>Lisbon Institute of Informatics</span></li><li>Dr. Vikram Sethi<span>[Institute name]</span></li></ul></div>
+      <div><h3 class="mono">Local arrangements</h3><ul><li>Prof. Lakshmi Reddy<span>[Institute name], Hyderabad</span></li><li>Dr. Imran Qadri<span>[Institute name], Hyderabad</span></li></ul></div>
+      <div><h3 class="mono">Communications</h3><ul><li>Dr. Hannah Becker<span>Rhine Institute for AI</span></li><li>Mr. Aditya Kulkarni<span>CLAIR Foundation</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact" aria-labelledby="conT">
+  <div class="wrap grid12">
+    <header class="sec__head col-4">
+      <p class="secno mono">§ 13</p>
+      <h2 id="conT">Contact</h2>
+      <p class="muted">Please check the FAQ first – most questions about submissions, visas and registration are answered there.</p>
+    </header>
+    <div class="col-8 contact">
+      <dl class="contact__list">
+        <div><dt>Programme chairs</dt><dd><a href="#">program-chairs@clair-conf.org</a></dd></div>
+        <div><dt>Registration &amp; visas</dt><dd><a href="#">registration@clair-conf.org</a></dd></div>
+        <div><dt>Sponsorship &amp; expo</dt><dd><a href="#">sponsors@clair-conf.org</a></dd></div>
+        <div><dt>Financial aid</dt><dd><a href="#">aid@clair-conf.org</a></dd></div>
+        <div><dt>Conference office</dt><dd><a href="#">+91 40 4000 2027</a></dd></div>
+      </dl>
+      <form class="nl" onsubmit="return false">
+        <label for="nlEmail"><b>Stay informed.</b> Announcements, deadlines and the programme release – roughly one email a month.</label>
+        <div class="nl__row"><input id="nlEmail" type="email" placeholder="you@university.edu" required><button class="btn btn--ink" type="submit">Subscribe</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <a href="#top" class="brand brand--inv" aria-label="CLAIR 2027 – back to top">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><g fill="#0b0f1a"><circle cx="11" cy="14" r="1.6"/><circle cx="16" cy="26" r="1.6"/><circle cx="25" cy="12" r="1.6"/><circle cx="29" cy="24" r="1.6"/></g><g stroke="#0b0f1a" stroke-width=".8" opacity=".5"><path d="M11 14L20 20M16 26L20 20M25 12L20 20M29 24L20 20"/></g><circle cx="20" cy="20" r="3.4" fill="#ff5b14"/></svg>
+        <span class="brand__txt"><b>CLAIR</b><span>2027</span></span>
+      </a>
+      <p>The Fourteenth Annual Conference on Learning, Algorithms &amp; Intelligent Reasoning. Organised by the CLAIR Foundation with the Department of Computer Science &amp; Engineering, [Institute name], Hyderabad.</p>
+    </div>
+    <nav class="ftr__col" aria-label="Conference"><h3 class="mono">Conference</h3><a href="#about">About</a><a href="#dates">Dates</a><a href="#speakers">Invited speakers</a><a href="#programme">Programme</a><a href="#expo">Expo</a></nav>
+    <nav class="ftr__col" aria-label="Authors"><h3 class="mono">Authors</h3><a href="#calls">Call for papers</a><a href="#calls">Datasets &amp; benchmarks</a><a href="#">Reviewer guidelines</a><a href="#">Style files</a><a href="#">Ethics guidelines</a></nav>
+    <nav class="ftr__col" aria-label="Attend"><h3 class="mono">Attend</h3><a href="#registration">Registration</a><a href="#attend">Visa letters</a><a href="#attend">Financial aid</a><a href="#attend">Code of conduct</a><a href="#venue">Venue &amp; hotels</a></nav>
+  </div>
+  <div class="wrap ftr__base">
+    <p>© 2027 CLAIR Foundation. All rights reserved.</p>
+    <p><a href="#">Privacy</a> · <a href="#">Accessibility</a> · <a href="#">Past conferences</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

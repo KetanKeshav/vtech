@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-template="17">
+<head>
+<script src="../_shared/guard.js"></script>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KDX 2027 – 33rd International Conference on Knowledge Discovery, Data Systems &amp; the Web | Hyderabad, 9–13 August 2027</title>
+<meta name="description" content="KDX 2027 – the 33rd International Conference on Knowledge Discovery, Data Systems and the Web. Research, Applied Data Science and Datasets &amp; Benchmarks tracks, tutorials, workshops and the KDX Cup. 9–13 August 2027, Hyderabad, India.">
+<meta name="theme-color" content="#090c22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="top">
+  <div class="hdr__in wrap">
+    <a class="logo" href="#top" aria-label="KDX 2027 – home">
+      <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M8 10 L20 6 L32 12 L30 26 L18 34 L8 26 Z" opacity=".35"/>
+          <path d="M8 10 L20 20 L32 12 M20 20 L18 34 M20 20 L30 26 M8 26 L20 20 M20 6 L20 20"/>
+        </g>
+        <circle cx="20" cy="20" r="3.6" fill="#7b6cff"/>
+        <circle cx="8" cy="10" r="2.3" fill="currentColor"/><circle cx="32" cy="12" r="2.3" fill="#19d3e6"/>
+        <circle cx="30" cy="26" r="2.3" fill="currentColor"/><circle cx="18" cy="34" r="2.3" fill="#ff5d73"/>
+        <circle cx="8" cy="26" r="2.3" fill="currentColor"/><circle cx="20" cy="6" r="2.3" fill="#c3f25a"/>
+      </svg>
+      <span class="logo__txt"><b>KDX</b><span>2027</span></span>
+      <span class="logo__loc">Hyderabad<br>9–13 Aug</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#cfp">Call for Papers</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#registration">Registration</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--primary nav__cta-m" href="#registration">Register now</a>
+    </nav>
+    <a class="btn btn--primary hdr__cta" href="#registration">Register <span aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero__graph" id="graph" aria-hidden="true"></canvas>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__in wrap">
+    <div class="hero__copy">
+      <p class="hero__eyebrow mono"><span class="pulse" aria-hidden="true"></span>33rd International Conference<span class="hide-m"> · Edition XXXIII</span></p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__kdx">KDX</span><span class="hero__yr" aria-label="2027">2027</span>
+        <span class="sr-only"> – </span>
+        <span class="hero__full">Knowledge Discovery, Data Systems <span class="amp">&amp;</span> the&nbsp;Web</span>
+      </h1>
+      <p class="hero__lead">Where the people who mine, store, search and reason over the world's data meet. Five days of research, applied data science, benchmarks, tutorials and the KDX Cup.</p>
+      <ul class="hero__meta">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>9–13 August 2027</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>DICC, HITEC City · Hyderabad, India</li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#cfp">Submit a paper <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--lg" href="#registration">Register to attend</a>
+      </div>
+    </div>
+
+    <aside class="dash" aria-label="Submission status">
+      <div class="dash__head">
+        <span class="mono dash__tag"><i class="dot dot--live"></i>Live · Cycle 2</span>
+        <span class="mono dash__id">kdx27/submissions</span>
+      </div>
+      <p class="dash__label">Paper deadline closes in</p>
+      <div class="cd" id="countdown" role="timer" aria-live="off">
+        <div><b data-u="d">000</b><span>days</span></div>
+        <div><b data-u="h">00</b><span>hrs</span></div>
+        <div><b data-u="m">00</b><span>min</span></div>
+        <div><b data-u="s">00</b><span>sec</span></div>
+      </div>
+      <p class="dash__sub mono">12 Feb 2027 · 23:59 AoE</p>
+      <div class="dash__spark">
+        <div class="dash__spark-hd"><span>Submissions, 2020–2026</span><b>+99.7%</b></div>
+        <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b6cff" stop-opacity=".55"/><stop offset="1" stop-color="#7b6cff" stop-opacity="0"/></linearGradient></defs>
+          <path class="spark-area" d="M0 62 L50 56 L100 49 L150 40 L200 31 L250 20 L300 10 L300 70 L0 70 Z" fill="url(#sg)"/>
+          <path class="spark-line" d="M0 62 L50 56 L100 49 L150 40 L200 31 L250 20 L300 10" fill="none" stroke="#a99fff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <dl class="dash__kpi">
+        <div><dt>Submissions ’26</dt><dd>4,812</dd></div>
+        <div><dt>Acceptance</dt><dd>21.4%</dd></div>
+        <div><dt>Countries</dt><dd>74</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="hero__ticker" aria-label="Conference at a glance">
+    <div class="wrap hero__ticker-in">
+      <a href="#cfp" class="tk"><i style="--c:var(--violet)"></i><b>Research Track</b><span>Two submission cycles</span></a>
+      <a href="#cfp" class="tk"><i style="--c:var(--cyan)"></i><b>Applied Data Science</b><span>Deployed systems</span></a>
+      <a href="#cfp" class="tk"><i style="--c:var(--amber)"></i><b>Datasets &amp; Benchmarks</b><span>Open artefacts</span></a>
+      <a href="#cup" class="tk"><i style="--c:var(--coral)"></i><b>KDX Cup</b><span>US$60,000 in prizes</span></a>
+      <a href="#tutorials" class="tk"><i style="--c:var(--lime)"></i><b>32 Workshops</b><span>&amp; 18 tutorials</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec about" id="about" aria-labelledby="about-t">
+  <div class="wrap">
+    <div class="about__top">
+      <div class="reveal">
+        <p class="kicker mono">01 / About</p>
+        <h2 class="h2" id="about-t">The premier forum where data science meets the systems that make it real.</h2>
+      </div>
+      <div class="about__body reveal">
+        <p>Since 1995, KDX has brought together researchers and practitioners from data mining, machine learning, databases, information retrieval and the Web. KDX 2027 comes to Hyderabad – one of the world's fastest-growing data and cloud hubs – for its first edition in South Asia.</p>
+        <p>Expect a programme that spans foundations and deployment: peer-reviewed research, applied papers from teams running systems at billion-user scale, open datasets and benchmarks, hands-on tutorials and a global data challenge.</p>
+        <div class="org">
+          <div class="org__mark" aria-hidden="true">[S]</div>
+          <div>
+            <p class="org__k mono">Organised by</p>
+            <p class="org__v">[Society] Special Interest Group on Knowledge Discovery &amp; Data</p>
+            <p class="org__s">In cooperation with [Society] SIG on Management of Data and the Web Conference Steering Committee. Hosted by the School of Data Science, [Institute name], Hyderabad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key statistics as charts -->
+    <div class="stats" id="stats">
+      <figure class="card chart chart--bars reveal">
+        <figcaption>
+          <p class="mono chart__k">Submissions per year</p>
+          <p class="chart__big"><b data-count="4812">4,812</b><span>papers in 2026</span></p>
+        </figcaption>
+        <div class="bars" role="img" aria-label="Submissions grew from 2,410 in 2020 to 4,812 in 2026">
+          <div class="bar" style="--h:48.2"><span>2,410</span><em>’20</em></div>
+          <div class="bar" style="--h:55.6"><span>2,780</span><em>’21</em></div>
+          <div class="bar" style="--h:62.4"><span>3,120</span><em>’22</em></div>
+          <div class="bar" style="--h:71.2"><span>3,560</span><em>’23</em></div>
+          <div class="bar" style="--h:79.6"><span>3,980</span><em>’24</em></div>
+          <div class="bar" style="--h:88.4"><span>4,420</span><em>’25</em></div>
+          <div class="bar bar--hi" style="--h:96.2"><span>4,812</span><em>’26</em></div>
+        </div>
+      </figure>
+
+      <figure class="card chart chart--rings reveal">
+        <figcaption><p class="mono chart__k">Acceptance rate by track, 2026</p></figcaption>
+        <div class="rings">
+          <div class="ring" style="--p:19.8;--c:var(--violet)" role="img" aria-label="Research track 19.8 percent">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg"/></svg>
+            <b>19.8<small>%</small></b><span>Research</span>
+          </div>
+          <div class="ring" style="--p:24.6;--c:var(--cyan)" role="img" aria-label="Applied data science track 24.6 percent">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg"/></svg>
+            <b>24.6<small>%</small></b><span>Applied DS</span>
+          </div>
+          <div class="ring" style="--p:31.2;--c:var(--amber)" role="img" aria-label="Datasets and benchmarks track 31.2 percent">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg"/></svg>
+            <b>31.2<small>%</small></b><span>D&amp;B</span>
+          </div>
+        </div>
+        <div class="rings__ft"><span><b>1,031</b> papers accepted in 2026</span><span><b>21.4%</b> overall</span></div>
+      </figure>
+
+      <figure class="card chart chart--hbars reveal">
+        <figcaption><p class="mono chart__k">Authors by region</p></figcaption>
+        <ul class="hbars">
+          <li style="--w:38"><span>Asia-Pacific</span><i></i><b>38%</b></li>
+          <li style="--w:29"><span>North America</span><i></i><b>29%</b></li>
+          <li style="--w:22"><span>Europe</span><i></i><b>22%</b></li>
+          <li style="--w:6"><span>Middle East &amp; Africa</span><i></i><b>6%</b></li>
+          <li style="--w:5"><span>Latin America</span><i></i><b>5%</b></li>
+        </ul>
+      </figure>
+
+      <div class="card kpis reveal">
+        <div><b data-count="3200" data-suffix="+">3,200+</b><span>attendees expected</span></div>
+        <div><b data-count="74">74</b><span>countries</span></div>
+        <div><b data-count="1180">1,180</b><span>programme committee members</span></div>
+        <div><b data-count="32">32</b><span>co-located workshops</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DATES (Gantt) ================= -->
+<section class="sec dates" id="dates" aria-labelledby="dates-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">02 / Important dates</p>
+        <h2 class="h2" id="dates-t">The road to Hyderabad</h2>
+      </div>
+      <p class="sec__note">All deadlines are 23:59 Anywhere on Earth (AoE). Research and Applied Data Science papers may be submitted in either of two cycles; a paper rejected in Cycle 1 may not be resubmitted to Cycle 2.</p>
+    </div>
+
+    <div class="gantt reveal" role="table" aria-label="Key deadlines January to August 2027">
+      <div class="gantt__axis" role="row" aria-hidden="true">
+        <span class="gantt__lab"></span>
+        <div class="gantt__months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+        <span class="gantt__d"></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--violet)">
+        <span class="gantt__lab" role="rowheader"><b>Research &amp; ADS – Cycle 1</b><small>Abstract · paper · rebuttal · decision</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar" style="--s:2.9;--e:38.3"></i>
+          <i class="gantt__pt" style="--x:2.9" data-t="Abstracts 8 Jan"></i>
+          <i class="gantt__pt" style="--x:5.8" data-t="Papers 15 Jan"></i>
+          <i class="gantt__pt gantt__pt--sm" style="--x:28" data-t="Rebuttal 10–17 Mar"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:38.3" data-t="Decisions 4 Apr"></i>
+        </div>
+        <span class="gantt__d" role="cell"><s>8 Jan</s> Papers <b>15 Jan</b> · Notify <b>4 Apr</b></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--violet)">
+        <span class="gantt__lab" role="rowheader"><b>Research &amp; ADS – Cycle 2</b><small>Abstract · paper · rebuttal · decision</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar gantt__bar--alt" style="--s:14.4;--e:49.8"></i>
+          <i class="gantt__pt" style="--x:14.4" data-t="Abstracts 5 Feb"></i>
+          <i class="gantt__pt" style="--x:17.3" data-t="Papers 12 Feb"></i>
+          <i class="gantt__pt gantt__pt--sm" style="--x:39.9" data-t="Rebuttal 6–13 Apr"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:49.8" data-t="Decisions 2 May"></i>
+        </div>
+        <span class="gantt__d" role="cell">Papers <b>12 Feb</b> · Notify <b>2 May</b></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--amber)">
+        <span class="gantt__lab" role="rowheader"><b>Datasets &amp; Benchmarks</b><small>Single cycle, open review</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar" style="--s:19.3;--e:49.8"></i>
+          <i class="gantt__pt" style="--x:19.3" data-t="Papers 17 Feb"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:49.8" data-t="Decisions 2 May"></i>
+        </div>
+        <span class="gantt__d" role="cell">Papers <b>17 Feb</b> · Notify <b>2 May</b></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--lime-d)">
+        <span class="gantt__lab" role="rowheader"><b>Tutorials &amp; workshops</b><small>Proposals and workshop papers</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar" style="--s:9.9;--e:62.1"></i>
+          <i class="gantt__pt" style="--x:9.9" data-t="Proposals 25 Jan"></i>
+          <i class="gantt__pt" style="--x:22.6" data-t="Acceptance 25 Feb"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:62.1" data-t="Workshop papers 1 Jun"></i>
+        </div>
+        <span class="gantt__d" role="cell">Proposals <b>25 Jan</b> · Papers <b>1 Jun</b></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--coral)">
+        <span class="gantt__lab" role="rowheader"><b>KDX Cup</b><small>Launch · leaderboard · finals</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar gantt__bar--stripe" style="--s:24.3;--e:74.1"></i>
+          <i class="gantt__pt" style="--x:24.3" data-t="Launch 1 Mar"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:74.1" data-t="Final submission 30 Jun"></i>
+        </div>
+        <span class="gantt__d" role="cell">Launch <b>1 Mar</b> · Final <b>30 Jun</b></span>
+      </div>
+
+      <div class="gantt__row" role="row" style="--c:var(--cyan)">
+        <span class="gantt__lab" role="rowheader"><b>Camera-ready &amp; registration</b><small>Author registration · early bird</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar" style="--s:52.3;--e:70"></i>
+          <i class="gantt__pt" style="--x:62.1" data-t="Camera-ready 1 Jun"></i>
+          <i class="gantt__pt gantt__pt--big" style="--x:70" data-t="Early bird ends 20 Jun"></i>
+        </div>
+        <span class="gantt__d" role="cell">Camera-ready <b>1 Jun</b> · Early bird <b>20 Jun</b></span>
+      </div>
+
+      <div class="gantt__row gantt__row--conf" role="row" style="--c:var(--ink)">
+        <span class="gantt__lab" role="rowheader"><b>KDX 2027, Hyderabad</b><small>Tutorials · main conference · workshops</small></span>
+        <div class="gantt__track" role="cell" aria-hidden="true">
+          <i class="gantt__bar gantt__bar--conf" style="--s:90.5;--e:92.2"></i>
+          <i class="gantt__flag" style="--x:90.5">9–13 Aug</i>
+        </div>
+        <span class="gantt__d" role="cell"><b>9–13 August 2027</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALL FOR PAPERS ================= -->
+<section class="sec cfp" id="cfp" aria-labelledby="cfp-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">03 / Call for papers</p>
+        <h2 class="h2" id="cfp-t">Three tracks. One standard of rigour.</h2>
+      </div>
+      <p class="sec__note">KDX invites original, unpublished work across the full lifecycle of data – from foundations and algorithms to systems, applications and evaluation.</p>
+    </div>
+
+    <div class="trk reveal">
+      <div class="trk__tabs" role="tablist" aria-label="Submission tracks">
+        <button class="trk__tab" role="tab" id="tt-r" aria-controls="tp-r" aria-selected="true" style="--c:var(--violet)"><i></i>Research Track</button>
+        <button class="trk__tab" role="tab" id="tt-a" aria-controls="tp-a" aria-selected="false" tabindex="-1" style="--c:var(--cyan)"><i></i>Applied Data Science</button>
+        <button class="trk__tab" role="tab" id="tt-d" aria-controls="tp-d" aria-selected="false" tabindex="-1" style="--c:var(--amber)"><i></i>Datasets &amp; Benchmarks</button>
+      </div>
+
+      <div class="trk__panel" role="tabpanel" id="tp-r" aria-labelledby="tt-r">
+        <div class="trk__main">
+          <h3>Research Track</h3>
+          <p>Novel algorithms, models, theory and principled methodology for discovering knowledge from data. We value papers that open new problems as much as those that solve established ones.</p>
+          <ul class="facts">
+            <li><b>9 pages</b><span>+ unlimited references &amp; appendix</span></li>
+            <li><b>Double-blind</b><span>with author rebuttal</span></li>
+            <li><b>2 cycles</b><span>15 Jan and 12 Feb</span></li>
+          </ul>
+        </div>
+        <div class="trk__side">
+          <p class="mono">Track chairs</p>
+          <p>Prof. Hemant Iyengar · Dr. Clara Wendt · Prof. Yusuf Adeyemi</p>
+          <a class="link" href="#">Full Research CfP <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="trk__panel" role="tabpanel" id="tp-a" aria-labelledby="tt-a" hidden>
+        <div class="trk__main">
+          <h3>Applied Data Science Track</h3>
+          <p>Papers describing data science solutions deployed in real-world settings – with measurable impact, lessons learned and honest discussion of what did not work. Industry, government and NGO authors are especially welcome.</p>
+          <ul class="facts">
+            <li><b>8 pages</b><span>+ references, deployment appendix</span></li>
+            <li><b>Single-blind</b><span>impact-focused review</span></li>
+            <li><b>Oral or poster</b><span>plus invited ADS talks</span></li>
+          </ul>
+        </div>
+        <div class="trk__side">
+          <p class="mono">Track chairs</p>
+          <p>Dr. Nandini Rao · Dr. Pieter Vos</p>
+          <a class="link" href="#">Full ADS CfP <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="trk__panel" role="tabpanel" id="tp-d" aria-labelledby="tt-d" hidden>
+        <div class="trk__main">
+          <h3>Datasets &amp; Benchmarks Track</h3>
+          <p>High-quality datasets, benchmarks, evaluation protocols and open-source tooling that will move the community forward. Artefacts must be publicly available, documented with datasheets, and hosted for at least five years.</p>
+          <ul class="facts">
+            <li><b>9 pages</b><span>+ datasheet &amp; licence</span></li>
+            <li><b>Open review</b><span>reviews public after decision</span></li>
+            <li><b>Artefact badge</b><span>reproducibility check</span></li>
+          </ul>
+        </div>
+        <div class="trk__side">
+          <p class="mono">Track chairs</p>
+          <p>Dr. Akira Tanabe · Prof. Lucía Ferraro</p>
+          <a class="link" href="#">Full D&amp;B CfP <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h3 topics__t reveal">Topics of interest</h3>
+    <ol class="topics">
+      <li class="topic reveal"><span class="topic__n mono">T1</span><h4>Foundations of Data Mining &amp; Learning</h4><p>Representation learning · clustering · pattern mining · anomaly detection · active &amp; semi-supervised learning</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T2</span><h4>Graph Mining &amp; Network Science</h4><p>Graph neural networks · knowledge graphs · community detection · dynamic &amp; heterogeneous graphs</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T3</span><h4>Foundation Models for Data</h4><p>LLMs over tables &amp; databases · retrieval augmentation · agents for analytics · evaluation &amp; alignment</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T4</span><h4>Search, Recommendation &amp; IR</h4><p>Neural ranking · conversational search · recommender systems · user modelling · query understanding</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T5</span><h4>Data Systems at Scale</h4><p>Query processing &amp; optimisation · vector databases · stream processing · lakehouses · learned indexes</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T6</span><h4>Trustworthy &amp; Responsible Data Science</h4><p>Fairness · privacy &amp; differential privacy · explainability · robustness · data governance</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T7</span><h4>Time Series &amp; Spatio-temporal Mining</h4><p>Forecasting · trajectories · remote sensing · urban computing · event detection</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T8</span><h4>The Web &amp; Society</h4><p>Web mining · misinformation · computational social science · online markets &amp; advertising</p></li>
+      <li class="topic reveal"><span class="topic__n mono">T9</span><h4>Data Science for Social Good</h4><p>Health &amp; life sciences · climate &amp; agriculture · education · public sector &amp; humanitarian data</p></li>
+    </ol>
+
+    <div class="guide reveal">
+      <div class="guide__col">
+        <h3 class="h3">Submission guidelines</h3>
+        <ul class="checks">
+          <li>Use the two-column [Publisher] conference template; PDF only, letter or A4.</li>
+          <li>Submit through the online submission system; every paper needs an abstract registered by the abstract deadline.</li>
+          <li>Each author may be listed on at most 7 submissions across all tracks.</li>
+          <li>Code and data availability statements are mandatory; supplementary material up to 100 MB.</li>
+          <li>Dual submissions and LLM-generated reviews are not permitted – see the policy page.</li>
+        </ul>
+      </div>
+      <div class="guide__col guide__col--note">
+        <p class="mono">Proceedings</p>
+        <p>Accepted papers will be submitted for inclusion in the conference proceedings published by [Publisher] and indexed in major digital libraries, subject to the paper being presented in person by one of the authors and meeting the publisher's scope and quality requirements.</p>
+        <div class="guide__btns">
+          <a class="btn btn--primary" href="#">Open submission site <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--line" href="#">LaTeX &amp; Word templates</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KDX CUP ================= -->
+<section class="sec cup" id="cup" aria-labelledby="cup-t">
+  <div class="cup__bg" aria-hidden="true"></div>
+  <div class="wrap cup__in">
+    <div class="cup__copy reveal">
+      <p class="kicker mono kicker--light">04 / KDX Cup 2027</p>
+      <h2 class="h2" id="cup-t">Monsoon Mobility Challenge</h2>
+      <p>Forecast city-scale traffic and transit demand through monsoon disruptions across three Indian metros. 18 months of anonymised sensor, transit-card and weather data – released openly for the first time.</p>
+      <div class="cup__tracks">
+        <div><span class="mono">Track A</span><b>Spatio-temporal forecasting</b><small>Predict 2-hour flow on 4,200 road segments</small></div>
+        <div><span class="mono">Track B</span><b>Agents for disruption response</b><small>LLM agents that re-plan routes from live alerts</small></div>
+      </div>
+      <div class="cup__prize">
+        <div><b>US$60,000</b><span>total prize pool</span></div>
+        <div><b>1 Mar – 30 Jun</b><span>competition window</span></div>
+        <div><b>Top 10</b><span>present at the Cup workshop</span></div>
+      </div>
+      <a class="btn btn--lime" href="#">Join the challenge <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="board reveal" aria-label="Sample leaderboard">
+      <div class="board__hd">
+        <span class="mono">Public leaderboard · Track A</span>
+        <span class="mono board__live"><i class="dot dot--live"></i>preview</span>
+      </div>
+      <table>
+        <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col">MAE ↓</th><th scope="col">Trend</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>graphnauts</b><small>3 members · 41 subs</small></td><td class="mono">12.084</td><td><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M0 14 L12 12 L24 13 L36 8 L48 6 L60 3"/></svg></td></tr>
+          <tr><td>2</td><td><b>MonsoonML</b><small>4 members · 37 subs</small></td><td class="mono">12.311</td><td><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M0 12 L12 13 L24 9 L36 9 L48 7 L60 5"/></svg></td></tr>
+          <tr><td>3</td><td><b>TensorTala</b><small>2 members · 52 subs</small></td><td class="mono">12.470</td><td><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M0 15 L12 11 L24 12 L36 10 L48 9 L60 6"/></svg></td></tr>
+          <tr><td>4</td><td><b>deccan.ai</b><small>5 members · 29 subs</small></td><td class="mono">12.902</td><td><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M0 10 L12 10 L24 11 L36 9 L48 9 L60 8"/></svg></td></tr>
+          <tr><td>5</td><td><b>Sparse Attention FC</b><small>3 members · 33 subs</small></td><td class="mono">13.155</td><td><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M0 9 L12 12 L24 10 L36 11 L48 9 L60 9"/></svg></td></tr>
+        </tbody>
+      </table>
+      <p class="board__ft mono">Illustrative data · 1,486 teams registered in 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUTORIALS & WORKSHOPS ================= -->
+<section class="sec tut" id="tutorials" aria-labelledby="tut-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">05 / Tutorials &amp; workshops</p>
+        <h2 class="h2" id="tut-t">Monday is for learning</h2>
+      </div>
+      <p class="sec__note">18 tutorials and 32 workshops run on 9 and 13 August. Lecture-style tutorials are 3 hours; hands-on tutorials come with notebooks and cloud credits.</p>
+    </div>
+    <div class="tuts">
+      <article class="tutc reveal"><span class="badge badge--hands">Hands-on</span><h3>Retrieval-Augmented Generation over Structured Data</h3><p>Text-to-SQL, table retrieval and grounding LLM answers in enterprise databases.</p><p class="tutc__by mono">Iyer · Bachmann · Okafor</p></article>
+      <article class="tutc reveal"><span class="badge">Lecture</span><h3>Causal Inference for Online Experiments</h3><p>Interference, long-term effects and variance reduction in A/B testing at scale.</p><p class="tutc__by mono">Lindqvist · Mehra</p></article>
+      <article class="tutc reveal"><span class="badge">Lecture</span><h3>Graph Foundation Models: Promise and Pitfalls</h3><p>Pre-training, transfer and evaluation for graph learning across domains.</p><p class="tutc__by mono">Chen · Dubois · Rahman</p></article>
+      <article class="tutc reveal"><span class="badge badge--hands">Hands-on</span><h3>Vector Databases from the Inside Out</h3><p>Index structures, filtering, hybrid search and query optimisation for embeddings.</p><p class="tutc__by mono">Novak · Subramaniam</p></article>
+      <article class="tutc reveal"><span class="badge">Lecture</span><h3>Differential Privacy for Data Analysts</h3><p>From theory to deployed census-scale and telemetry pipelines.</p><p class="tutc__by mono">Abara · Kowalski</p></article>
+      <article class="tutc reveal"><span class="badge badge--hands">Hands-on</span><h3>Evaluating LLM Agents on Data Tasks</h3><p>Benchmarks, failure analysis and cost-aware evaluation of analytics agents.</p><p class="tutc__by mono">Farouk · Ishikawa · Pillai</p></article>
+    </div>
+    <div class="ws reveal">
+      <p class="mono ws__k">Selected workshops</p>
+      <ul class="ws__list">
+        <li>Mining &amp; Learning with Graphs</li><li>Data Science for Climate &amp; Earth</li><li>Fairness in Recommender Systems</li><li>Time Series for Health</li><li>LLMs Meet Databases</li><li>Urban Computing</li><li>Knowledge Graphs &amp; Semantics</li><li>Anomaly Detection in Finance</li><li>Causal Machine Learning</li><li>Agri-Data &amp; Food Security</li><li>Multilingual Web Search</li><li>Data-centric AI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEAKERS ================= -->
+<section class="sec spk" id="speakers" aria-labelledby="spk-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">06 / Keynotes</p>
+        <h2 class="h2" id="spk-t">Eight voices shaping the data decade</h2>
+      </div>
+      <p class="sec__note">Hover or focus a card for the talk abstract. Keynotes are live-streamed and captioned in English and Hindi.</p>
+    </div>
+    <div class="spk__grid">
+      <article class="sp reveal" tabindex="0" style="--a:#5b4bff;--b:#19d3e6">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>AR</span></div>
+        <p class="sp__day mono">Tue 10 Aug · Opening keynote</p>
+        <h3 class="sp__n">Prof. Ananya Raghunathan</h3>
+        <p class="sp__a">Institute of Data Sciences, Chennai</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Learning from the Long Tail of the Web</h4><p>Why the rarest 1% of queries and languages decide whether our models are truly useful – and how to mine them responsibly.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#ff5d73;--b:#ffb547">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>MV</span></div>
+        <p class="sp__day mono">Tue 10 Aug</p>
+        <h3 class="sp__n">Dr. Mateo Villanueva</h3>
+        <p class="sp__a">Chief Scientist, Kestrel Labs</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Query Optimisers that Learn</h4><p>Ten years of learned cost models in production: what transferred, what broke, and what's next.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#19d3e6;--b:#c3f25a">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>IS</span></div>
+        <p class="sp__day mono">Wed 11 Aug</p>
+        <h3 class="sp__n">Prof. Ingrid Solberg</h3>
+        <p class="sp__a">University of Nordvik</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Graphs All the Way Down</h4><p>A unifying view of relational data, knowledge graphs and attention – and the limits of message passing.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#3bb273;--b:#19d3e6">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>KA</span></div>
+        <p class="sp__day mono">Wed 11 Aug</p>
+        <h3 class="sp__n">Dr. Kwame Asante</h3>
+        <p class="sp__a">Coastal Institute of Technology</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Data Science for a Warming Planet</h4><p>Satellite, sensor and citizen data for flood early warning across West Africa – lessons in humility.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#ffb547;--b:#ff5d73">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>MZ</span></div>
+        <p class="sp__day mono">Thu 12 Aug</p>
+        <h3 class="sp__n">Prof. Mei-Ling Zhou</h3>
+        <p class="sp__a">Pacific Rim University</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Trustworthy Recommendation at Billion Scale</h4><p>Auditing, steering and explaining recommender systems that shape what billions of people see.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#7b6cff;--b:#ff5d73">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>RK</span></div>
+        <p class="sp__day mono">Thu 12 Aug · ADS keynote</p>
+        <h3 class="sp__n">Dr. Rohan Kapadia</h3>
+        <p class="sp__a">VP Data Platforms, NovaWave Systems</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>From Lakehouse to Agent House</h4><p>Rebuilding a data platform for a world where most queries are written by software agents.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#ff5d73;--b:#7b6cff">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>SM</span></div>
+        <p class="sp__day mono">Fri 13 Aug</p>
+        <h3 class="sp__n">Prof. Sofia Marchetti</h3>
+        <p class="sp__a">Politecnico di Arvena</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>Privacy as a Systems Problem</h4><p>Why the hardest privacy questions are now about pipelines, provenance and deletion – not just noise.</p></div>
+      </article>
+      <article class="sp reveal" tabindex="0" style="--a:#19d3e6;--b:#5b4bff">
+        <div class="sp__av" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#gl"/></svg><span>LH</span></div>
+        <p class="sp__day mono">Fri 13 Aug · Closing keynote</p>
+        <h3 class="sp__n">Dr. Leila Haddad</h3>
+        <p class="sp__a">Meridian AI Research</p>
+        <div class="sp__talk"><p class="mono">Talk</p><h4>What Do Language Models Know About the Web?</h4><p>Measuring memorisation, freshness and attribution in models trained on a moving target.</p></div>
+      </article>
+    </div>
+    <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="gl" fill="none" stroke="#fff" stroke-width=".8" stroke-opacity=".5">
+          <path d="M10 22 L34 12 L58 26 L82 14 M34 12 L42 44 L18 60 L10 22 M42 44 L58 26 L76 52 L90 40 M42 44 L60 70 L76 52 M18 60 L30 86 L60 70 L84 88"/>
+          <g fill="#fff" fill-opacity=".85" stroke="none"><circle cx="10" cy="22" r="2"/><circle cx="34" cy="12" r="2.4"/><circle cx="58" cy="26" r="2"/><circle cx="82" cy="14" r="1.6"/><circle cx="42" cy="44" r="2.8"/><circle cx="18" cy="60" r="1.8"/><circle cx="76" cy="52" r="2.2"/><circle cx="90" cy="40" r="1.6"/><circle cx="60" cy="70" r="2"/><circle cx="30" cy="86" r="1.8"/><circle cx="84" cy="88" r="1.6"/></g>
+        </g>
+      </defs>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= PROGRAMME ================= -->
+<section class="sec prog" id="programme" aria-labelledby="prog-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">07 / Programme</p>
+        <h2 class="h2" id="prog-t">Build your KDX week</h2>
+      </div>
+      <p class="sec__note">Filter by track, search sessions, and star the ones you want – your agenda is saved in this browser. Times are IST (UTC+5:30).</p>
+    </div>
+
+    <div class="pg reveal">
+      <div class="pg__days" role="tablist" aria-label="Conference days" id="pgDays"></div>
+      <div class="pg__bar">
+        <div class="pg__filters" id="pgFilters" role="group" aria-label="Filter by track"></div>
+        <div class="pg__tools">
+          <label class="pg__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search sessions</span><input type="search" id="pgSearch" placeholder="Search sessions" autocomplete="off"></label>
+          <button class="pg__mine" id="pgMine" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></svg>My agenda <b id="pgCount">0</b></button>
+        </div>
+      </div>
+      <div class="pg__list" id="pgList" role="tabpanel" aria-live="polite"></div>
+      <p class="pg__empty" id="pgEmpty" hidden>No sessions match. Try clearing the filters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section class="sec comm" aria-labelledby="comm-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">08 / Community</p>
+        <h2 class="h2" id="comm-t">Room for everyone at the table</h2>
+      </div>
+    </div>
+    <div class="comm__grid">
+      <article class="cc reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18 24 9l18 9-18 9z"/><path d="M13 22v9c0 3 5 6 11 6s11-3 11-6v-9M42 18v11"/></svg>
+        <h3>Doctoral Consortium</h3>
+        <p>PhD students present their research plans to senior mentors in small groups. Includes a career panel and lunch with keynote speakers. Applications close 15 April.</p>
+      </article>
+      <article class="cc reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="11"/><path d="m17 28-3 14 10-5 10 5-3-14"/><path d="m24 13 1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg>
+        <h3>Awards</h3>
+        <p>Best Paper (Research, ADS, D&amp;B), Best Student Paper, the Test-of-Time Award and the KDX Innovation &amp; Service Awards are presented at the awards plenary on Thursday.</p>
+      </article>
+      <article class="cc reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30 40 14l-6 22-10-6-4 8-2-10z"/><path d="m18 28 22-14"/></svg>
+        <h3>Travel grants &amp; visa letters</h3>
+        <p>Over 220 student travel grants, with priority for first-time attendees and the Global South. Invitation letters for Indian e-Conference visas are issued within 3 working days of registration.</p>
+      </article>
+      <article class="cc reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="10" r="4"/><path d="M12 18h24M24 18v12l-7 12M24 30l7 12"/></svg>
+        <h3>Accessibility &amp; family care</h3>
+        <p>Step-free venue, live captions for all plenaries, a quiet room, a prayer room, a lactation room and subsidised on-site childcare for registered attendees.</p>
+      </article>
+    </div>
+    <p class="coc reveal"><b>Code of conduct.</b> KDX is dedicated to a harassment-free experience for everyone. All participants, sponsors and volunteers agree to the [Society] code of conduct; confidential reports can be made to the Diversity &amp; Inclusion chairs at any time. <a class="link" href="#">Read the policy</a></p>
+  </div>
+</section>
+
+<!-- ================= COMMITTEE ================= -->
+<section class="sec cmt" id="committee" aria-labelledby="cmt-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">09 / Organisation</p>
+        <h2 class="h2" id="cmt-t">Organising committee</h2>
+      </div>
+      <p class="sec__note">KDX 2027 is run by volunteers from 19 countries. The full programme committee of 1,180 members is listed on the PC page.</p>
+    </div>
+    <div class="cmt__grid">
+      <div class="role reveal"><p class="role__k mono">Patron</p><ul><li><i style="--c:var(--ink)">CS</i><span><b>Chair, [Society] SIG on Knowledge Discovery &amp; Data</b>Executive Committee</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">General chairs</p><ul><li><i style="--c:var(--violet)">PS</i><span><b>Prof. Priya Sundaresan</b>[Institute name], Hyderabad</span></li><li><i style="--c:var(--violet)">TB</i><span><b>Prof. Thomas Becker</b>University of Halvern</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">Research track PC chairs</p><ul><li><i style="--c:var(--cyan)">HI</i><span><b>Prof. Hemant Iyengar</b>Western Institute of Science</span></li><li><i style="--c:var(--cyan)">CW</i><span><b>Dr. Clara Wendt</b>Kestrel Labs</span></li><li><i style="--c:var(--cyan)">YA</i><span><b>Prof. Yusuf Adeyemi</b>Lagoon State University</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">Applied data science chairs</p><ul><li><i style="--c:var(--amber)">NR</i><span><b>Dr. Nandini Rao</b>Quantra Cloud</span></li><li><i style="--c:var(--amber)">PV</i><span><b>Dr. Pieter Vos</b>Helix Data</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">Datasets &amp; benchmarks chairs</p><ul><li><i style="--c:var(--coral)">AT</i><span><b>Dr. Akira Tanabe</b>Eastern Polytechnic, Osaka</span></li><li><i style="--c:var(--coral)">LF</i><span><b>Prof. Lucía Ferraro</b>Universidad del Plata Norte</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">Tutorials &amp; workshops</p><ul><li><i style="--c:var(--lime-d)">SG</i><span><b>Dr. Sneha Gokhale</b>Western Institute of Science</span></li><li><i style="--c:var(--lime-d)">OB</i><span><b>Prof. Omar Benali</b>Atlas University</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">KDX Cup chairs</p><ul><li><i style="--c:var(--coral)">VM</i><span><b>Dr. Vikram Menon</b>Orbital Analytics</span></li><li><i style="--c:var(--coral)">JL</i><span><b>Dr. Jiayi Lin</b>Pacific Rim University</span></li></ul></div>
+      <div class="role reveal"><p class="role__k mono">Local arrangements</p><ul><li><i style="--c:var(--ink)">RD</i><span><b>Dr. Ravi Deshpande</b>[Institute name], Hyderabad</span></li><li><i style="--c:var(--ink)">FK</i><span><b>Dr. Fatima Khan</b>[Institute name], Hyderabad</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTRATION ================= -->
+<section class="sec reg" id="registration" aria-labelledby="reg-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono kicker--light">10 / Registration</p>
+        <h2 class="h2" id="reg-t">Registration fees</h2>
+      </div>
+      <div class="cur" role="group" aria-label="Show fees for">
+        <span class="cur__lab mono">Show fees for</span>
+        <div class="cur__seg">
+          <button type="button" class="cur__btn is-on" data-cur="inr" aria-pressed="true">India · ₹</button>
+          <button type="button" class="cur__btn" data-cur="usd" aria-pressed="false">International · US$</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reg__grid">
+      <div class="fees reveal">
+        <table class="ftable" id="fees">
+          <caption class="sr-only">Registration fees for the full conference</caption>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col"><span class="ftable__h">Early bird</span><small>until 20 Jun 2027</small></th><th scope="col"><span class="ftable__h">Regular</span><small>after 20 Jun 2027</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><b>[Society] member</b><small>Full conference, 5 days</small></th><td data-inr="₹24,000" data-usd="$650">₹24,000</td><td data-inr="₹29,000" data-usd="$780">₹29,000</td></tr>
+            <tr><th scope="row"><b>Non-member</b><small>Includes 1-year membership</small></th><td data-inr="₹30,000" data-usd="$820">₹30,000</td><td data-inr="₹36,000" data-usd="$960">₹36,000</td></tr>
+            <tr><th scope="row"><b>Student member</b><small>Valid student ID required</small></th><td data-inr="₹9,500" data-usd="$300">₹9,500</td><td data-inr="₹12,000" data-usd="$380">₹12,000</td></tr>
+            <tr><th scope="row"><b>Student non-member</b><small>Valid student ID required</small></th><td data-inr="₹12,000" data-usd="$360">₹12,000</td><td data-inr="₹15,000" data-usd="$440">₹15,000</td></tr>
+            <tr><th scope="row"><b>Tutorials &amp; workshops only</b><small>9 and 13 August</small></th><td data-inr="₹8,000" data-usd="$240">₹8,000</td><td data-inr="₹10,000" data-usd="$300">₹10,000</td></tr>
+            <tr><th scope="row"><b>Extra banquet ticket</b><small>Thursday 12 August</small></th><td data-inr="₹4,500" data-usd="$90">₹4,500</td><td data-inr="₹4,500" data-usd="$90">₹4,500</td></tr>
+          </tbody>
+        </table>
+        <p class="fees__note">Fees for delegates from India are inclusive of 18% GST. Every accepted paper requires one full (non-student) author registration by 1 June 2027. Members of [Society] and partner societies are eligible for member rates.</p>
+      </div>
+      <aside class="pass reveal">
+        <p class="mono pass__k">Full conference pass includes</p>
+        <ul class="checks checks--light">
+          <li>All keynotes, paper sessions, tutorials and workshops</li>
+          <li>Digital proceedings and conference app</li>
+          <li>Welcome reception, lunches and coffee breaks</li>
+          <li>Conference banquet at Golconda Gardens</li>
+          <li>Metro day-pass for the conference week</li>
+        </ul>
+        <a class="btn btn--lime btn--block" href="#">Register now <span aria-hidden="true">→</span></a>
+        <p class="pass__ft">Group discounts for 5+ attendees from the same organisation. Cancellation with 80% refund until 15 July.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VENUE ================= -->
+<section class="sec venue" id="venue" aria-labelledby="venue-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">11 / Venue &amp; travel</p>
+        <h2 class="h2" id="venue-t">Hyderabad – City of Pearls, City of Data</h2>
+      </div>
+      <p class="sec__note">The Deccan International Convention Centre (DICC) sits in the heart of HITEC City, steps from the metro and minutes from 4,000 hotel rooms.</p>
+    </div>
+
+    <div class="venue__grid">
+      <figure class="map reveal" aria-label="Stylised map from the airport to the venue">
+        <svg viewBox="0 0 640 460" role="img" aria-labelledby="map-t">
+          <title id="map-t">Route from Rajiv Gandhi International Airport to DICC, HITEC City – about 38 km</title>
+          <defs>
+            <pattern id="mg" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#dfe3f1" stroke-width="1"/></pattern>
+          </defs>
+          <rect width="640" height="460" fill="#f4f6fc"/>
+          <rect width="640" height="460" fill="url(#mg)"/>
+          <!-- ORR ring -->
+          <ellipse cx="330" cy="230" rx="250" ry="190" fill="none" stroke="#d3d8ea" stroke-width="10"/>
+          <ellipse cx="330" cy="230" rx="250" ry="190" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/>
+          <!-- lake -->
+          <path d="M360 168c18-12 44-10 54 6 10 17-2 38-22 44-24 7-50-2-54-20-3-12 9-22 22-30z" fill="#bfe9f1"/>
+          <text x="368" y="200" class="map__lbl map__lbl--w">Hussain Sagar</text>
+          <!-- roads -->
+          <path d="M70 120 C170 150 260 170 360 230 S520 330 600 360" fill="none" stroke="#e1e5f2" stroke-width="6"/>
+          <path d="M330 40 V420" fill="none" stroke="#e1e5f2" stroke-width="6"/>
+          <path d="M100 330 C200 300 280 250 420 120" fill="none" stroke="#e1e5f2" stroke-width="5"/>
+          <!-- metro -->
+          <path class="map__metro" d="M150 165 L250 190 L320 205 L380 232 L470 230 L560 210" fill="none" stroke="#ff5d73" stroke-width="3" stroke-dasharray="1 0"/>
+          <!-- route -->
+          <path class="map__route" d="M420 400 C400 360 380 330 330 310 C270 288 230 260 205 220 C190 196 175 180 160 168" fill="none" stroke="#5b4bff" stroke-width="5" stroke-linecap="round"/>
+          <!-- markers -->
+          <g class="map__pin" transform="translate(420 400)"><circle r="16" fill="#fff" stroke="#090c22" stroke-width="2"/><path d="M-7 2 7-5 5 0-1 3 0 9-3 8-3 4-7 4z" fill="#090c22"/></g>
+          <text x="396" y="398" class="map__lbl" text-anchor="end"><tspan font-weight="700">RGIA Airport</tspan><tspan x="396" dy="1.25em">HYD · 38 km · 45 min</tspan></text>
+          <g transform="translate(160 168)"><circle class="map__ping" r="22" fill="#5b4bff" opacity=".2"/><circle r="12" fill="#5b4bff"/><circle r="4.5" fill="#fff"/></g>
+          <text x="112" y="112" class="map__lbl"><tspan font-weight="700">DICC · HITEC City</tspan><tspan x="112" dy="1.25em">Conference venue</tspan></text>
+          <g transform="translate(470 230)"><rect x="-7" y="-7" width="14" height="14" rx="3" fill="#ff5d73"/></g>
+          <text x="484" y="262" class="map__lbl">Secunderabad Jn</text>
+          <g transform="translate(320 205)"><rect x="-6" y="-6" width="12" height="12" rx="3" fill="#fff" stroke="#ff5d73" stroke-width="2.5"/></g>
+          <text x="262" y="186" class="map__lbl map__lbl--s">Metro Blue Line</text>
+          <g transform="translate(372 286)"><circle r="6" fill="#ffb547"/></g>
+          <text x="386" y="291" class="map__lbl map__lbl--s">Charminar · Old City</text>
+          <g fill="#19d3e6"><circle cx="200" cy="150" r="5"/><circle cx="226" cy="200" r="5"/><circle cx="178" cy="196" r="5"/></g>
+          <text x="214" y="236" class="map__lbl map__lbl--s">Partner hotels</text>
+        </svg>
+        <figcaption class="map__leg">
+          <span><i style="background:#5b4bff"></i>Airport express route</span>
+          <span><i style="background:#ff5d73"></i>Metro</span>
+          <span><i style="background:#19d3e6"></i>Partner hotels</span>
+        </figcaption>
+      </figure>
+
+      <div class="travel">
+        <div class="tv reveal"><p class="mono tv__k">By air</p><h3>Rajiv Gandhi International Airport (HYD)</h3><p>Direct flights from 70+ cities including Singapore, Dubai, London, Frankfurt and all Indian metros. Airport express buses and pre-paid cabs run to HITEC City every 20 minutes.</p></div>
+        <div class="tv reveal"><p class="mono tv__k">By rail &amp; metro</p><h3>Secunderabad Jn · Hyderabad Deccan</h3><p>Both stations connect to the Blue Line; alight at HITEC City station, a 6-minute covered walk to DICC. Vande Bharat services link Bengaluru, Chennai and Pune.</p></div>
+        <div class="tv reveal"><p class="mono tv__k">Visa</p><h3>e-Conference visa</h3><p>Most nationalities can apply online. Register first, then request your invitation letter from your attendee dashboard.</p></div>
+      </div>
+    </div>
+
+    <div class="hotels">
+      <div class="hotel reveal"><p class="mono">Partner hotel · 0.3 km</p><h3>The Meridia Grand, HITEC City</h3><p>Five-star, connected skybridge</p><b>from ₹11,800 / night</b></div>
+      <div class="hotel reveal"><p class="mono">Partner hotel · 1.2 km</p><h3>Cyberabad Suites</h3><p>Business hotel, free shuttle</p><b>from ₹7,200 / night</b></div>
+      <div class="hotel reveal"><p class="mono">Student housing · 4 km</p><h3>Campus Guest House, [Institute]</h3><p>Twin-share rooms, breakfast</p><b>from ₹1,600 / night</b></div>
+      <figure class="hotel hotel--img reveal"><img src="../../assets/img/photos/hall-window-800.webp" alt="Bright, glass-walled conference foyer" loading="lazy" width="800" height="533"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSORS ================= -->
+<section class="sec spons" id="sponsors" aria-labelledby="spons-t">
+  <div class="wrap">
+    <div class="sec__hd reveal">
+      <div>
+        <p class="kicker mono">12 / Sponsors</p>
+        <h2 class="h2" id="spons-t">Supported by the builders of the data stack</h2>
+      </div>
+    </div>
+    <div class="tier reveal">
+      <p class="tier__k mono"><i style="--c:var(--violet)"></i>Diamond</p>
+      <div class="tier__row tier__row--xl">
+        <a class="wm" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 18c5-10 9-10 14 0s9 10 14 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>NovaWave</b><span>Systems</span></a>
+        <a class="wm" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 4l12 22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="19" r="3" fill="currentColor"/></svg><b>Kestrel</b><span>Labs</span></a>
+      </div>
+    </div>
+    <div class="tier reveal">
+      <p class="tier__k mono"><i style="--c:var(--cyan)"></i>Platinum</p>
+      <div class="tier__row tier__row--l">
+        <a class="wm" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 16h8" stroke="currentColor" stroke-width="3"/></svg><b>Quantra</b><span>Cloud</span></a>
+        <a class="wm" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c10 6 4 18 14 24M23 4C13 10 19 22 9 28" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Helix</b><span>Data</span></a>
+        <a class="wm" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="9" r="3.5" fill="currentColor"/></svg><b>Orbital</b><span>Analytics</span></a>
+      </div>
+    </div>
+    <div class="tier reveal">
+      <p class="tier__k mono"><i style="--c:var(--amber)"></i>Gold</p>
+      <div class="tier__row">
+        <a class="wm wm--s" href="#"><b>Lumen</b><span>Graph</span></a>
+        <a class="wm wm--s" href="#"><b>Tessellate</b><span>AI</span></a>
+        <a class="wm wm--s" href="#"><b>Parallax</b><span>DB</span></a>
+        <a class="wm wm--s" href="#"><b>Fathom</b><span>Search</span></a>
+      </div>
+    </div>
+    <div class="tier reveal">
+      <p class="tier__k mono"><i style="--c:var(--coral)"></i>Silver &amp; community</p>
+      <div class="tier__row tier__row--s">
+        <a class="wm wm--xs" href="#">Brightloom</a><a class="wm wm--xs" href="#">Sable Systems</a><a class="wm wm--xs" href="#">Cobalt Mesh</a><a class="wm wm--xs" href="#">Verdant Grid</a><a class="wm wm--xs" href="#">Arcadia Labs</a><a class="wm wm--xs" href="#">Monsoon Data Collective</a>
+      </div>
+    </div>
+    <div class="become reveal">
+      <div>
+        <h3>Become a sponsor</h3>
+        <p>Reach 3,200+ researchers, engineers and data leaders. Packages include recruiting booths, ADS invited talks, hackathon challenges and diversity scholarships.</p>
+      </div>
+      <div class="become__btns">
+        <a class="btn btn--primary" href="#">Download prospectus <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--line" href="#contact">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ + CONTACT ================= -->
+<section class="sec contact" id="contact" aria-labelledby="contact-t">
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <p class="kicker mono">13 / Contact</p>
+      <h2 class="h2" id="contact-t">Questions? We're listening.</h2>
+      <ul class="cl">
+        <li><span class="mono">General enquiries</span><a href="#">info@kdx2027.example.org</a></li>
+        <li><span class="mono">Programme chairs</span><a href="#">pc-chairs@kdx2027.example.org</a></li>
+        <li><span class="mono">Sponsorship</span><a href="#">sponsors@kdx2027.example.org</a></li>
+        <li><span class="mono">Registration desk</span><a href="#">+91 40 4000 2027</a></li>
+      </ul>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>Is KDX 2027 an in-person conference?</summary><p>Yes. At least one author of each accepted paper must present in person. Keynotes and selected sessions are live-streamed for registered virtual attendees.</p></details>
+      <details><summary>Can I submit the same paper to two tracks?</summary><p>No. Each paper may be submitted to exactly one track and one cycle. Track chairs may transfer papers between Research and ADS where appropriate.</p></details>
+      <details><summary>Do you offer reduced fees for low- and middle-income countries?</summary><p>Yes – delegates from eligible economies receive 40% off international rates automatically at checkout.</p></details>
+      <details><summary>When will the full programme be published?</summary><p>The detailed paper-level programme is released on 15 June 2027 and in the conference app.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <a class="logo logo--light" href="#top" aria-label="KDX 2027 – back to top">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 10 L20 6 L32 12 L30 26 L18 34 L8 26 Z" opacity=".35"/><path d="M8 10 L20 20 L32 12 M20 20 L18 34 M20 20 L30 26 M8 26 L20 20 M20 6 L20 20"/></g><circle cx="20" cy="20" r="3.6" fill="#7b6cff"/><circle cx="32" cy="12" r="2.3" fill="#19d3e6"/><circle cx="18" cy="34" r="2.3" fill="#ff5d73"/><circle cx="20" cy="6" r="2.3" fill="#c3f25a"/></svg>
+          <span class="logo__txt"><b>KDX</b><span>2027</span></span>
+        </a>
+        <p>33rd International Conference on Knowledge Discovery, Data Systems &amp; the Web. 9–13 August 2027 · Hyderabad, India.</p>
+        <p class="ftr__org">Organised by [Society] SIG on Knowledge Discovery &amp; Data · Hosted by [Institute name], Hyderabad</p>
+      </div>
+      <div class="ftr__cols">
+        <div><p class="mono">Attend</p><a href="#registration">Registration</a><a href="#venue">Venue &amp; travel</a><a href="#programme">Programme</a><a href="#">Visa letters</a></div>
+        <div><p class="mono">Contribute</p><a href="#cfp">Call for papers</a><a href="#tutorials">Tutorials</a><a href="#cup">KDX Cup</a><a href="#">Volunteer</a></div>
+        <div><p class="mono">Policies</p><a href="#">Code of conduct</a><a href="#">Accessibility</a><a href="#">Privacy</a><a href="#">Past conferences</a></div>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <p>© 2027 KDX Organising Committee. All rights reserved.</p>
+      <p class="mono">Site template by Vivran Technologies</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

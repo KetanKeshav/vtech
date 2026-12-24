@@ -2577,7 +2577,9 @@ mark.hl-q.is-cur { background: var(--marigold); box-shadow: 0 0 0 2px var(--mari
 .tpl-filter button.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .tpl-filter button.is-on span { background: rgba(255,255,255,.16); color: #fff; }
 
-.tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+.tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+@media (max-width: 1180px) { .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tpl-new { position: absolute; right: 12px; top: 40px; padding: 5px 9px; border-radius: 999px; background: var(--marigold); color: var(--night); font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0,0,0,.4); }
 .tpl-card { display: flex; flex-direction: column; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: box-shadow .35s var(--ease), transform .35s var(--ease), border-color .35s; }
 .tpl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--acc) 30%, var(--line)); }
 .tpl-card[hidden] { display: none; }
@@ -2681,3 +2683,5 @@ mark.hl-q.is-cur { background: var(--marigold); box-shadow: 0 0 0 2px var(--mari
   .htpls-rail { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .htpls-set[aria-hidden] { display: none; }
 }
+.tpl-actions { gap: 8px; }
+.tpl-actions .btn { flex: 1 1 auto; justify-content: center; padding: 0 14px; font-size: 14px; white-space: nowrap; }

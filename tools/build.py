@@ -14,6 +14,7 @@ Each page starts with a metadata comment:
     <!--meta {"title": "...", "description": "...", "nav": "services"} -->
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -96,6 +97,33 @@ def photo(name: str, eager: bool = False) -> str:
             f'{loading} decoding="async">')
 
 
+def asset_version(path: Path) -> str:
+    """Short content hash, so browsers re-download an asset whenever it changes."""
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:10]
+
+
+def bust(html: str, base: Path, names) -> str:
+    """Append ?v=<hash> to each named local asset reference (idempotent)."""
+    for name in names:
+        v = asset_version(base / name)
+        html = re.sub(rf'(["\'])({re.escape(name)})(\?v=[0-9a-f]+)?(["\'])', rf'\1\2?v={v}\4', html)
+    return html
+
+
+def bust_static_pages() -> None:
+    """Version assets in the hand-written viewer and in every template."""
+    page = ROOT / "preview.html"
+    text = page.read_text()
+    page.write_text(bust(text, ROOT, ["assets/js/template-catalog.js"]))
+    for tpl in sorted((ROOT / "templates").glob("template-*/index.html")):
+        text = tpl.read_text()
+        names = [n for n in ("style.css", "script.js") if (tpl.parent / n).exists()]
+        text = bust(text, tpl.parent, names)
+        v = asset_version(ROOT / "templates/_shared/guard.js")
+        text = re.sub(r'(["\'])(\.\./_shared/guard\.js)(\?v=[0-9a-f]+)?(["\'])', rf'\1\2?v={v}\4', text)
+        tpl.write_text(text)
+
+
 def render(template: str, values: dict) -> str:
     def sub(match):
         key = match.group(1)
@@ -145,8 +173,10 @@ def main() -> None:
         ])
         # cta partial may itself contain placeholders
         html = render(html, values) if "{{" in html else html
+        html = bust(html, ROOT, ["assets/css/main.css", "assets/js/main.js"])
         (ROOT / file).write_text(html)
         print(f"built {file}")
+    bust_static_pages()
 
 
 if __name__ == "__main__":

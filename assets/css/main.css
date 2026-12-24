@@ -2396,7 +2396,7 @@ main:has(> section.on-dark:last-child) + .cta-band { padding-top: clamp(64px, 8v
 .ab-orbit { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .ab-orbit .section-head { margin-bottom: 0; }
 .ab-checks { margin-top: 26px; padding: 0; border: 0; }
-.orbit { position: relative; width: min(100%, 540px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+.orbit { position: relative; overflow-x: clip; width: min(100%, 540px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
 .orbit-ring { position: absolute; inset: 9%; border-radius: 50%; border: 1.5px dashed #ddd7cb; }
 .orbit-ring.r2 { inset: 28%; border-style: solid; border-color: var(--line); background: radial-gradient(closest-side, rgba(255,178,36,.12), transparent); }
 .js .orbit .orbit-ring.r1 { animation: orbSpin 60s linear infinite; }

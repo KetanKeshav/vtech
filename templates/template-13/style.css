@@ -30,10 +30,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--txt);
-  font: 400 16px/1.65 var(--ff); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  font: 400 16px/1.65 var(--ff); -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }

@@ -132,7 +132,7 @@ def main() -> None:
             "body_class": meta.get("body_class", ""),
             # aria-current / is-active markers for the navigation
             **{f"nav_{k}": (' aria-current="page" class="is-active"' if k == nav else "")
-               for k in ("services", "solutions", "packages", "process", "work", "about", "contact")},
+               for k in ("services", "solutions", "templates", "packages", "process", "work", "about", "contact")},
             "cta_band": "" if meta.get("hide_cta") else partial["cta"],
         }
         html = "\n".join([

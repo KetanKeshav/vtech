@@ -26,8 +26,30 @@ they are overwritten on every build.
                         run PHP, the form falls back to opening a pre-filled
                         email to vivrantechnologies@gmail.com.
 
-Pages: index, services, solutions (Who we serve), packages, process
-(How we work), work, about, contact, terms, privacy and 404.
+Pages: index, services, solutions (Who we serve), templates, packages,
+process (How we work), work, about, contact, terms, privacy and 404.
+
+Conference website templates
+----------------------------
+
+  templates/template-01 … template-10   Ten self-contained conference site
+                        designs (index.html, style.css, script.js). All
+                        content in them is sample data.
+  templates/_shared/guard.js            Loaded first by every template. Sends
+                        direct visits to the preview page, and blocks
+                        right-click, copying, saving and view-source
+                        shortcuts, links and form submits inside the preview.
+                        A deterrent only: anything a browser shows can still
+                        be inspected by a determined visitor.
+  preview.html          The live-preview viewer (template switcher, desktop /
+                        tablet / mobile sizes, "Use this template"). It is a
+                        hand-written root file, not built from src/.
+  assets/js/template-catalog.js   Names and tags shown in the viewer.
+  assets/img/templates/ Gallery thumbnails (full-page captures, 720px wide).
+  robots.txt            Keeps search engines out of /templates/ and the viewer.
+
+To check a template on its own, open it with ?capture on the URL, e.g.
+templates/template-05/index.html?capture
 
 Fonts: Bricolage Grotesque, Geist and Geist Mono (Google Fonts).
 To preview locally, open index.html in a browser.

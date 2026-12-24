@@ -24,7 +24,7 @@
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-  window.matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1241px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   /* ---------- Reveal on scroll ---------- */
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -513,6 +513,17 @@
     };
     qb.addEventListener('change', drawQb);
     drawQb();
+  }
+
+  /* ---------- Templates: filter the gallery ---------- */
+  const tfilter = $('[data-tfilter]');
+  if (tfilter) {
+    const cards = $$('.tpl-card');
+    $$('button', tfilter).forEach((b) => b.addEventListener('click', () => {
+      $$('button', tfilter).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      const f = b.dataset.f;
+      cards.forEach((c) => { c.hidden = !(f === 'all' || c.dataset.group === f); if (!c.hidden) c.classList.add('is-in'); });
+    }));
   }
 
   /* ---------- About: copy firm details for vendor forms ---------- */
